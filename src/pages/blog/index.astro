@@ -9,8 +9,8 @@ const description = '关于照片、散步和旅途中的片刻。';
 
 <Base title="博客" description={description} current="/blog/" canonical={new URL('/blog/', Astro.site).href}>
   <div class="container blog-index">
-    <header class="blog-index__intro">
-      <h1>博客</h1>
+    <header class="page-head blog-index__intro">
+      <h1 class="page-title">博客</h1>
       <p>{description}</p>
     </header>
     {latest ? (
@@ -33,13 +33,14 @@ const description = '关于照片、散步和旅途中的片刻。';
     display: grid;
     gap: var(--space-5);
     max-width: var(--blog-max);
-    padding-block: var(--space-6);
+    padding-block-end: var(--space-7);
   }
 
   .blog-index__intro {
     display: grid;
     gap: var(--space-2);
-    padding-block-end: var(--space-2);
+    padding-block-end: var(--space-5);
+    border-block-end: var(--stroke) solid var(--color-border);
   }
 
   .blog-index h1 {
@@ -62,9 +63,4 @@ const description = '关于照片、散步和旅途中的片刻。';
     }
   }
 
-  @media (min-width: 768px) {
-    .blog-index {
-      padding-block: var(--space-7);
-    }
-  }
 </style>

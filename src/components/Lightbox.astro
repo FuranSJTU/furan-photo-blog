@@ -5,9 +5,10 @@
  * islands/lightbox.ts 读取该全局并初始化对话框。
  * 对话框由 JS 动态创建——无 JS 时网格仍完整可浏览（链接与 alt 不受影响）。
  */
+import '@/styles/lightbox.css';
 import type { PhotoEntry } from '@/data/types';
 
-const { photos } = Astro.props as { photos: PhotoEntry[] };
+const { photos, reflections = {} } = Astro.props as { photos: PhotoEntry[]; reflections?: Record<string, string> };
 
 const islandPhotos = photos.map((p) => ({
   id: p.id,
@@ -17,6 +18,8 @@ const islandPhotos = photos.map((p) => ({
   takenAt: p.takenAt,
   width: p.width,
   height: p.height,
+  thumb: p.src[400],
+  reflection: reflections[p.id],
   large: p.src[1600] ?? p.src[800] ?? p.src[400],
 }));
 ---

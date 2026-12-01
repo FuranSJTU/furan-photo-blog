@@ -1,4 +1,5 @@
 ---
+import '@/styles/albums.css';
 import CategoryTabs from '@/components/CategoryTabs.astro';
 import PhotoCard from '@/components/PhotoCard.astro';
 import type { AlbumSection } from '@/data/album';
@@ -24,7 +25,7 @@ let preloadCount = 0;
     </div>
     {sections.length > 1 && (
       <nav class="album-heading__links" aria-label="本页相册分组">
-        {sections.map(({ id, title }) => <a href={`#album-${id}`}>{title}</a>)}
+        {sections.map(({ id, title }) => <a class="motion-link" href={`#album-${id}`}>{title}</a>)}
       </nav>
     )}
   </header>
@@ -34,6 +35,7 @@ let preloadCount = 0;
       <section class="album-section" id={`album-${id}`} aria-labelledby={`album-title-${id}`}>
         <header class="album-section__intro">
           <h2 id={`album-title-${id}`}>{title}</h2>
+          <p class="album-section__count">{photos.length} 张照片</p>
           {description?.trim() && <p class="album-section__description">{description}</p>}
           {reflection?.trim() && <p class="album-section__reflection">{reflection}</p>}
         </header>
@@ -47,7 +49,7 @@ let preloadCount = 0;
                 style={`--album-columns: ${columns}; --album-mobile-columns: ${mobileColumns}`}
               >
                 {row.map((photo, index) => (
-                  <PhotoCard photo={photo} photoOnly eager={preloadCount++ < 6} sizes={sizes[index]} />
+                  <PhotoCard photo={photo} photoOnly priority={preloadCount === 0} eager={preloadCount++ < 6} sizes={sizes[index]} />
                 ))}
               </ul>
             );
@@ -57,133 +59,3 @@ let preloadCount = 0;
     ))}
   </div>
 </div>
-
-<style>
-  .sectioned-album {
-    max-width: var(--album-max);
-  }
-
-  .album-heading {
-    display: grid;
-    gap: var(--space-4);
-    padding-block: var(--space-6) var(--space-4);
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .album-heading h1 {
-    font-family: var(--font-editorial);
-    font-size: var(--text-display);
-  }
-
-  .album-heading__summary {
-    margin-top: var(--space-2);
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-  }
-
-  .album-heading__links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-4);
-  }
-
-  .album-heading__links a {
-    color: var(--color-text);
-    font-size: var(--text-sm);
-    text-decoration-color: var(--color-accent);
-    overflow-wrap: anywhere;
-  }
-
-  .album-sections {
-    display: grid;
-    gap: var(--space-7);
-    padding-block: var(--space-5) var(--space-7);
-  }
-
-  .album-section {
-    display: grid;
-    gap: var(--space-4);
-    align-items: start;
-    padding-block-start: var(--space-5);
-    border-top: 1px solid var(--color-border);
-    scroll-margin-top: calc(var(--header-height) + var(--space-4));
-  }
-
-  .album-section__intro {
-    display: grid;
-    gap: var(--space-3);
-    min-width: 0;
-    max-width: var(--blog-reading-max);
-  }
-
-  .album-section__intro h2 {
-    font-family: var(--font-editorial);
-    font-size: var(--text-2xl);
-  }
-
-  .album-section__description,
-  .album-section__reflection {
-    color: var(--color-text-muted);
-    overflow-wrap: anywhere;
-    white-space: pre-line;
-  }
-
-  .album-section__reflection {
-    padding-inline-start: var(--space-3);
-    border-inline-start: 2px solid var(--color-accent);
-    font-family: var(--font-editorial);
-    line-height: var(--leading-reading);
-  }
-
-  .album-section__photos,
-  .album-row {
-    display: grid;
-    gap: var(--space-2);
-    min-width: 0;
-  }
-
-  .album-row {
-    grid-template-columns: var(--album-mobile-columns);
-    align-items: start;
-    padding: 0;
-    list-style: none;
-  }
-
-  .album-row--one {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: var(--blog-reading-max);
-  }
-
-  @media (max-width: 639px) {
-    .album-row--three > :first-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 640px) {
-    .album-heading {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-      align-items: end;
-    }
-
-    .album-heading__links {
-      justify-content: flex-end;
-    }
-
-    .album-row {
-      grid-template-columns: var(--album-columns);
-    }
-  }
-
-  @media (min-width: 900px) {
-    .album-section {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-      gap: var(--space-5);
-    }
-
-    .album-section__intro {
-      padding-inline-end: var(--space-3);
-    }
-  }
-</style>

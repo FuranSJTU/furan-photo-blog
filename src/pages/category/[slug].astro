@@ -29,6 +29,9 @@ const photos = (photosData.photos as PhotoEntry[])
   .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
 const current = `/category/${slug}/`;
 const sections = getAlbumSections(slug, photos);
+const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, reflection }) =>
+  reflection?.trim() ? photos.map(({ id }) => [id, reflection]) : [],
+));
 ---
 
 <Base
@@ -71,13 +74,13 @@ const sections = getAlbumSections(slug, photos);
       </section>
     </>
   )}
-  <Lightbox photos={sections?.flatMap((section) => section.photos) ?? photos} />
+  <Lightbox photos={sections?.flatMap((section) => section.photos) ?? photos} reflections={reflections} />
 </Base>
 
 <style>
   .empty-state {
     max-width: 60ch;
-    border: 1px dashed var(--color-border);
+    border: var(--stroke) dashed var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--space-6);
     color: var(--color-text-muted);

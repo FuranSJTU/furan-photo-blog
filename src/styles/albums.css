@@ -1,0 +1,134 @@
+.sectioned-album {
+  max-width: var(--album-max);
+}
+
+.album-heading {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-hero) var(--space-5);
+  border-bottom: var(--stroke) solid var(--color-border);
+}
+
+.album-heading h1 {
+  font-family: var(--font-editorial);
+  font-size: var(--text-display);
+}
+
+.album-heading__summary {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.album-heading__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.album-heading__links a {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  text-decoration-color: var(--color-accent);
+  overflow-wrap: anywhere;
+}
+
+.album-sections {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.album-section {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+  padding-block-start: var(--space-6);
+  border-top: var(--stroke) solid var(--color-border);
+}
+
+.album-section__intro {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: var(--blog-reading-max);
+}
+
+.album-section__intro h2 {
+  font-family: var(--font-editorial);
+  font-size: var(--text-section);
+  letter-spacing: var(--tracking-editorial);
+}
+
+.album-section__description,
+.album-section__reflection {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.album-section__reflection {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--stroke-accent) solid var(--color-accent);
+  font-family: var(--font-editorial);
+  line-height: var(--leading-reading);
+}
+
+.album-section__photos,
+.album-row {
+  display: grid;
+  gap: var(--grid-gap);
+  min-width: 0;
+}
+
+.album-row {
+  grid-template-columns: var(--album-mobile-columns);
+  align-items: start;
+  padding: 0;
+  list-style: none;
+}
+
+.album-row--one {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: var(--blog-reading-max);
+}
+
+@media (max-width: 639px) {
+  .album-row--three > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 640px) {
+  .album-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: end;
+  }
+
+  .album-heading__links {
+    justify-content: flex-end;
+  }
+
+  .album-row {
+    grid-template-columns: var(--album-columns);
+  }
+}
+
+@media (min-width: 900px) {
+  .album-section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: var(--space-5);
+  }
+
+  .album-section__intro {
+    padding-inline-end: var(--space-3);
+  }
+}
+.album-section__count {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-meta);
+  font-variant-numeric: tabular-nums;
+}
+

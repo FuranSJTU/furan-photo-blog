@@ -941,12 +941,15 @@ const readDist = (p) => readFileSync(path.join(distDir, p), 'utf8');
 const countIn = (haystack, re) => (haystack.match(re) || []).length;
 
 // M3-1：布局列数（CSS：2/3/4 列）+ 空间预留（每张 img 带 width/height + aspect-ratio 占位）
-// 注意：Astro 的 scoped CSS 以内联 <style> 形式注入 HTML，外部 _astro/*.css 只含全局样式。
+// Astro 可按构建大小内联 scoped CSS，或把它合到此页引用的外链样式。
 {
   const home = readDist('index.html');
-  const has2 = /grid-template-columns:\s*repeat\(2,\s*1fr\)/.test(home);
-  const has3 = /repeat\(3,\s*1fr\)/.test(home) && /@media[^{]*768px/.test(home);
-  const has4 = /repeat\(4,\s*1fr\)/.test(home) && /@media[^{]*1280px/.test(home);
+  const referencedStyles = [...home.matchAll(/href="\/_astro\/([^"\/]+\.css)"/g)]
+    .map(([, file]) => readDist(path.join('_astro', file)));
+  const styles = [home, ...referencedStyles].join('\n');
+  const has2 = /\.photo-grid[^{}]*\{[^{}]*grid-template-columns:\s*repeat\(2,\s*1fr\)/.test(styles);
+  const has3 = /@media[^{}]*768px[^{}]*\{\s*\.photo-grid[^{}]*\{[^{}]*repeat\(3,\s*1fr\)/.test(styles);
+  const has4 = /@media[^{}]*1280px[^{}]*\{\s*\.photo-grid[^{}]*\{[^{}]*repeat\(4,\s*1fr\)/.test(styles);
   const imgs = [...home.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
   const withWH = imgs.filter((t) => /width="\d+"/.test(t) && /height="\d+"/.test(t)).length;
   const aspectRatio = countIn(home, /aspect-ratio:/g);
@@ -967,7 +970,9 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   const lazy = countIn(home, /loading="lazy"/g);
   const total = data.photos.length;
   const expected = Math.min(6, total);
-  const pass = eager === expected && (total <= 6 || lazy >= total - 6);
+  const order = [...home.matchAll(/<img [^>]*loading="(eager|lazy)"/g)].map(([, mode]) => mode);
+  const pass = eager === expected && lazy >= total - expected
+    && order.every((mode, index) => mode === (index < expected ? 'eager' : 'lazy'));
   check('M3-2', pass, `eager=${eager}（应=${expected}）lazy=${lazy}`);
 }
 
@@ -1098,7 +1103,9 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
       && location.hash === `#${card.dataset.photoId}` && focused?.className === 'lightbox__close';
     const source = elements.find((element) => element.tag === 'source');
     const picture = elements.find((element) => element.tag === 'picture');
-    const media = Boolean(source?.srcset && picture?.children[0] === source && picture.children[1] === image);
+    const thumbnail = window.__LIGHTBOX_DATA__.find(({ id }) => id === expected.id)?.thumb;
+    const media = Boolean(thumbnail?.avif && source?.srcset === thumbnail.avif
+      && image?.src === thumbnail.webp && picture?.children[0] === source && picture.children[1] === image);
     const key = (keyName, shiftKey = false) =>
       dialog?.dispatchEvent(Object.assign(new Event('keydown'), { key: keyName, shiftKey }));
     key('Tab', true);
@@ -1309,7 +1316,9 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
 // 从 tokens.css 提取颜色令牌，用相对亮度公式逐对计算。
 {
   const tokens = readFileSync(path.join(root, 'src', 'styles', 'tokens.css'), 'utf8');
-  const varVal = (name) => (tokens.match(new RegExp(`--${name}:\\s*([^;]+);`)) || [])[1]?.trim() || null;
+  const darkStart = tokens.indexOf('@media (prefers-color-scheme: dark)');
+  const themes = [['浅色', tokens.slice(0, darkStart)], ['深色', tokens.slice(darkStart)]];
+  const varVal = (name, theme) => theme.match(new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{6});`))?.[1] ?? null;
   const hexToRgb = (h) => {
     h = h.replace('#', '');
     if (h.length === 3) h = h.split('').map((c) => c + c).join('');
@@ -1331,19 +1340,21 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
     ['color-text-muted', 'color-bg', '次要文本/背景'],
     ['color-text', 'color-surface', '正文/卡片面'],
     ['color-text-muted', 'color-surface', '次要文本/卡片面'],
-    ['color-accent', 'color-bg', '主色/背景（按钮文字反色）'],
+    ['color-accent', 'color-bg', '链接/背景'],
+    ['color-accent', 'color-surface', '链接/卡片面'],
+    ['color-accent', 'color-tint', '选中导航/强调面'],
+    ['color-text-muted', 'color-surface-muted', '次要文本/次级表面'],
   ];
   const problems = [];
   const report = [];
-  for (const [fg, bg, label] of pairs) {
-    const fgv = varVal(fg), bgv = varVal(bg);
-    if (!fgv || !bgv || !/^\#/.test(fgv) || !/^\#/.test(bgv)) {
-      problems.push(`${label}: 令牌缺失或非 hex（${fg}=${fgv} ${bg}=${bgv}）`);
-      continue;
-    }
-    const c = contrast(hexToRgb(fgv), hexToRgb(bgv));
-    report.push(`${label} ${c.toFixed(2)}`);
-    if (c < 4.5) problems.push(`${label} 对比度 ${c.toFixed(2)} < 4.5`);
+  for (const [themeName, theme] of themes) {
+    const ratios = pairs.map(([fg, bg, label]) => {
+      const fgv = varVal(fg, theme), bgv = varVal(bg, theme);
+      const c = fgv && bgv ? contrast(hexToRgb(fgv), hexToRgb(bgv)) : 0;
+      if (c < 4.5) problems.push(`${themeName}${label} ${c.toFixed(2)} < 4.5`);
+      return c;
+    });
+    report.push(`${themeName}最低 ${Math.min(...ratios).toFixed(2)}:1`);
   }
   check('M6-2', problems.length === 0, problems.length === 0 ? report.join('，') + '（均 ≥4.5）' : problems.join('；'));
 }
@@ -1757,6 +1768,21 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
     && result.deployment === 'https://abc.example-album.pages.dev';
   check('M8-11', invalid && ordered && failedCalls.join() === 'scripts/verify.mjs',
     '生产目标校验、验收拦截、独立构建和 Wrangler 参数（模拟上传）');
+}
+
+// M8-12：动效令牌、减弱动态效果和 Astro 组件大小上限。
+{
+  const tokens = readFileSync(path.join(root, 'src/styles/tokens.css'), 'utf8');
+  const reduced = tokens.slice(tokens.indexOf('@media (prefers-reduced-motion: reduce)'));
+  const expected = ['duration-fast', 'duration-base', 'duration-slow', 'duration-stagger',
+    'motion-enter', 'motion-lift', 'motion-slide'];
+  const hasReduced = expected.every((name) => reduced.includes(`--${name}: 0`))
+    && ['scale-photo-hover', 'scale-press'].every((name) => reduced.includes(`--${name}: 1;`));
+  const dir = path.join(root, 'src/components');
+  const oversized = readdirSync(dir).filter((file) => file.endsWith('.astro')
+    && readFileSync(path.join(dir, file), 'utf8').trimEnd().split('\n').length > 200);
+  check('M8-12', hasReduced && !oversized.length,
+    `减少动态令牌=${hasReduced}，组件 ≤200 行=${oversized.join(', ') || '全部'}`);
 }
 
 // ============================================================ 输出

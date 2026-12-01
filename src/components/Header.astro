@@ -5,7 +5,7 @@ import { site } from '@/data/site';
 const { current = '/' } = Astro.props;
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container site-header__inner">
     <a class="site-header__brand" href="/">{site.name}</a>
     <nav class="site-header__nav" aria-label="主导航">
@@ -27,49 +27,96 @@ const { current = '/' } = Astro.props;
   </div>
 </header>
 
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  let queued = false;
+  function reflectScroll() {
+    header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+    queued = false;
+  }
+  reflectScroll();
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(reflectScroll);
+  }, { passive: true });
+</script>
+
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
+    isolation: isolate;
+    background: var(--color-bg);
   }
+
+  .site-header[data-scrolled] {
+    background: color-mix(in srgb, var(--color-bg) 87%, var(--color-clear));
+    backdrop-filter: blur(var(--header-blur));
+  }
+
+  .site-header::after {
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: var(--stroke) solid var(--color-border);
+    content: '';
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .site-header[data-scrolled]::after { opacity: 1; }
 
   .site-header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    height: var(--header-height);
+    gap: var(--space-2);
+    min-height: var(--header-height);
   }
 
   .site-header__brand {
-    font-size: var(--text-md);
-    font-weight: var(--font-weight-semibold);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font: var(--font-weight-semibold) var(--text-md)/var(--leading-tight) var(--font-editorial);
+    letter-spacing: var(--tracking-editorial);
     color: var(--color-text);
     text-decoration: none;
+    white-space: nowrap;
   }
 
-  .site-header__nav {
-    display: flex;
-    gap: var(--space-2);
+  .site-header__brand::before {
+    content: '';
+    inline-size: var(--brand-mark);
+    block-size: var(--brand-mark);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
   }
+
+  .site-header__nav { display: flex; gap: var(--space-1); }
 
   .site-header__link {
-    padding: var(--space-1) var(--space-3);
+    display: grid;
+    place-items: center;
+    min-block-size: var(--tap-size);
+    padding-inline: var(--space-2);
     border-radius: var(--radius-full);
     color: var(--color-text-muted);
     text-decoration: none;
+    font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    transition: transform var(--duration-fast) var(--ease-out);
   }
 
-  .site-header__link:hover {
-    color: var(--color-text);
-    background-color: var(--color-surface);
-  }
+  .site-header__link:hover { background: var(--color-surface-muted); }
+  .site-header__link:active { transform: scale(var(--scale-press)); }
+  .site-header__link--active { color: var(--color-accent); background: var(--color-tint); }
 
-  .site-header__link--active {
-    color: var(--color-accent);
+  @media (min-width: 768px) {
+    .site-header__nav { gap: var(--space-2); }
+    .site-header__link { padding-inline: var(--space-4); }
   }
 </style>

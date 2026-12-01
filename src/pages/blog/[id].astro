@@ -23,9 +23,10 @@ const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]
   ogType="article"
   ogImagePath={ogImagePath}
 >
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
   <article class="container blog-post">
     <header class="blog-post__intro">
-      <a class="blog-post__back" href="/blog/">← 博客</a>
+      <a class="blog-post__back motion-link" href="/blog/">← 博客</a>
       <h1>{title}</h1>
       <p>{description}</p>
       <time datetime={published}>{blogDate(published)}</time>
@@ -42,7 +43,43 @@ const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]
   </article>
 </Base>
 
+<script>
+  const post = document.querySelector('.blog-post');
+  const bar = document.querySelector<HTMLElement>('.reading-progress span');
+  let frame = 0;
+  function paintProgress() {
+    frame = 0;
+    if (!post || !bar) return;
+    const rect = post.getBoundingClientRect();
+    const distance = Math.max(1, rect.height - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, -rect.top / distance));
+    bar.style.transform = `scaleX(${progress})`;
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(paintProgress);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  schedule();
+</script>
+
 <style>
+  .reading-progress {
+    position: fixed;
+    inset: var(--header-height) 0 auto;
+    z-index: 11;
+    height: var(--stroke-accent);
+    pointer-events: none;
+  }
+
+  .reading-progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
   .blog-post {
     display: grid;
     gap: var(--space-6);
@@ -63,7 +100,9 @@ const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]
   }
 
   .blog-post h1 {
-    font: var(--font-weight-semibold) var(--text-display)/var(--leading-tight) var(--font-editorial);
+    font: var(--font-weight-semibold) var(--text-display)/var(--leading-editorial) var(--font-editorial);
+    letter-spacing: var(--tracking-editorial);
+    text-wrap: balance;
   }
 
   .blog-post__intro p {
@@ -108,9 +147,28 @@ const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]
   }
 
   .blog-post__prose :global(blockquote) {
-    border-inline-start: 3px solid var(--color-border);
-    padding-inline-start: var(--space-4);
+    border-inline-start: var(--stroke-accent) solid var(--color-accent);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-muted);
     color: var(--color-text-muted);
+  }
+
+  .blog-post__prose :global(h2) { font-size: var(--text-section); }
+  .blog-post__prose :global(h3) { font-size: var(--text-lg); }
+  .blog-post__prose :global(code) {
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-muted);
+    font-size: var(--text-sm);
+  }
+  .blog-post__prose :global(pre) {
+    padding: var(--space-3);
+    border: var(--stroke) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .blog-post__prose :global(hr) {
+    border: 0;
+    border-block-start: var(--stroke) solid var(--color-border);
   }
 
   .blog-post__prose :global(img) {

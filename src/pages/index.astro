@@ -21,7 +21,7 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
 
 <Base title={site.name} current="/">
   <div class="container">
-    <header class="page-head">
+    <header class="page-head exhibition-head">
       <h1 class="page-title">{site.name}</h1>
       <p class="page-intro">{site.description}</p>
       <CategoryTabs current="/" />
@@ -30,16 +30,16 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
 
   {
     featured.length > 0 && (
-      <section class="section" aria-labelledby="featured-heading">
+      <section class="section exhibition-section" aria-labelledby="featured-heading">
         <div class="container">
           <h2 id="featured-heading" class="section-title">精选</h2>
-          <PhotoGrid photos={featured} eagerLimit={0} />
+          <PhotoGrid photos={featured} eagerLimit={6} />
         </div>
       </section>
     )
   }
 
-  <section class="section" aria-labelledby="wall-heading">
+  <section class="section exhibition-section" aria-labelledby="wall-heading">
     <div class="container">
       <h2 id="wall-heading" class="section-title">照片墙</h2>
       {
@@ -51,7 +51,7 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
             </p>
           </div>
         ) : (
-          <PhotoGrid photos={all} eagerLimit={6} />
+          <PhotoGrid photos={all} eagerLimit={Math.max(0, 6 - featured.length)} />
         )
       }
     </div>
@@ -61,9 +61,31 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
 </Base>
 
 <style>
+  .exhibition-head {
+    padding-block: var(--space-hero) var(--space-4);
+    border-block-end: var(--stroke) solid var(--color-border);
+  }
+  .exhibition-head h1 { font-size: var(--text-hero); text-wrap: balance; }
+  .exhibition-head .page-intro {
+    margin-block: var(--space-3) var(--space-5);
+    font-size: var(--text-md);
+    line-height: var(--leading-reading);
+    text-wrap: balance;
+  }
+  .exhibition-section { padding-block: var(--space-6) var(--space-5); }
+  .exhibition-section + .exhibition-section { padding-block-start: var(--space-7); }
+  @media (prefers-reduced-motion: no-preference) {
+    .exhibition-head h1 {
+      animation: var(--duration-base) var(--ease-out) both editorial-enter;
+    }
+    .exhibition-head .page-intro {
+      animation: var(--duration-base) var(--ease-out) var(--duration-stagger) both editorial-enter;
+    }
+  }
+
   .empty-state {
     max-width: 60ch;
-    border: 1px dashed var(--color-border);
+    border: var(--stroke) dashed var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--space-6);
     color: var(--color-text-muted);

@@ -29,8 +29,9 @@ const fallback = photo.src[800] ?? photo.src[400];
 
 <style>
   .blog-cover {
+    display: block;
     overflow: hidden;
-    background-color: var(--cover-color, var(--color-surface));
+    background-color: var(--cover-color, var(--color-surface-muted));
   }
 
   .blog-cover img {

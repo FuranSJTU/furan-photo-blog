@@ -12,7 +12,7 @@ const { photos, eagerLimit = 6 } = Astro.props as { photos: PhotoEntry[]; eagerL
 ---
 
 <ul class="photo-grid" role="list">
-  {photos.map((p, i) => <PhotoCard photo={p} eager={i < eagerLimit} />)}
+  {photos.map((p, i) => <PhotoCard photo={p} eager={i < eagerLimit} priority={i === 0 && eagerLimit > 0} />)}
 </ul>
 
 <style>

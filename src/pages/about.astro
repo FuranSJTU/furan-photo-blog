@@ -5,18 +5,17 @@ import { site } from '@/data/site';
 
 <Base title="关于我" current="/about">
   <div class="container">
-    <header class="page-head">
-      <h1 class="page-title">关于我</h1>
-    </header>
-
-    <article class="about">
-      <img
-        class="about__avatar"
-        src="/avatar.jpg"
-        alt="我的头像（占位图，待替换）"
-        width="96"
-        height="96"
-      />
+    <article class="about page-head">
+      <header class="about__heading">
+        <img
+          class="about__avatar"
+          src="/avatar.jpg"
+          alt="光隙照片集头像"
+          width="96"
+          height="96"
+        />
+        <h1 class="page-title">关于我</h1>
+      </header>
       <p>
         我喜欢用相机记录生活：去迪士尼捕捉的奇妙瞬间、打理一尺花园时的四季变化，
         还有路上的风景和手上的作品。
@@ -32,19 +31,33 @@ import { site } from '@/data/site';
 
 <style>
   .about {
-    max-width: 68ch;
+    max-width: var(--blog-reading-max);
+    margin-inline: auto;
     display: grid;
     gap: var(--space-4);
+    line-height: var(--leading-reading);
+  }
+
+  .about__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-block-end: var(--space-3);
+    padding-block-end: var(--space-4);
+    border-block-end: var(--stroke) solid var(--color-border);
   }
 
   .about__avatar {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    border-radius: var(--radius-full);
     object-fit: cover;
+    box-shadow: var(--shadow-sm);
   }
 
   .about__contact {
     color: var(--color-text-muted);
+    overflow-wrap: anywhere;
   }
 </style>
