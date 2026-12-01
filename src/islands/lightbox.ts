@@ -84,14 +84,14 @@ export function initLightbox(root: HTMLElement): void {
     prevBtn.className = 'lightbox__arrow lightbox__arrow--prev';
     prevBtn.setAttribute('aria-label', '上一张（←）');
     prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-    prevBtn.addEventListener('click', () => step(-1));
+    prevBtn.addEventListener('click', (event) => { event.stopPropagation(); step(-1); });
 
     const nextBtn = document.createElement('button');
     nextBtn.type = 'button';
     nextBtn.className = 'lightbox__arrow lightbox__arrow--next';
     nextBtn.setAttribute('aria-label', '下一张（→）');
     nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-    nextBtn.addEventListener('click', () => step(1));
+    nextBtn.addEventListener('click', (event) => { event.stopPropagation(); step(1); });
 
     navWrap.append(prevBtn, nextBtn);
 
@@ -126,7 +126,8 @@ export function initLightbox(root: HTMLElement): void {
     highImage.alt = '';
     highImage.setAttribute('aria-hidden', 'true');
     layers.append(picture, highImage);
-    media.append(layers);
+    // 左右箭头随媒体区定位，媒体高度随片幅变化时仍然居中
+    media.append(layers, navWrap);
 
     const caption = document.createElement('div');
     caption.className = 'lightbox__caption';
@@ -147,7 +148,7 @@ export function initLightbox(root: HTMLElement): void {
     caption.append(meta, captionTitle, captionDesc, reflection);
 
     stage.append(media, caption);
-    dlg.append(closeBtn, navWrap, stage);
+    dlg.append(closeBtn, stage);
     document.body.append(dlg);
 
     dlg.addEventListener('close', () => {
@@ -243,6 +244,8 @@ export function initLightbox(root: HTMLElement): void {
     const img = dialogEl.querySelector<HTMLImageElement>('.lightbox__img');
     const source = dialogEl.querySelector<HTMLSourceElement>('.lightbox__stage source');
     if (!img || !source) return;
+    // 对话框宽度随片幅比例收放，照片不留黑边
+    dialogEl.style?.setProperty?.('--photo-ratio', String(photo.width / photo.height));
 
     opening?.cancel();
     change?.cancel();

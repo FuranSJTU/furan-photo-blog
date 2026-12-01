@@ -12,12 +12,15 @@
 .album-heading h1 {
   font-family: var(--font-editorial);
   font-size: var(--text-display);
+  letter-spacing: var(--tracking-heading);
 }
 
 .album-heading__summary {
   margin-top: var(--space-2);
   color: var(--color-text-muted);
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .album-heading__links {
@@ -28,11 +31,13 @@
 }
 
 .album-heading__links a {
-  color: var(--color-text);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
-  text-decoration-color: var(--color-accent);
+  text-decoration-color: var(--color-border);
   overflow-wrap: anywhere;
 }
+
+.album-heading__links a:hover { color: var(--color-text); }
 
 .album-sections {
   display: grid;
@@ -50,15 +55,23 @@
 
 .album-section__intro {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-2);
   min-width: 0;
   max-width: var(--blog-reading-max);
+}
+
+.album-section__index {
+  color: var(--color-accent);
+  font: var(--font-weight-medium) var(--text-xs)/var(--leading-tight) var(--font-editorial);
+  letter-spacing: var(--tracking-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .album-section__intro h2 {
   font-family: var(--font-editorial);
   font-size: var(--text-section);
   letter-spacing: var(--tracking-editorial);
+  line-height: var(--leading-editorial);
 }
 
 .album-section__description,
@@ -68,10 +81,17 @@
   white-space: pre-line;
 }
 
+.album-section__description {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
 .album-section__reflection {
+  margin-block-start: var(--space-2);
   padding-inline-start: var(--space-3);
   border-inline-start: var(--stroke-accent) solid var(--color-accent);
   font-family: var(--font-editorial);
+  font-size: var(--text-base);
   line-height: var(--leading-reading);
 }
 
@@ -122,6 +142,8 @@
   }
 
   .album-section__intro {
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-4));
     padding-inline-end: var(--space-3);
   }
 }

@@ -5,47 +5,78 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container site-footer__inner">
-    <p><a class="site-footer__brand" href="/">{site.name}</a><small>© {year}</small></p>
-    <p class="site-footer__contact">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="site-footer__rss motion-link" href="/rss.xml">RSS 订阅</a>
-    </p>
+    <div class="site-footer__brandline">
+      <a class="site-footer__brand" href="/">{site.name}</a>
+      <p class="site-footer__note">照片、散步与旅途中的片刻</p>
+    </div>
+    <div class="site-footer__links">
+      <a class="site-footer__link motion-link" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="site-footer__link motion-link" href="/rss.xml">RSS 订阅</a>
+      <small class="site-footer__copy">© {year}</small>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer {
+    margin-top: var(--space-8);
     border-top: var(--stroke) solid var(--color-border);
-    padding-block: var(--space-6);
-    margin-top: var(--space-7);
+    padding-block: var(--space-6) var(--space-6);
   }
 
   .site-footer__inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    font-size: var(--text-sm);
+    display: grid;
+    gap: var(--space-3);
     color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__brandline {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: start;
   }
 
   .site-footer__brand {
-    margin-inline-end: var(--space-3);
     color: var(--color-text);
-    font-family: var(--font-editorial);
-    font-size: var(--text-md);
+    font: var(--font-weight-semibold) var(--text-md)/var(--leading-tight) var(--font-editorial);
+    letter-spacing: var(--tracking-editorial);
     text-decoration: none;
   }
 
-  .site-footer__contact { overflow-wrap: anywhere; }
+  .site-footer__note {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
+  }
 
-  .site-footer__rss {
-    margin-inline-start: var(--space-3);
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer__link {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .site-footer__link:is(:hover, :focus-visible) { color: var(--color-text); }
+
+  .site-footer__copy {
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
+    font-variant-numeric: tabular-nums;
   }
 
   @media (min-width: 768px) {
     .site-footer__inner {
-      flex-direction: row;
-      justify-content: space-between;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: var(--space-4);
     }
+
+    .site-footer__links { justify-content: flex-end; }
   }
 </style>

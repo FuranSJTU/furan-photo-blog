@@ -19,9 +19,10 @@ const all = [...photosData.photos].sort(
 const featured = all.filter((p) => p.featured).slice(0, 12);
 ---
 
-<Base title={site.name} current="/">
+<Base title={site.name} current="/"> 
   <div class="container">
     <header class="page-head exhibition-head">
+      <p class="exhibition-eyebrow">摄影作品集</p>
       <h1 class="page-title">{site.name}</h1>
       <p class="page-intro">{site.description}</p>
       <CategoryTabs current="/" />
@@ -62,29 +63,79 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
 
 <style>
   .exhibition-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--space-6);
+    row-gap: var(--space-3);
     padding-block: var(--space-hero) var(--space-4);
     border-block-end: var(--stroke) solid var(--color-border);
   }
-  .exhibition-head h1 { font-size: var(--text-hero); text-wrap: balance; }
-  .exhibition-head .page-intro {
-    margin-block: var(--space-3) var(--space-5);
-    font-size: var(--text-md);
-    line-height: var(--leading-reading);
+
+  .exhibition-eyebrow {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+  }
+
+  .exhibition-head h1 {
+    font-size: var(--text-hero);
+    letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
+
+  .exhibition-head .page-intro {
+    margin-block: var(--space-2) var(--space-2);
+    font-size: var(--text-md);
+    line-height: var(--leading-reading);
+    text-wrap: pretty;
+  }
+
   .exhibition-section { padding-block: var(--space-6) var(--space-5); }
   .exhibition-section + .exhibition-section { padding-block-start: var(--space-7); }
+
+  /* 桌面：站名占主视角，介绍落在右下角，形成非对称的展览版式 */
+  @media (min-width: 900px) {
+    .exhibition-head {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+      row-gap: var(--space-4);
+    }
+
+    .exhibition-eyebrow,
+    .exhibition-head h1 { grid-column: 1; }
+
+    .exhibition-head .page-intro {
+      grid-column: 2;
+      justify-self: end;
+      margin-block: 0;
+      max-width: var(--measure-hero);
+      text-align: end;
+    }
+
+    .exhibition-head :global(.cat-tabs-frame) { grid-column: 1 / -1; }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    .exhibition-head h1 {
+    .exhibition-eyebrow {
       animation: var(--duration-base) var(--ease-out) both editorial-enter;
     }
+    .exhibition-head h1 {
+      animation: var(--duration-base) var(--ease-out) both editorial-enter;
+      animation-delay: var(--duration-stagger);
+    }
     .exhibition-head .page-intro {
-      animation: var(--duration-base) var(--ease-out) var(--duration-stagger) both editorial-enter;
+      animation: var(--duration-base) var(--ease-out) both editorial-enter;
+      animation-delay: calc(var(--duration-stagger) * 2);
+    }
+    .exhibition-head :global(.cat-tabs-frame) {
+      animation: var(--duration-base) var(--ease-out) both editorial-enter;
+      animation-delay: calc(var(--duration-stagger) * 3);
     }
   }
 
   .empty-state {
-    max-width: 60ch;
+    max-width: var(--measure-empty);
     border: var(--stroke) dashed var(--color-border);
     border-radius: var(--radius-md);
     padding: var(--space-6);

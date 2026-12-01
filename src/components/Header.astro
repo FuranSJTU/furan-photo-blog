@@ -52,7 +52,7 @@ const { current = '/' } = Astro.props;
   }
 
   .site-header[data-scrolled] {
-    background: color-mix(in srgb, var(--color-bg) 87%, var(--color-clear));
+    background: color-mix(in srgb, var(--color-bg) 88%, var(--color-clear));
     backdrop-filter: blur(var(--header-blur));
   }
 
@@ -72,7 +72,7 @@ const { current = '/' } = Astro.props;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-2);
+    gap: var(--space-3);
     min-height: var(--header-height);
   }
 
@@ -93,30 +93,56 @@ const { current = '/' } = Astro.props;
     block-size: var(--brand-mark);
     border-radius: var(--radius-full);
     background: var(--color-accent);
+    transition: transform var(--duration-fast) var(--ease-out);
   }
+
+  .site-header__brand:is(:hover, :focus-visible)::before { transform: scale(1.25); }
 
   .site-header__nav { display: flex; gap: var(--space-1); }
 
   .site-header__link {
-    display: grid;
+    position: relative;
+    display: inline-grid;
     place-items: center;
     min-block-size: var(--tap-size);
     padding-inline: var(--space-2);
-    border-radius: var(--radius-full);
     color: var(--color-text-muted);
     text-decoration: none;
     font-size: var(--text-sm);
     font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-caption);
     white-space: nowrap;
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
   }
 
-  .site-header__link:hover { background: var(--color-surface-muted); }
+  /* 悬停/当前页：下划线从中间展开 */
+  .site-header__link::after {
+    content: '';
+    position: absolute;
+    inset: auto var(--space-2) var(--space-2);
+    block-size: var(--stroke-accent);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .site-header__link:hover { color: var(--color-text); }
   .site-header__link:active { transform: scale(var(--scale-press)); }
-  .site-header__link--active { color: var(--color-accent); background: var(--color-tint); }
+  .site-header__link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+
+  .site-header__link--active { color: var(--color-accent); }
+  .site-header__link--active::after { transform: scaleX(1); }
 
   @media (min-width: 768px) {
-    .site-header__nav { gap: var(--space-2); }
-    .site-header__link { padding-inline: var(--space-4); }
+    .site-header__inner { gap: var(--space-4); }
+    .site-header__nav { gap: var(--space-3); }
+    .site-header__link { padding-inline: var(--space-2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header__brand::before { transition: none; }
+    .site-header__link::after { transition: none; }
   }
 </style>

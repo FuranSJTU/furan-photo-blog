@@ -56,8 +56,21 @@
   --container-max: 1400px;
   --blog-max: 1200px;
   --album-max: 1200px;
-  --blog-cover-max: 900px;
   --blog-reading-max: 42rem;
+  /* 文字行宽（measure）：按各自字号换算的字符数 */
+  --measure-hero: 30ch;
+  --measure-intro: 46ch;
+  --measure-about: 42ch;
+  --measure-empty: 60ch;
+  /* 长文节奏：以 em 计，随字号缩放 */
+  --prose-gap: 1.15em;
+  --prose-heading-gap: 1.9em;
+  --prose-heading-after: 0.55em;
+  --prose-list-indent: 1.3em;
+  --prose-list-gap: 0.4em;
+  --prose-code-pad-block: 0.1em;
+  --prose-code-pad-inline: 0.35em;
+  --prose-code-scale: 0.9em;
   --space-inline: 1rem; /* 容器左右留白，按断点覆盖 */
   --grid-gap: 0.75rem; /* 照片网格间距，按断点覆盖 */
   --header-height: 4rem;
@@ -91,11 +104,13 @@
   --tap-size: 2.75rem;
   --avatar-size: 6rem;
   --brand-mark: 0.64rem;
-  --fade-edge: 1.125rem;
+  --fade-edge: 1.6rem;
   --header-blur: 12px;
   --lightbox-blur: 5px;
   --lightbox-max: 76rem;
+  --lightbox-min-width: 20rem;
   --lightbox-media-height: min(66dvh, 52rem);
+  --lightbox-ratio-default: 1.5;
   --caption-width: 62ch;
   --radius-photo: 0.36rem;
   --duration-fast: 150ms;
@@ -116,6 +131,15 @@
   --portrait-crop-position: center 22%;
   --photo-thumb-ratio: 4 / 3;
   --story-cover-ratio: 3 / 2;
+  --article-cover-ratio: 2 / 1;
+  /* 照片上的文字：叠在遮罩上，两套主题都用浅色字 */
+  --color-on-photo: #fdf8f1;
+  --color-scrim: rgb(16 11 8 / 74%);
+  --shadow-text-photo: 0 1px 2px rgb(16 11 8 / 45%);
+  --color-scrim-soft: rgb(16 11 8 / 30%);
+  /* 照片说明浮现时的位移与字距 */
+  --motion-caption: 0.5rem;
+  --tracking-caption: 0.045em;
   /* 阴影 */
   --shadow-sm: 0 1px 2px rgb(28 27 26 / 8%);
   --shadow-md: 0 4px 16px rgb(28 27 26 / 12%);
@@ -136,7 +160,9 @@
     --color-tint: #3d2b24;
     --shadow-lg: 0 22px 72px rgb(0 0 0 / 52%);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
-    --shadow-md: 0 4px 16px rgb(0 0 0 / 50%);
+    --shadow-md: 0 6px 22px rgb(0 0 0 / 55%);
+    --color-scrim: rgb(6 4 3 / 80%);
+    --color-scrim-soft: rgb(6 4 3 / 38%);
   }
 }
 

@@ -2,8 +2,9 @@
 /**
  * 单张照片卡片（M3 / T3.1–T3.2）
  * - 已知宽高 + aspect-ratio 预留空间，杜绝加载跳动（CLS）
- * - 主色占位背景，图片由浏览器加载并显示
+ * - 主色占位背景，解码完成后图片淡入
  * - 整卡为可聚焦的灯箱入口（Enter/Space 打开），hash 深链由 Lightbox 处理
+ * - 说明文字叠在照片底部，鼠标悬停或键盘聚焦时浮现；触屏设备常显
  */
 import type { PhotoEntry } from '@/data/types';
 import { photoSrcset } from '@/data/photo-srcset';
@@ -21,15 +22,17 @@ const {
   sizes = '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw',
 } = Astro.props;
 
+const displayDate = photo.takenAt.replaceAll('-', '.');
 ---
 
-<li class="photo-grid__item" data-photo-reveal={!eager ? 'true' : undefined}>
+<li class="photo-grid__item" data-photo-reveal={!eager ? 'true' : undefined}> 
   <button class="photo-card" type="button" data-photo-id={photo.id}
     data-portrait={!photoOnly && photo.height > photo.width ? 'true' : undefined}
+    data-captioned={!photoOnly ? 'true' : undefined}
     aria-haspopup="dialog"
-    style={`--card-color: ${photo.dominantColor}`}>
+    style={`--card-color: ${photo.dominantColor}; aspect-ratio: ${photoOnly ? `${photo.width} / ${photo.height}` : 'var(--photo-thumb-ratio)'}`}>
     <span class="visually-hidden">查看大图：</span>
-    <span class="photo-card__media" style={`aspect-ratio: ${photoOnly ? `${photo.width} / ${photo.height}` : 'var(--photo-thumb-ratio)'}`}>
+    <span class="photo-card__media">
       <picture>
         <source
           type="image/avif"
@@ -48,13 +51,13 @@ const {
           decoding="async"
         />
       </picture>
+      {!photoOnly && (
+        <span class="photo-card__caption">
+          <span class="photo-card__title">{photo.title}</span>
+          <time class="photo-card__date" datetime={photo.takenAt}>{displayDate}</time>
+        </span>
+      )}
     </span>
-    {!photoOnly && (
-      <span class="photo-card__caption">
-        <span class="photo-card__title">{photo.title}</span>
-        <time datetime={photo.takenAt}>{photo.takenAt}</time>
-      </span>
-    )}
   </button>
 </li>
 
@@ -71,22 +74,20 @@ const {
     width: 100%;
     padding: 0;
     border: 0;
-    background: var(--color-surface);
+    background: none;
     color: inherit;
     text-align: start;
     cursor: zoom-in;
-    border-radius: var(--radius-photo);
-    overflow: hidden;
-    box-shadow: var(--shadow-sm);
     transition: transform var(--duration-fast) var(--ease-out);
   }
 
-  .photo-card:focus-visible { box-shadow: var(--shadow-md); }
-  .photo-card:active { transform: scale(var(--scale-press)); }
-
   .photo-card__media {
+    position: relative;
     display: block;
+    width: 100%;
+    height: 100%;
     overflow: hidden;
+    border-radius: var(--radius-photo);
     background-color: var(--card-color, var(--color-surface-muted));
   }
 
@@ -109,37 +110,65 @@ const {
 
   .photo-grid__item[data-revealed] {
     animation: var(--duration-base) var(--ease-out) both editorial-enter;
+    animation-delay: calc(var(--reveal-index, 0) * var(--duration-stagger));
   }
 
+  /* 说明：叠在照片底部，靠遮罩保证文字对比度 */
   .photo-card__caption {
+    position: absolute;
+    inset: auto 0 0;
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-3);
-    background-color: var(--color-surface);
-    font-size: var(--text-sm);
-    transition: transform var(--duration-fast) var(--ease-out);
+    padding: var(--space-6) var(--space-3) var(--space-3);
+    color: var(--color-on-photo);
+    background: linear-gradient(
+      to top,
+      var(--color-scrim),
+      var(--color-scrim-soft) 62%,
+      var(--color-clear)
+    );
+    text-shadow: var(--shadow-text-photo);
   }
 
   .photo-card__title {
+    font-size: var(--text-sm);
     font-weight: var(--font-weight-semibold);
+    line-height: var(--leading-tight);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
-  .photo-card__caption time {
-    color: var(--color-text-muted);
+  .photo-card__date {
     font-size: var(--text-xs);
+    letter-spacing: var(--tracking-caption);
     font-variant-numeric: tabular-nums;
+    opacity: 0.78;
   }
 
-  @media (hover: hover) {
-    .photo-card:hover:not(:active) { transform: translateY(var(--motion-lift)); box-shadow: var(--shadow-md); }
+  .photo-card:active { transform: scale(var(--scale-press)); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .photo-card:hover:not(:active) { transform: translateY(var(--motion-lift)); }
     .photo-card:hover img { transform: scale(var(--scale-photo-hover)); }
-    .photo-card:hover .photo-card__caption { transform: translateY(var(--motion-lift)); }
+    .photo-card:focus-visible img { transform: scale(var(--scale-photo-hover)); }
+
+    /* 说明默认收起，悬停/聚焦时从底部柔和浮现 */
+    .photo-card[data-captioned] .photo-card__caption {
+      opacity: 0;
+      transform: translateY(var(--motion-caption));
+      transition:
+        opacity var(--duration-base) var(--ease-out),
+        transform var(--duration-base) var(--ease-out);
+    }
+    .photo-card[data-captioned]:is(:hover, :focus-visible) .photo-card__caption {
+      opacity: 1;
+      transform: none;
+    }
   }
 
-  .photo-card:focus-visible img { transform: scale(var(--scale-photo-hover)); }
-  .photo-card:focus-visible .photo-card__caption { transform: translateY(var(--motion-lift)); }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-card[data-captioned] .photo-card__caption { opacity: 1; transform: none; }
+  }
 </style>

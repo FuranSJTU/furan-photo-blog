@@ -2,6 +2,8 @@
 # 注意：必须保留 originals/.gitkeep 入库，否则全新克隆时目录与备份提示会丢失
 originals/*
 !originals/.gitkeep
+!originals/*/
+!originals/*/.gitkeep
 
 # 依赖
 node_modules/

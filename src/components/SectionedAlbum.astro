@@ -17,7 +17,7 @@ const total = sections.reduce((count, section) => count + section.photos.length,
 let preloadCount = 0;
 ---
 
-<div class="container sectioned-album">
+<div class="container sectioned-album"> 
   <header class="album-heading">
     <div>
       <h1>{label}</h1>
@@ -31,9 +31,10 @@ let preloadCount = 0;
   </header>
   <CategoryTabs current={current} />
   <div class="album-sections">
-    {sections.map(({ id, title, description, reflection, photos }) => (
+    {sections.map(({ id, title, description, reflection, photos }, sectionIndex) => (
       <section class="album-section" id={`album-${id}`} aria-labelledby={`album-title-${id}`}>
         <header class="album-section__intro">
+          <p class="album-section__index" aria-hidden="true">{String(sectionIndex + 1).padStart(2, '0')}</p>
           <h2 id={`album-title-${id}`}>{title}</h2>
           <p class="album-section__count">{photos.length} 张照片</p>
           {description?.trim() && <p class="album-section__description">{description}</p>}

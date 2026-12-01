@@ -3,7 +3,7 @@ import Base from '@/layouts/Base.astro';
 import { site } from '@/data/site';
 ---
 
-<Base title="关于我" current="/about">
+<Base title="关于我" current="/about"> 
   <div class="container">
     <article class="about page-head">
       <header class="about__heading">
@@ -17,8 +17,7 @@ import { site } from '@/data/site';
         <h1 class="page-title">关于我</h1>
       </header>
       <p>
-        我喜欢用相机记录生活：去迪士尼捕捉的奇妙瞬间、打理一尺花园时的四季变化，
-        还有路上的风景和手上的作品。
+        我喜欢用相机记录生活：去迪士尼捕捉的奇妙瞬间、打理一尺花园时的四季变化，还有路上的风景和手上的作品。
       </p>
       <p>这个网站是我的私人展览，不定期更新。</p>
       <p class="about__contact">
@@ -39,12 +38,11 @@ import { site } from '@/data/site';
   }
 
   .about__heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
     gap: var(--space-4);
-    margin-block-end: var(--space-3);
-    padding-block-end: var(--space-4);
+    justify-items: start;
+    margin-block-end: var(--space-2);
+    padding-block-end: var(--space-5);
     border-block-end: var(--stroke) solid var(--color-border);
   }
 
@@ -53,11 +51,29 @@ import { site } from '@/data/site';
     height: var(--avatar-size);
     border-radius: var(--radius-full);
     object-fit: cover;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-md);
+  }
+
+  .about > p:not(.about__contact) {
+    font-family: var(--font-editorial);
+    font-size: var(--text-md);
+    color: var(--color-text);
+    max-width: var(--measure-about);
   }
 
   .about__contact {
+    padding-block-start: var(--space-4);
+    border-block-start: var(--stroke) solid var(--color-border);
+    font-size: var(--text-sm);
     color: var(--color-text-muted);
     overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 768px) {
+    .about__heading {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-5);
+    }
   }
 </style>
