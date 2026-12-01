@@ -1,4 +1,4 @@
-# BUILD_NOTE — v0.13.0
+# BUILD_NOTE — v0.13.1
 
 - 基线 `v0.12.0`（`3e92c4f`）。本版提交由 `git rev-parse 'v0.13.0^{commit}'` 查询。
 - 全站统一暖色排版系统，精修照片、导航和博客，增加支持减少动态效果的渐进式灯箱。
@@ -29,6 +29,26 @@
 | 阅读进度 | 跟随滚动直接更新 | 无插值 | 保留进度 |
 
 新增 token 分为暖色表面与遮罩、字号与字距、阴影浮层、点击区域、照片裁切与比例、`--duration-fast/base/slow/stagger/controls`、`--ease-out/in/in-out/spring`、`--motion-enter/lift/slide` 和缩放比例。均集中在 `src/styles/tokens.css`。
+
+## v0.13.1 · 复核与打磨
+
+复核 v0.13.0 时在干净克隆上出现 4 项失败，并发现若干观感问题，本版一并处理。
+
+| 项 | 处理 |
+| --- | --- |
+| M0-1 缺版本标签 | 补注释标签 `v0.12.0`（`69ff5f7`）与 `v0.13.0`（`9910c3d`），本版另打 `v0.13.1`。 |
+| M2-2 / M2-0 缺 ExifTool | 在无 root 的机器上把 ExifTool 13.64 装到 `~/.local/share/exiftool`，并用 `~/.local/bin/exiftool` 包装脚本（`PERL5LIB` 指向其 `lib`）。跑 `verify` 前需把该目录放进 `PATH`。 |
+| M6-5 缺原图目录占位 | 为 6 个分类补 `originals/<slug>/.gitkeep`，并在 `.gitignore` 放行 `originals/*/`。 |
+| 灯箱取景 | 对话框宽度改为随片幅比例收放（`min(96vw, --lightbox-max, max(--lightbox-min-width, 媒体高 × --photo-ratio))`），媒体区改用 `aspect-ratio: var(--photo-ratio)`，横竖片都不再有黑边；箭头随媒体定位。 |
+| 卡片说明 | 不再占据照片下方的白块，改为叠在照片底部的遮罩渐变上，标题与日期只在悬停/聚焦时浮现，触屏常显；占位色到图片的淡入保留。 |
+| 首页/分组/文章 | 首页改成非对称两列并加入分层入场；分组序号与粘性分组栏；文章页标题、正文与封面统一到同一栏宽（此前封面比正文宽），博客卡文字改垂直居中。 |
+| 拆分 | 文章页样式抽到 `src/styles/article.css`，`blog/[id].astro` 降到约 60 行；`SectionedAlbum.astro` 保持 62 行。 |
+
+新增 token：`--color-on-photo`、`--color-scrim`、`--color-scrim-soft`、`--shadow-text-photo`、`--motion-caption`、`--tracking-caption`、`--article-cover-ratio`、`--lightbox-min-width`、`--lightbox-ratio-default`、`--measure-hero/intro/about/empty`、`--prose-gap/headings-*/list-*/code-*`。均只放在 `tokens.css`，组件通过变量引用；减少动态效果时 `--duration-*` 归零、`--motion-*` 归零、`--scale-*` 归 1。
+
+复核方式：`npm run dev` 下用 1440 / 768 / 390 三档、浅深两套主题、动效开与关共 42 次页面采样，另跑灯箱流程（打开、方向键切换、Esc、深链、焦点回归）与触屏常显检查。CLS 为 0，无横向滚动条与页面报错，首屏 6 张仍为 eager。
+
+回退：`git worktree add /tmp/before v0.13.0` 即可对照旧版；线上从 Cloudflare Pages 部署记录恢复上一版本。
 
 ## 验收
 
