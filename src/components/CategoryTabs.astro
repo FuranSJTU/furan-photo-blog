@@ -1,0 +1,82 @@
+---
+/**
+ * 分类标签导航（M4 / T4.1）
+ * 纯链接实现：默认「全部」指向首页照片墙，各分类指向独立静态页。
+ * 关闭 JavaScript 时仍可正常跳转；当前项通过 aria-current 标记。
+ */
+import photosData from '@/data/photos.json';
+
+const { current = '/' } = Astro.props as { current?: string };
+
+/** 归一化路径比较：去掉末尾斜杠与查询，避免 /category/x/ 与 /category/x 不一致 */
+const norm = (p: string) => p.split('?')[0].replace(/\/+$/, '') || '/';
+const currentNorm = norm(current);
+const counts: Record<string, number> = {};
+for (const p of photosData.photos) counts[p.category] = (counts[p.category] || 0) + 1;
+---
+
+<nav class="cat-tabs" aria-label="照片分类">
+  <a
+    class:list={['cat-tabs__item', { 'cat-tabs__item--active': currentNorm === '/' }]}
+    href="/"
+    aria-current={currentNorm === '/' ? 'page' : undefined}
+  >
+    全部<span class="cat-tabs__count" aria-hidden="true">{photosData.photos.length}</span>
+  </a>
+  {photosData.categories.map((c) => {
+    const href = `/category/${c.slug}/`;
+    const active = currentNorm === norm(href);
+    return (
+      <a
+        class:list={['cat-tabs__item', { 'cat-tabs__item--active': active }]}
+        href={href}
+        aria-current={active ? 'page' : undefined}
+      >
+        {c.label}<span class="cat-tabs__count" aria-hidden="true">{counts[c.slug] || 0}</span>
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-4) var(--space-2);
+  }
+
+  .cat-tabs__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    background-color: var(--color-surface);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .cat-tabs__item:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-muted);
+  }
+
+  .cat-tabs__item--active {
+    color: var(--color-accent-contrast);
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .cat-tabs__item--active:hover {
+    color: var(--color-accent-contrast);
+    border-color: var(--color-accent);
+  }
+
+  .cat-tabs__count {
+    font-size: var(--text-xs);
+  }
+</style>

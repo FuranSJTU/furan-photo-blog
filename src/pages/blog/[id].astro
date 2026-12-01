@@ -1,0 +1,136 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import BlogCover from '@/components/BlogCover.astro';
+import { blogCover, blogDate, blogHref, getPublishedPosts } from '@/data/blog';
+
+export async function getStaticPaths() {
+  return (await getPublishedPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, published, coverPhoto } = post.data;
+const { Content } = await render(post);
+const cover = blogCover(coverPhoto);
+const ogImagePath = cover ? (cover.src[1600] ?? cover.src[800] ?? cover.src[400]).webp : undefined;
+---
+
+<Base
+  title={title}
+  description={description}
+  current="/blog/"
+  canonical={new URL(blogHref(post.id), Astro.site).href}
+  ogType="article"
+  ogImagePath={ogImagePath}
+>
+  <article class="container blog-post">
+    <header class="blog-post__intro">
+      <a class="blog-post__back" href="/blog/">← 博客</a>
+      <h1>{title}</h1>
+      <p>{description}</p>
+      <time datetime={published}>{blogDate(published)}</time>
+    </header>
+    {cover && (
+      <figure class="blog-post__cover">
+        <BlogCover photo={cover} eager sizes="(min-width: 900px) 840px, 100vw" />
+        <figcaption><a href={`/photo/${cover.id}/`}>{cover.title}</a></figcaption>
+      </figure>
+    )}
+    <div class="blog-post__prose">
+      <Content />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .blog-post {
+    display: grid;
+    gap: var(--space-6);
+    max-width: var(--blog-cover-max);
+    padding-block: var(--space-6);
+  }
+
+  .blog-post__intro,
+  .blog-post__prose {
+    width: min(100%, var(--blog-reading-max));
+    margin-inline: auto;
+  }
+
+  .blog-post__intro {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .blog-post h1 {
+    font: var(--font-weight-semibold) var(--text-display)/var(--leading-tight) var(--font-editorial);
+  }
+
+  .blog-post__intro p {
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+
+  .blog-post__intro time,
+  .blog-post__cover figcaption,
+  .blog-post__back {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .blog-post__cover :global(.blog-cover) {
+    aspect-ratio: 2 / 1;
+    border-radius: var(--radius-lg);
+  }
+
+  .blog-post__cover figcaption {
+    padding-block-start: var(--space-2);
+  }
+
+  .blog-post__cover a {
+    color: inherit;
+  }
+
+  .blog-post__prose {
+    min-width: 0;
+    font-family: var(--font-editorial);
+    font-size: var(--text-md);
+    line-height: var(--leading-reading);
+    overflow-wrap: anywhere;
+  }
+
+  .blog-post__prose > :global(* + *) {
+    margin-block-start: var(--space-4);
+  }
+
+  .blog-post__prose :global(h2, h3) {
+    margin-block-start: var(--space-6);
+  }
+
+  .blog-post__prose :global(blockquote) {
+    border-inline-start: 3px solid var(--color-border);
+    padding-inline-start: var(--space-4);
+    color: var(--color-text-muted);
+  }
+
+  .blog-post__prose :global(img) {
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+
+  .blog-post__prose :global(pre, table) {
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: var(--text-sm);
+  }
+
+  .blog-post__prose :global(table) {
+    display: block;
+  }
+
+  @media (min-width: 768px) {
+    .blog-post {
+      padding-block: var(--space-7);
+    }
+  }
+</style>

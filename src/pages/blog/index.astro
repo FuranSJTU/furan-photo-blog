@@ -1,0 +1,70 @@
+---
+import Base from '@/layouts/Base.astro';
+import BlogCard from '@/components/BlogCard.astro';
+import { getPublishedPosts } from '@/data/blog';
+
+const [latest, ...older] = await getPublishedPosts();
+const description = '关于照片、散步和旅途中的片刻。';
+---
+
+<Base title="博客" description={description} current="/blog/" canonical={new URL('/blog/', Astro.site).href}>
+  <div class="container blog-index">
+    <header class="blog-index__intro">
+      <h1>博客</h1>
+      <p>{description}</p>
+    </header>
+    {latest ? (
+      <>
+        <BlogCard post={latest} lead />
+        {older.length > 0 && (
+          <div class="blog-index__grid">
+            {older.map((post) => <BlogCard post={post} />)}
+          </div>
+        )}
+      </>
+    ) : (
+      <p class="blog-index__empty">暂时还没有文章。</p>
+    )}
+  </div>
+</Base>
+
+<style>
+  .blog-index {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--blog-max);
+    padding-block: var(--space-6);
+  }
+
+  .blog-index__intro {
+    display: grid;
+    gap: var(--space-2);
+    padding-block-end: var(--space-2);
+  }
+
+  .blog-index h1 {
+    font-family: var(--font-editorial);
+    font-size: var(--text-display);
+  }
+
+  .blog-index p {
+    color: var(--color-text-muted);
+  }
+
+  .blog-index__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    .blog-index__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 768px) {
+    .blog-index {
+      padding-block: var(--space-7);
+    }
+  }
+</style>

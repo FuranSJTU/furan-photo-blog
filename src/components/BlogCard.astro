@@ -1,0 +1,111 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BlogCover from '@/components/BlogCover.astro';
+import { blogCover, blogDate, blogHref } from '@/data/blog';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  lead?: boolean;
+}
+
+const { post, lead = false } = Astro.props;
+const { title, description, published, coverPhoto } = post.data;
+const cover = blogCover(coverPhoto);
+const href = blogHref(post.id);
+---
+
+<article class:list={['story-card', { 'story-card--lead': lead, 'story-card--covered': cover }]}>
+  {cover && (
+    <div class="story-card__media">
+      <BlogCover
+        photo={cover}
+        eager={lead}
+        sizes={lead ? '(min-width: 1220px) 700px, (min-width: 768px) 55vw, 100vw' : '(min-width: 1220px) 580px, (min-width: 640px) 50vw, 100vw'}
+      />
+    </div>
+  )}
+  <div class="story-card__text">
+    <time datetime={published}>{blogDate(published)}</time>
+    <h2><a href={href}>{title}</a></h2>
+    <p>{description}</p>
+  </div>
+</article>
+
+<style>
+  .story-card {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    grid-template-rows: auto 1fr;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .story-card__media {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .story-card__media :global(.blog-cover) {
+    height: 100%;
+  }
+
+  .story-card__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .story-card h2 {
+    font-family: var(--font-editorial);
+    font-size: var(--text-xl);
+  }
+
+  .story-card a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .story-card a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .story-card a:hover {
+    color: var(--color-accent);
+  }
+
+  .story-card time,
+  .story-card p {
+    color: var(--color-text-muted);
+  }
+
+  .story-card time {
+    font-size: var(--text-sm);
+  }
+
+  .story-card--lead h2 {
+    font-size: var(--text-display);
+  }
+
+  @media (min-width: 768px) {
+    .story-card--lead.story-card--covered {
+      grid-template-columns: 3fr 2fr;
+      grid-template-rows: 1fr;
+    }
+
+    .story-card--lead .story-card__media {
+      border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    }
+
+    .story-card--lead .story-card__text {
+      padding: var(--space-6);
+    }
+  }
+</style>

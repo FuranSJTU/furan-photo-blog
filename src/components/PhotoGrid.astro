@@ -1,0 +1,43 @@
+---
+/**
+ * 照片墙网格（M3 / T3.1）
+ * 等高列 + 已知宽高按比例预留空间：手机 2 列、平板 3 列、桌面 4 列。
+ * 前 EAGER_LIMIT 张立即加载（首屏优先），其余懒加载。
+ * 灯箱由 Lightbox 组件挂载，本组件只负责渲染卡片。
+ */
+import type { PhotoEntry } from '@/data/types';
+import PhotoCard from '@/components/PhotoCard.astro';
+
+const { photos, eagerLimit = 6 } = Astro.props as { photos: PhotoEntry[]; eagerLimit?: number };
+---
+
+<ul class="photo-grid" role="list">
+  {photos.map((p, i) => <PhotoCard photo={p} eager={i < eagerLimit} />)}
+</ul>
+
+<style>
+  .photo-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--grid-gap);
+  }
+
+  @media (min-width: 768px) {
+    .photo-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .photo-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .photo-grid__item {
+    min-width: 0;
+  }
+</style>

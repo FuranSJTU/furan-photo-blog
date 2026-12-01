@@ -1,0 +1,34 @@
+---
+/**
+ * 灯箱岛（M3 / T3.3–T3.6）
+ * 照片数据经 define:vars 注入一个 module 脚本，挂到 window.__LIGHTBOX_DATA__；
+ * islands/lightbox.ts 读取该全局并初始化对话框。
+ * 对话框由 JS 动态创建——无 JS 时网格仍完整可浏览（链接与 alt 不受影响）。
+ */
+import type { PhotoEntry } from '@/data/types';
+
+const { photos } = Astro.props as { photos: PhotoEntry[] };
+
+const islandPhotos = photos.map((p) => ({
+  id: p.id,
+  title: p.title,
+  alt: p.alt,
+  description: p.description,
+  takenAt: p.takenAt,
+  width: p.width,
+  height: p.height,
+  large: p.src[1600] ?? p.src[800] ?? p.src[400],
+}));
+---
+
+{photos.length > 0 && (
+  <>
+    <script define:vars={{ photos: islandPhotos }} type="module">
+      window.__LIGHTBOX_DATA__ = photos;
+    </script>
+    <script>
+      import { initLightbox } from '@/islands/lightbox';
+      initLightbox(document.body);
+    </script>
+  </>
+)}

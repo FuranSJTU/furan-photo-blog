@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="页面不存在" noindex>
+  <div class="container notfound">
+    <p class="notfound__code">404</p>
+    <h1 class="page-title">页面不存在</h1>
+    <p class="page-intro">你访问的页面可能已被移除，或从未存在。</p>
+    <a class="notfound__link" href="/">← 返回首页</a>
+  </div>
+</Base>
+
+<style>
+  .notfound {
+    padding-block: var(--space-8);
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .notfound__code {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+  }
+
+  .notfound__link {
+    margin-top: var(--space-4);
+    font-weight: var(--font-weight-medium);
+  }
+</style>

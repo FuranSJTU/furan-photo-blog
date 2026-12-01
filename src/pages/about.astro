@@ -1,0 +1,50 @@
+---
+import Base from '@/layouts/Base.astro';
+import { site } from '@/data/site';
+---
+
+<Base title="关于我" current="/about">
+  <div class="container">
+    <header class="page-head">
+      <h1 class="page-title">关于我</h1>
+    </header>
+
+    <article class="about">
+      <img
+        class="about__avatar"
+        src="/avatar.jpg"
+        alt="我的头像（占位图，待替换）"
+        width="96"
+        height="96"
+      />
+      <p>
+        我喜欢用相机记录生活：去迪士尼捕捉的奇妙瞬间、打理一尺花园时的四季变化，
+        还有路上的风景和手上的作品。
+      </p>
+      <p>这个网站是我的私人展览，不定期更新。</p>
+      <p class="about__contact">
+        想交流或合作，欢迎写信到
+        <a href={`mailto:${site.email}`}>{site.email}</a>。
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .about {
+    max-width: 68ch;
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .about__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .about__contact {
+    color: var(--color-text-muted);
+  }
+</style>

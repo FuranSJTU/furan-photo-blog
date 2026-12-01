@@ -1,0 +1,109 @@
+---
+/**
+ * 单张照片卡片（M3 / T3.1–T3.2）
+ * - 已知宽高 + aspect-ratio 预留空间，杜绝加载跳动（CLS）
+ * - 主色占位背景，图片由浏览器加载并显示
+ * - 整卡为可聚焦的灯箱入口（Enter/Space 打开），hash 深链由 Lightbox 处理
+ */
+import type { PhotoEntry } from '@/data/types';
+import { photoSrcset } from '@/data/photo-srcset';
+
+interface Props {
+  photo: PhotoEntry;
+  eager?: boolean;
+  photoOnly?: boolean;
+  sizes?: string;
+}
+
+const {
+  photo, eager = false, photoOnly = false,
+  sizes = '(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw',
+} = Astro.props;
+
+---
+
+<li class="photo-grid__item">
+  <button class="photo-card" type="button" data-photo-id={photo.id}
+    aria-haspopup="dialog"
+    style={`--card-color: ${photo.dominantColor}`}>
+    <span class="visually-hidden">查看大图：</span>
+    <span class="photo-card__media" style={`aspect-ratio: ${photo.width} / ${photo.height}`}>
+      <picture>
+        <source
+          type="image/avif"
+          srcset={photoSrcset(photo, 'avif')}
+          sizes={sizes}
+        />
+        <img
+          src={photo.src[400].webp}
+          srcset={photoSrcset(photo, 'webp')}
+          sizes={sizes}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </picture>
+    </span>
+    {!photoOnly && (
+      <span class="photo-card__caption">
+        <span class="photo-card__title">{photo.title}</span>
+        <time datetime={photo.takenAt}>{photo.takenAt}</time>
+      </span>
+    )}
+  </button>
+</li>
+
+<style>
+  .photo-card {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* 已知宽高 → 内联 aspect-ratio 按真实比例预留空间，加载前不产生布局偏移 */
+  .photo-card__media {
+    display: block;
+    background-color: var(--card-color, var(--color-surface));
+  }
+
+  .photo-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-card__caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-surface);
+    font-size: var(--text-sm);
+  }
+
+  .photo-card__title {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .photo-card__caption time {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+</style>

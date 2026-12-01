@@ -1,0 +1,42 @@
+---
+import { site } from '@/data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© {year} {site.name} · 保留所有权利</p>
+    <p class="site-footer__contact">
+      联系：
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="site-footer__rss" href="/rss.xml">RSS 订阅</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-5);
+    margin-top: var(--space-7);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__rss {
+    margin-inline-start: var(--space-3);
+  }
+
+  @media (min-width: 768px) {
+    .site-footer__inner {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+</style>

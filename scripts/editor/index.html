@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>相册编辑器 · 光隙照片集</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#251e19;background:#f7f4ee;color-scheme:light;--paper:#fffdf8;--line:#e7dfd4;--accent:#884529;--muted:#63584e}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}main{width:min(100% - 32px,760px);margin:0 auto;padding:36px 0 60px}
+header{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(29px,6vw,45px);line-height:1.1;margin:0}h2{font-size:1.1rem;margin:0 0 16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;color:var(--muted)}
+input,textarea,select{width:100%;padding:9px 11px;border:1px solid #d3c7bb;border-radius:8px;background:#fff;color:#251e19}
+textarea{resize:vertical;min-height:86px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.wide{grid-column:1/-1}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:15px}
+button{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--accent);padding:7px 13px;cursor:pointer}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;width:85px;height:72px;object-fit:cover;border-radius:9px;background:#ede6da}
+#preview{width:100%;height:auto;max-height:280px;object-fit:contain;margin-top:12px}
+[hidden]{display:none!important}.entry{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.entry p{margin:3px 0;color:var(--muted);overflow-wrap:anywhere}.entry strong{overflow-wrap:anywhere}
+#notice{position:sticky;bottom:10px;background:var(--paper);color:var(--accent);border-radius:8px;padding:8px 12px}
+#notice:empty{display:none}dialog{width:min(100% - 24px,560px);padding:22px;border:1px solid var(--line);border-radius:16px;color:inherit;background:var(--paper)}
+@media(max-width:540px){main{padding-top:20px}.fields{grid-template-columns:1fr}.entry{grid-template-columns:auto minmax(0,1fr)}.entry .actions{grid-column:2;margin-top:0}header{align-items:start;flex-direction:column}}
+</style>
+<script type="module" src="/client.js"></script>
+</head>
+<body><main>
+<header><h1>相册编辑器</h1><label>正在编辑<select id="category"></select></label></header>
+<section class="panel">
+<h2>公网发布</h2>
+<p id="publish-target">正在读取 Cloudflare Pages 配置…</p>
+<p id="publish-status" role="status" style="white-space:pre-wrap"></p>
+<div class="actions"><button id="publish" class="primary" type="button" disabled>检查并发布</button><a id="published-link" target="_blank" rel="noopener" hidden>打开公网网站</a></div>
+</section>
+<section class="panel"><h2>添加照片</h2>
+<form id="upload">
+<div class="fields">
+<label class="wide">选择照片<input name="file" type="file" accept=".jpg,.jpeg,.png,.webp,.tif,.tiff" required><img id="preview" alt="待上传照片预览" hidden></label>
+<label>标题<input name="title" maxlength="120" required></label>
+<label>分组<select name="group"></select></label>
+<label class="wide">画面描述<input name="alt" minlength="4" maxlength="120" required></label>
+<label class="wide">单张说明<textarea name="description" maxlength="5000" placeholder="点开照片后显示"></textarea></label>
+</div>
+<div class="actions"><button class="primary">添加到相册</button></div>
+</form></section>
+<section class="panel"><h2>分组和感悟</h2>
+<label>分组<select id="group-picker"></select></label>
+<form id="group-form"><div class="fields">
+<label class="wide">分组标题<input name="title" maxlength="120" required placeholder="例如「城堡附近 · 傍晚」"></label>
+<label>组说明<textarea name="description" maxlength="5000"></textarea></label>
+<label>感悟<textarea name="reflection" maxlength="5000"></textarea></label>
+</div><div class="actions"><button class="primary">保存分组</button><button id="remove-group" type="button" hidden>移除分组</button></div></form>
+</section>
+<section class="panel"><h2>已有照片</h2><div id="photos"></div></section>
+<p role="status" id="notice"></p>
+<dialog id="edit" aria-labelledby="edit-title"><h2 id="edit-title">编辑照片</h2><p id="edit-notice" role="status"></p><form id="edit-form">
+<div class="fields">
+<label>标题<input name="title" maxlength="120" required></label>
+<label>分组<select name="group"></select></label>
+<label class="wide">画面描述<input name="alt" minlength="4" maxlength="120" required></label>
+<label class="wide">单张说明<textarea name="description" maxlength="5000"></textarea></label>
+</div><div class="actions"><button class="primary">保存照片</button><button id="close-edit" type="button">取消</button></div>
+</form></dialog>
+</main></body></html>

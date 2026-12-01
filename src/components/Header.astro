@@ -1,0 +1,75 @@
+---
+import { site } from '@/data/site';
+
+// 通过 prop 高亮当前导航项
+const { current = '/' } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="/">{site.name}</a>
+    <nav class="site-header__nav" aria-label="主导航">
+      {
+        site.nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.href === current ? 'page' : undefined}
+            class:list={[
+              'site-header__link',
+              { 'site-header__link--active': item.href === current },
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: var(--header-height);
+  }
+
+  .site-header__brand {
+    font-size: var(--text-md);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .site-header__nav {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .site-header__link {
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .site-header__link:hover {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+  }
+
+  .site-header__link--active {
+    color: var(--color-accent);
+  }
+</style>

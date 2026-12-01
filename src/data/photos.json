@@ -1,0 +1,490 @@
+{
+  "categories": [
+    {
+      "slug": "photography",
+      "label": "摄影"
+    },
+    {
+      "slug": "travel",
+      "label": "旅行"
+    },
+    {
+      "slug": "crafts",
+      "label": "手作"
+    },
+    {
+      "slug": "cycling",
+      "label": "骑行"
+    },
+    {
+      "slug": "disney",
+      "label": "迪士尼"
+    },
+    {
+      "slug": "garden",
+      "label": "一尺花园"
+    }
+  ],
+  "photos": [
+    {
+      "id": "disney/20261127-01-donald-on-the-lake",
+      "category": "disney",
+      "filename": "20261127-01-donald-on-the-lake.jpg",
+      "title": "湖上的唐老鸭",
+      "alt": "巨大的蓝衣唐老鸭浮在湖上，黄色纽扣和红领结倒映在水中",
+      "description": "晴天的湖面很平静，唐老鸭身上的亮色一直延伸到倒影里。",
+      "featured": true,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 768,
+      "height": 1024,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261127-01-donald-on-the-lake/w400.avif",
+          "webp": "/photos/disney/20261127-01-donald-on-the-lake/w400.webp"
+        }
+      },
+      "dominantColor": "#7c8d9b"
+    },
+    {
+      "id": "disney/20261127-02-park-entrance",
+      "category": "disney",
+      "filename": "20261127-02-park-entrance.jpg",
+      "title": "米奇花坛与入口钟楼",
+      "alt": "蓝天下的迪士尼入口钟楼前，草坡上的白色小花拼成米奇头像",
+      "description": "入口的钟楼和草坡上的米奇花坛，都落在午后的阳光里。",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261127-02-park-entrance/w400.avif",
+          "webp": "/photos/disney/20261127-02-park-entrance/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/20261127-02-park-entrance/w800.avif",
+          "webp": "/photos/disney/20261127-02-park-entrance/w800.webp"
+        }
+      },
+      "dominantColor": "#7a8594"
+    },
+    {
+      "id": "disney/20261127-03-parade-banner",
+      "category": "disney",
+      "filename": "20261127-03-parade-banner.jpg",
+      "title": "蓝色队伍穿过广场",
+      "alt": "蓝衣巡游演员举着蓝金色横幡，走过站满观众的广场",
+      "description": "横幡从人群前经过，蓝色服装和树影留在同一个画面里。",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261127-03-parade-banner/w400.avif",
+          "webp": "/photos/disney/20261127-03-parade-banner/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/20261127-03-parade-banner/w800.avif",
+          "webp": "/photos/disney/20261127-03-parade-banner/w800.webp"
+        }
+      },
+      "dominantColor": "#88868a"
+    },
+    {
+      "id": "disney/20261127-04-parade-wave",
+      "category": "disney",
+      "filename": "20261127-04-parade-wave.jpg",
+      "title": "巡游途中挥手的一刻",
+      "alt": "蓝衣巡游演员在阳光下举手致意，身后是沿路观看的人群",
+      "description": "蓝衣队伍走近时，最前面的演员把手举了起来。",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261127-04-parade-wave/w400.avif",
+          "webp": "/photos/disney/20261127-04-parade-wave/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/20261127-04-parade-wave/w800.avif",
+          "webp": "/photos/disney/20261127-04-parade-wave/w800.webp"
+        }
+      },
+      "dominantColor": "#868283"
+    },
+    {
+      "id": "disney/20261127-05-parade-float",
+      "category": "disney",
+      "filename": "20261127-05-parade-float.jpg",
+      "title": "蓝色花车上的背影",
+      "alt": "蓝色花车的星形顶饰下，一个棕色熊角色背对镜头站在金色栏杆旁",
+      "description": "花车驶过后，蓝色栏杆、金色星饰和熊的背影还留在画面里。==========",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 768,
+      "height": 1024,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261127-05-parade-float/w400.avif",
+          "webp": "/photos/disney/20261127-05-parade-float/w400.webp"
+        }
+      },
+      "dominantColor": "#aaaeb3"
+    },
+    {
+      "id": "travel/sample-vert-06",
+      "category": "travel",
+      "filename": "sample-vert-06.jpg",
+      "title": "无日期湖景",
+      "alt": "无拍摄日期的竖幅蓝色湖景",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-11-26",
+      "dateSource": "mtime",
+      "width": 1200,
+      "height": 1800,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/sample-vert-06/w400.avif",
+          "webp": "/photos/travel/sample-vert-06/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/sample-vert-06/w800.avif",
+          "webp": "/photos/travel/sample-vert-06/w800.webp"
+        }
+      },
+      "dominantColor": "#6093ad"
+    },
+    {
+      "id": "disney/20261124-01-chief-bogo",
+      "category": "disney",
+      "filename": "20261124-01-chief-bogo.jpg",
+      "title": "牛局长站在讲台前",
+      "alt": "穿紫色警服的牛局长站在木质讲台后，背后是动物城地图",
+      "description": "讲台上的警徽、制服上的名牌和身后的地图，把警局布置得很有实感。",
+      "featured": false,
+      "takenAt": "2026-11-24",
+      "dateSource": "exif",
+      "width": 768,
+      "height": 1024,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261124-01-chief-bogo/w400.avif",
+          "webp": "/photos/disney/20261124-01-chief-bogo/w400.webp"
+        }
+      },
+      "dominantColor": "#7a573d"
+    },
+    {
+      "id": "disney/20261124-02-white-paw-warehouse",
+      "category": "disney",
+      "filename": "20261124-02-white-paw-warehouse.jpg",
+      "title": "冰雪里的白掌加工厂",
+      "alt": "蓝光照着挂满冰凌的红色货车，吊臂在上方吊起一袋货物",
+      "description": "从红色货车的冰凌到半空中的网袋，整条街都笼在冷蓝色灯光里。",
+      "featured": false,
+      "takenAt": "2026-11-24",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261124-02-white-paw-warehouse/w400.avif",
+          "webp": "/photos/disney/20261124-02-white-paw-warehouse/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/20261124-02-white-paw-warehouse/w800.avif",
+          "webp": "/photos/disney/20261124-02-white-paw-warehouse/w800.webp"
+        }
+      },
+      "dominantColor": "#353d58"
+    },
+    {
+      "id": "disney/20261124-03-zootopia-neon",
+      "category": "disney",
+      "filename": "20261124-03-zootopia-neon.jpg",
+      "title": "霓虹下的沙漠皇后剧院",
+      "alt": "疯狂动物城的彩色霓虹招牌和红灯笼照亮剧院外墙，游览车经过拱门",
+      "description": "暖橙色招牌和屋檐下的红灯笼，把这段街景照得像一场演出。",
+      "featured": true,
+      "takenAt": "2026-11-24",
+      "dateSource": "exif",
+      "width": 1024,
+      "height": 768,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/20261124-03-zootopia-neon/w400.avif",
+          "webp": "/photos/disney/20261124-03-zootopia-neon/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/20261124-03-zootopia-neon/w800.avif",
+          "webp": "/photos/disney/20261124-03-zootopia-neon/w800.webp"
+        }
+      },
+      "dominantColor": "#4d2924"
+    },
+    {
+      "id": "cycling/sample-small-10",
+      "category": "cycling",
+      "filename": "sample-small-10.jpg",
+      "title": "小图测试",
+      "alt": "小尺寸测试图：粉紫色天空下的远山（验证不放大策略）",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-10-21",
+      "dateSource": "exif",
+      "width": 640,
+      "height": 427,
+      "src": {
+        "400": {
+          "avif": "/photos/cycling/sample-small-10/w400.avif",
+          "webp": "/photos/cycling/sample-small-10/w400.webp"
+        }
+      },
+      "dominantColor": "#63535c"
+    },
+    {
+      "id": "photography/sample-horiz-01",
+      "category": "photography",
+      "filename": "sample-horiz-01.jpg",
+      "title": "黄昏山影",
+      "alt": "黄昏时分的橙色天空与远山剪影",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-09-12",
+      "dateSource": "exif",
+      "width": 1600,
+      "height": 1000,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/sample-horiz-01/w400.avif",
+          "webp": "/photos/photography/sample-horiz-01/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/sample-horiz-01/w800.avif",
+          "webp": "/photos/photography/sample-horiz-01/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/sample-horiz-01/w1600.avif",
+          "webp": "/photos/photography/sample-horiz-01/w1600.webp"
+        }
+      },
+      "dominantColor": "#765b43"
+    },
+    {
+      "id": "photography/sample-square-03",
+      "category": "photography",
+      "filename": "sample-square-03.jpg",
+      "title": "方幅山景",
+      "alt": "方图格式的暗调山景与浅色天空",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-09-12",
+      "dateSource": "exif",
+      "width": 1200,
+      "height": 1200,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/sample-square-03/w400.avif",
+          "webp": "/photos/photography/sample-square-03/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/sample-square-03/w800.avif",
+          "webp": "/photos/photography/sample-square-03/w800.webp"
+        }
+      },
+      "dominantColor": "#4d6047"
+    },
+    {
+      "id": "photography/sample-vert-02",
+      "category": "photography",
+      "filename": "sample-vert-02.jpg",
+      "title": "竖幅日落",
+      "alt": "竖构图的金黄色日落与青色山体",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-09-12",
+      "dateSource": "exif",
+      "width": 1000,
+      "height": 1600,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/sample-vert-02/w400.avif",
+          "webp": "/photos/photography/sample-vert-02/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/sample-vert-02/w800.avif",
+          "webp": "/photos/photography/sample-vert-02/w800.webp"
+        }
+      },
+      "dominantColor": "#7c9769"
+    },
+    {
+      "id": "cycling/sample-vert-09",
+      "category": "cycling",
+      "filename": "sample-vert-09.jpg",
+      "title": "夜骑月升",
+      "alt": "竖构图的深蓝夜空与橙色月亮骑行场景",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-08-03",
+      "dateSource": "exif",
+      "width": 1080,
+      "height": 1920,
+      "src": {
+        "400": {
+          "avif": "/photos/cycling/sample-vert-09/w400.avif",
+          "webp": "/photos/cycling/sample-vert-09/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/cycling/sample-vert-09/w800.avif",
+          "webp": "/photos/cycling/sample-vert-09/w800.webp"
+        }
+      },
+      "dominantColor": "#777248"
+    },
+    {
+      "id": "travel/sample-horiz-04",
+      "category": "travel",
+      "filename": "sample-horiz-04.jpg",
+      "title": "湖光山色",
+      "alt": "旅行中的湖光山色，蓝色湖面倒映天空",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-06-18",
+      "dateSource": "exif",
+      "width": 2048,
+      "height": 1365,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/sample-horiz-04/w400.avif",
+          "webp": "/photos/travel/sample-horiz-04/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/sample-horiz-04/w800.avif",
+          "webp": "/photos/travel/sample-horiz-04/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/sample-horiz-04/w1600.avif",
+          "webp": "/photos/travel/sample-horiz-04/w1600.webp"
+        }
+      },
+      "dominantColor": "#627b87"
+    },
+    {
+      "id": "travel/sample-rot6-05",
+      "category": "travel",
+      "filename": "sample-rot6-05.jpg",
+      "title": "旋转载体",
+      "alt": "手机竖拍旋转后的粉色调山景（验证 EXIF 方向修正）",
+      "description": "",
+      "featured": true,
+      "takenAt": "2026-06-18",
+      "dateSource": "exif",
+      "width": 1600,
+      "height": 1000,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/sample-rot6-05/w400.avif",
+          "webp": "/photos/travel/sample-rot6-05/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/sample-rot6-05/w800.avif",
+          "webp": "/photos/travel/sample-rot6-05/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/sample-rot6-05/w1600.avif",
+          "webp": "/photos/travel/sample-rot6-05/w1600.webp"
+        }
+      },
+      "dominantColor": "#b19a9e"
+    },
+    {
+      "id": "crafts/sample-horiz-07",
+      "category": "crafts",
+      "filename": "sample-horiz-07.jpg",
+      "title": "手作暖棕",
+      "alt": "手作场景的暖棕色木质背景",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-04-12",
+      "dateSource": "exif",
+      "width": 1600,
+      "height": 1067,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/sample-horiz-07/w400.avif",
+          "webp": "/photos/crafts/sample-horiz-07/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/sample-horiz-07/w800.avif",
+          "webp": "/photos/crafts/sample-horiz-07/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/crafts/sample-horiz-07/w1600.avif",
+          "webp": "/photos/crafts/sample-horiz-07/w1600.webp"
+        }
+      },
+      "dominantColor": "#8b6e5a"
+    },
+    {
+      "id": "crafts/sample-square-08",
+      "category": "crafts",
+      "filename": "sample-square-08.jpg",
+      "title": "sample-square-08",
+      "alt": "方构图的手作场景：暖色台灯下的手工皮具与工具",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-04-12",
+      "dateSource": "exif",
+      "width": 1400,
+      "height": 1400,
+      "src": {
+        "400": {
+          "avif": "/photos/crafts/sample-square-08/w400.avif",
+          "webp": "/photos/crafts/sample-square-08/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/crafts/sample-square-08/w800.avif",
+          "webp": "/photos/crafts/sample-square-08/w800.webp"
+        }
+      },
+      "dominantColor": "#7d8e78"
+    },
+    {
+      "id": "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac",
+      "category": "garden",
+      "filename": "3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac.jpeg",
+      "title": "大零号湾标题",
+      "alt": "大零号湾 画面描述",
+      "description": "大零号湾说明",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.webp"
+        }
+      },
+      "dominantColor": "#6d5847"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "disney": [
+    {
+      "id": "park",
+      "title": "园区随拍",
+      "description": "入口钟楼前的米奇花坛，还有湖面上倒映的唐老鸭。",
+      "reflection": "",
+      "photoIds": [
+        "disney/20261127-02-park-entrance",
+        "disney/20261127-01-donald-on-the-lake"
+      ]
+    },
+    {
+      "id": "zootopia",
+      "title": "疯狂动物城",
+      "description": "霓虹照亮剧院外墙，蓝光落在结冰的货车上，牛局长站在警局讲台前。",
+      "reflection": "",
+      "photoIds": [
+        "disney/20261124-03-zootopia-neon",
+        "disney/20261124-02-white-paw-warehouse",
+        "disney/20261124-01-chief-bogo"
+      ]
+    },
+    {
+      "id": "parade",
+      "title": "午后的巡游",
+      "description": "从蓝衣队伍走过广场，到花车驶过后留在镜头里的背影。",
+      "reflection": "",
+      "photoIds": [
+        "disney/20261127-03-parade-banner",
+        "disney/20261127-04-parade-wave",
+        "disney/20261127-05-parade-float"
+      ]
+    }
+  ],
+  "garden": [
+    {
+      "id": "68e0c903-dccf-4f31-8b8b-facb3a8c3223",
+      "title": "大零号湾店",
+      "description": "一尺花园大零号湾店，离学校最近的一尺花园",
+      "reflection": "",
+      "photoIds": [
+        "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac"
+      ]
+    }
+  ]
+}
