@@ -513,6 +513,62 @@
         }
       },
       "dominantColor": "#815344"
+    },
+    {
+      "id": "garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601",
+      "category": "garden",
+      "filename": "eb5e8f12-0b8c-43f5-922f-cd1ce116f601.jpeg",
+      "title": "拉花拿铁",
+      "alt": "一杯咖啡从早坐到晚",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.webp"
+        }
+      },
+      "dominantColor": "#a87c5f"
+    },
+    {
+      "id": "garden/d3d10bd9-3e54-4022-be12-586b4552a0a5",
+      "category": "garden",
+      "filename": "d3d10bd9-3e54-4022-be12-586b4552a0a5.jpeg",
+      "title": "帐篷",
+      "alt": "一尺花园店内的帐篷",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.webp"
+        }
+      },
+      "dominantColor": "#8e735f"
     }
   ]
 }
