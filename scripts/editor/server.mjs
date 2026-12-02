@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseEnv, promisify } from 'node:util';
 import { publish, publishTarget } from './publish.mjs';
+import { gitInfo, gitSync } from './git.mjs';
 
 const run = promisify(execFile);
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -22,6 +23,7 @@ let queue = Promise.resolve();
 let publishEnv = process.env;
 let target;
 let publishing = false;
+let pushing = false;
 
 async function transaction(callback) {
   const undo = [];
@@ -202,6 +204,10 @@ async function start() {
         if (req.url === '/') return send(200, 'text/html; charset=utf-8', page);
         if (req.url === '/client.js') return send(200, 'text/javascript; charset=utf-8', client);
         if (req.url === '/api/publish') return json(200, { target, publishing });
+        if (req.url === '/api/git') {
+          await queue;
+          return json(200, { ...(await gitInfo(root)), pushing });
+        }
         if (req.url === '/api/library') {
           await queue;
           const [data, groups] = await Promise.all([readJson(dataPath), readJson(groupsPath)]);
@@ -228,6 +234,20 @@ async function start() {
           return json(200, await work);
         } finally {
           publishing = false;
+        }
+      }
+      if (req.method === 'POST' && req.url === '/api/git') {
+        if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') return json(403, { error: '请从编辑器页面提交。' });
+        const request = await body(req);
+        if (publishing) return json(409, { error: '正在发布，请等发布结束后再推送。' });
+        if (pushing) return json(409, { error: '已有推送任务正在执行。' });
+        pushing = true;
+        const work = queue.then(() => gitSync(root, { message: request?.message, env: publishEnv }));
+        queue = work.catch(() => {});
+        try {
+          return json(200, await work);
+        } finally {
+          pushing = false;
         }
       }
       if (req.method === 'POST' && req.url === '/api/library') {

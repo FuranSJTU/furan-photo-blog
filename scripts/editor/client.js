@@ -100,6 +100,7 @@ async function submit(request, done = () => {}) {
     await refresh();
     render();
     $('notice').textContent = '已保存到本地相册。';
+    await setupGit.reload?.().catch?.(() => {});
   } catch (error) {
     $('notice').textContent = error.message;
     if (edit.open) $('edit-notice').textContent = error.message;
@@ -157,6 +158,56 @@ try {
 } catch (error) {
   $('notice').textContent = error.message;
 }
+
+async function setupGit() {
+  const summary = $('git-summary');
+  const status = $('git-status');
+  const control = $('git-push');
+  const message = $('git-message');
+  const load = async () => {
+    const response = await fetch('/api/git');
+    const info = await response.json();
+    if (!response.ok || !info.ok) {
+      summary.textContent = info.error || info.reason || '无法读取仓库状态。';
+      control.disabled = true;
+      return null;
+    }
+    const state = [];
+    if (info.changeCount) state.push(`${info.changeCount} 个文件待提交`);
+    if (info.ahead) state.push(`${info.ahead} 个提交待推送`);
+    if (info.behind) state.push(`落后远端 ${info.behind} 个提交`);
+    summary.textContent = `分支 ${info.branch} · ${state.length ? state.join('，') : '已与 GitHub 同步'}${info.lastCommit ? ' · 最近提交 ' + info.lastCommit : ''}`;
+    if (!message.value && info.changeCount) message.placeholder = `更新相册内容（${info.changeCount} 个文件）`;
+    control.disabled = Boolean(info.pushing) || (!info.changeCount && !info.ahead) || info.behind > 0;
+    return info;
+  };
+  if (!(await load().catch(() => null))) return;
+  control.onclick = async () => {
+    control.disabled = true;
+    status.textContent = '正在提交并推送…';
+    try {
+      const response = await fetch('/api/git', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message.value }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || '推送失败。');
+      status.textContent = data.noop
+        ? '没有需要推送的改动。'
+        : `已推送到 ${data.branch}${data.commit ? '（' + data.commit + '）' : ''}，Cloudflare 会在 1–2 分钟后重新构建。`;
+      message.value = '';
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      await load().catch(() => {});
+    }
+  };
+  setupGit.reload = load;
+  await load();
+}
+
+setupGit().catch((error) => { $('git-summary').textContent = error.message; });
 
 async function setupPublish() {
   const control = $('publish');

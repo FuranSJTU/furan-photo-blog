@@ -3,6 +3,8 @@
 originals/*
 !originals/.gitkeep
 !originals/*/
+# 分类目录里的原图同样不入库，只保留占位文件
+originals/*/*
 !originals/*/.gitkeep
 
 # 依赖

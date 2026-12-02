@@ -35,6 +35,7 @@ npm run verify  # 交付前自检门（必须全 PASS 才能交付）
 - 「分组和感悟」可新增、编辑或移除分组。移除组后，组内照片仍留在相册。
 - 「已有照片」支持改文字、换组和移除。移除的文件保留在仓库的 `.album-editor-trash/`。
 - 保存会同时更新照片资料、分组和必要的图片产物。上传支持 JPG、PNG、WebP、TIFF，每张不超过 20 MB；导入时使用 ExifTool。
+- 顶部「同步到 GitHub」面板可以写提交信息，一键 `git add -A` + 提交 + 推送 `main`，随后由 Cloudflare 自动构建上线；需要本机先完成一次 GitHub 授权。详见 [`docs/EDITOR_GIT_SYNC.md`](docs/EDITOR_GIT_SYNC.md)。
 - 开发预览可用 `npm run dev -- --port 4323`，公网更新仍走 Cloudflare 的构建与发布流程。
 
 ## 整理迪士尼相册

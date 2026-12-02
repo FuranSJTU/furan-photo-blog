@@ -485,6 +485,34 @@
         }
       },
       "dominantColor": "#6d5847"
+    },
+    {
+      "id": "disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1",
+      "category": "disney",
+      "filename": "d59ddcb5-4068-42a8-8c74-620c0f9882b1.jpeg",
+      "title": "七个小矮人过山车",
+      "alt": "排队30min",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.webp"
+        }
+      },
+      "dominantColor": "#815344"
     }
   ]
 }

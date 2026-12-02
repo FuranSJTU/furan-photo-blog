@@ -29,6 +29,12 @@ img{display:block;width:85px;height:72px;object-fit:cover;border-radius:9px;back
 <body><main>
 <header><h1>相册编辑器</h1><label>正在编辑<select id="category"></select></label></header>
 <section class="panel">
+<h2>同步到 GitHub</h2>
+<p id="git-summary">正在读取仓库状态…</p>
+<label>提交信息<input id="git-message" maxlength="200" placeholder="例如：新增 8 张迪士尼巡游照片（留空自动生成）"></label>
+<div class="actions"><button id="git-push" class="primary" type="button" disabled>提交并推送</button><span id="git-status" role="status" style="white-space:pre-wrap"></span></div>
+</section>
+<section class="panel">
 <h2>公网发布</h2>
 <p id="publish-target">正在读取 Cloudflare Pages 配置…</p>
 <p id="publish-status" role="status" style="white-space:pre-wrap"></p>
