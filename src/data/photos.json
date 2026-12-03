@@ -10,7 +10,12 @@
     },
     {
       "slug": "crafts",
-      "label": "手作"
+      "label": "高达模型"
+    },
+    {
+      "slug": "album-mx76yy20",
+      "label": "美酒佳肴",
+      "description": "五花马，千金裘，呼儿将出换美酒，与尔同消万古愁！"
     },
     {
       "slug": "cycling",
@@ -569,6 +574,35 @@
         }
       },
       "dominantColor": "#8e735f"
+    },
+    {
+      "id": "album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea",
+      "category": "album-mx76yy20",
+      "filename": "4ab0f690-ed86-428b-a6ee-5db4d90c6fea.jpeg",
+      "title": "薄荷乌鸡",
+      "alt": "薄荷紫苏乌鸡",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.webp"
+        }
+      },
+      "dominantColor": "#816e48",
+      "addedAt": "2026-12-03T07:02:26.887Z"
     }
   ]
 }
