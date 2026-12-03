@@ -98,7 +98,7 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
   /* 桌面：站名占主视角，介绍落在右下角，形成非对称的展览版式 */
   @media (min-width: 900px) {
     .exhibition-head {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
       row-gap: var(--space-4);
     }
 
@@ -110,7 +110,8 @@ const featured = all.filter((p) => p.featured).slice(0, 12);
       justify-self: end;
       margin-block: 0;
       max-width: var(--measure-hero);
-      text-align: end;
+      align-self: end;
+      text-align: start;
     }
 
     .exhibition-head :global(.cat-tabs-frame) { grid-column: 1 / -1; }
