@@ -459,5 +459,5 @@ log(`数据已写入 ${path.relative(root, dataFile)}（共 ${photos.length} 张
 
 const { validate } = await import('./validate-photos.mjs');
 if (validate() !== 0) process.exit(1);
-const content = await import('./validate-content.mjs');
+await import('./validate-content.mjs');
 process.exit(0);

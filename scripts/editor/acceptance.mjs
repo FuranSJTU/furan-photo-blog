@@ -17,7 +17,11 @@ for (const f of ['lib.mjs', 'actions.mjs', 'posts.mjs']) await fs.copyFile(path.
 
 const base = JSON.parse(await fs.readFile(path.join(repo, 'src/data/photos.json'), 'utf8'));
 const groups = JSON.parse(await fs.readFile(path.join(repo, 'src/data/album-sections.json'), 'utf8'));
-const keep = base.photos.filter((p) => p.category === "disney");
+const keep = ['first', 'second'].map((stem, index) => ({
+  id: 'disney/' + stem, category: 'disney', filename: stem + '.jpg',
+  title: '测试照片 ' + index, alt: '测试照片画面', order: index,
+}));
+for (const section of groups.disney ?? []) section.photoIds = [];
 // 为每张测试照片准备占位产物目录和原图
 for (const p of keep) {
   const stem = p.id.split('/')[1];

@@ -4,7 +4,7 @@ import BlogCard from '@/components/BlogCard.astro';
 import { archiveYears, getPublishedPosts } from '@/data/blog';
 
 export async function getStaticPaths() {
-  return (await archiveYears(await getPublishedPosts()))
+  return archiveYears(await getPublishedPosts())
     .filter(([year]) => /^\d{4}$/.test(year))
     .map(([year, list]) => ({ params: { year }, props: { list } }));
 }

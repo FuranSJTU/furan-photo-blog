@@ -21,13 +21,15 @@ let publishEnv = process.env;
 let target;
 let publishing = false;
 let pushing = false;
+const maxPhotoBytes = 40 * 1024 * 1024;
+const maxUploadBodyBytes = 4 * Math.ceil(maxPhotoBytes / 3) + 1024 * 1024;
 
 export async function ingest(request, category, data, groups) {
   const ext = path.extname(String(request.filename)).toLowerCase();
   const heic = ext === '.heic' || ext === '.heif';
   if (![...['.jpg', '.jpeg', '.png', '.webp', '.tiff', '.tif'], '.heic', '.heif'].includes(ext)) throw new Error('请选择 JPG、PNG、WebP、TIFF 或 HEIC 图片。');
   const bytes = Buffer.from(String(request.image ?? ''), 'base64');
-  if (!bytes.length || bytes.length > 40 * 1024 * 1024) throw new Error('单张照片必须小于 40 MB。');
+  if (!bytes.length || bytes.length > maxPhotoBytes) throw new Error('单张照片必须小于 40 MB。');
   const stem = randomUUID();
   // HEIC 统一转成 JPEG 落库：sharp 的 libvips 不带 HEIC 解码，靠 macOS sips 转码
   const filename = stem + (heic ? '.jpeg' : ext === '.tif' ? '.tiff' : ext);
@@ -37,13 +39,16 @@ export async function ingest(request, category, data, groups) {
     const source = path.join(scratch, 'originals', category, filename);
     await fs.mkdir(path.dirname(source), { recursive: true });
     await fs.mkdir(path.join(scratch, 'src/data'), { recursive: true });
+    await fs.mkdir(path.join(scratch, 'src/content/blog'), { recursive: true });
     await fs.mkdir(path.join(scratch, 'scripts'));
     await fs.symlink(path.join(root, 'node_modules'), path.join(scratch, 'node_modules'), 'dir');
     for (const script of ['process-photos.mjs', 'validate-photos.mjs', 'validate-content.mjs']) {
       await fs.copyFile(path.join(root, 'scripts', script), path.join(scratch, 'scripts', script));
     }
-    await fs.writeFile(path.join(scratch, 'src/data/photos.json'), JSON.stringify({ categories: data.categories, photos: [] }));
-    await fs.writeFile(path.join(scratch, 'src/data/album-sections.json'), JSON.stringify(groups));
+    // 暂存图库只包含正在导入的照片。真实相册分组和文章引用在写入后统一校验。
+    const { label } = data.categories.find(({ slug }) => slug === category);
+    await fs.writeFile(path.join(scratch, 'src/data/photos.json'), JSON.stringify({ categories: [{ slug: category, label }], photos: [] }));
+    await fs.writeFile(path.join(scratch, 'src/data/album-sections.json'), '{}');
     if (heic) {
       // 先落到临时文件再用 sips 转 JPEG：无损保留原始像素尺寸，EXIF 由后续 exiftool 步骤挑字段保留
       const raw = path.join(scratch, `incoming${ext}`);
@@ -126,12 +131,12 @@ async function validateLibrary() {
   await run(process.execPath, [path.join(root, 'scripts/validate-content.mjs')]);
 }
 
-async function body(req) {
+async function body(req, limit = 28 * 1024 * 1024) {
   let length = 0;
   const chunks = [];
   for await (const chunk of req) {
     length += chunk.length;
-    if (length > 28 * 1024 * 1024) throw new Error('请求太大。');
+    if (length > limit) throw new Error('请求太大。');
     chunks.push(chunk);
   }
   return JSON.parse(Buffer.concat(chunks).toString());
@@ -242,7 +247,7 @@ async function start() {
       }
       if (req.method === 'POST' && req.url === '/api/library') {
         if (req.headers.origin !== origin || req.headers['content-type'] !== 'application/json') return json(403, { error: '请从编辑器页面提交。' });
-        const request = await body(req);
+        const request = await body(req, maxUploadBodyBytes);
         if (publishing) return json(409, { error: '正在发布，请等发布结束后再保存。' });
         const work = queue.then(() => mutate(request));
         queue = work.catch(() => {});

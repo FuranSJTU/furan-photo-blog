@@ -262,19 +262,21 @@ function renderQueue() {
 $('start-upload').addEventListener('click', async () => {
   const pending = queue.filter((q) => q.status === 'pending' || q.status === 'failed');
   let ok = 0, fail = 0;
+  const warnings = [];
   for (const item of pending) {
     if (!item.alt.trim()) { item.status = 'failed'; item.error = '画面描述未填写'; fail++; continue; }
     item.status = 'uploading'; renderQueue();
     try {
       const image = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result.split(',')[1]); r.onerror = reject; r.readAsDataURL(item.file); });
-      await api('/api/library', { action: 'upload', category: category.value, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group });
+      const result = await api('/api/library', { action: 'upload', category: category.value, filename: item.file.name, image, title: item.title, alt: item.alt, description: item.description, group: item.group });
       item.status = 'done'; ok++;
+      if (result.warning) warnings.push(item.file.name + '：' + result.warning);
       objectURLs.get(item) && URL.revokeObjectURL(objectURLs.get(item));
     } catch (error) { item.status = 'failed'; item.error = error.message; fail++; }
     renderQueue();
   }
   await refresh(); renderAll();
-  $('upload-status').textContent = `完成：成功 ${ok} 张，失败 ${fail} 张。`;
+  $('upload-status').textContent = [`完成：成功 ${ok} 张，失败 ${fail} 张。`, ...warnings].join(' ');
 });
 
 // ---------------------------------------------------------------- 相册页

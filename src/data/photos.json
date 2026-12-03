@@ -471,6 +471,88 @@
         }
       },
       "dominantColor": "#7d8e78"
+    },
+    {
+      "id": "disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0",
+      "category": "disney",
+      "filename": "fe3e1a00-289b-4d82-9d71-c7c1fe0015f0.jpeg",
+      "title": "12.2",
+      "alt": "创极速光轮",
+      "description": "排队30min",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w400.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w800.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1200.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1600.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w2400.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w5700.avif",
+          "webp": "/photos/disney/fe3e1a00-289b-4d82-9d71-c7c1fe0015f0/w5700.webp"
+        }
+      },
+      "dominantColor": "#032655",
+      "addedAt": "2026-12-03T13:34:59.918Z"
+    },
+    {
+      "id": "disney/872c7143-9d58-4db2-9481-5f199a2179cb",
+      "category": "disney",
+      "filename": "872c7143-9d58-4db2-9481-5f199a2179cb.jpeg",
+      "title": "12.2",
+      "alt": "创极速光轮",
+      "description": "排队30min",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w400.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w800.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1200.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1600.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w2400.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w5700.avif",
+          "webp": "/photos/disney/872c7143-9d58-4db2-9481-5f199a2179cb/w5700.webp"
+        }
+      },
+      "dominantColor": "#02184f",
+      "addedAt": "2026-12-03T13:35:26.685Z"
     }
   ]
 }

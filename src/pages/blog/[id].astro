@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import BlogCover from '@/components/BlogCover.astro';
 import BlogCard from '@/components/BlogCard.astro';
-import { blogCover, blogDate, blogHref, getPublishedPosts, postsForPhoto, relatedPosts, tableOfContents, tagHref } from '@/data/blog';
+import { blogCover, blogDate, blogHref, getPublishedPosts, relatedPosts, tableOfContents, tagHref } from '@/data/blog';
 import { renderMarkdown } from '@/data/markdown';
 import photosData from '@/data/photos.json';
 import '@/styles/article.css';
@@ -147,5 +147,5 @@ const bodyHtml = renderMarkdown(post.body ?? '');
   :global(.post-photo figcaption) { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
   :global(.post-photo figcaption a) { color: var(--color-text); text-decoration: none; }
   :global(.post-photo figcaption a:hover) { color: var(--color-accent); }
-  :global(.post-missing) { color: var(--color-danger, #b23a3a); font-size: var(--text-sm); border: var(--stroke) dashed currentColor; padding: var(--space-3); border-radius: var(--radius-md); }
+  :global(.post-missing) { color: var(--color-danger); font-size: var(--text-sm); border: var(--stroke) dashed currentColor; padding: var(--space-3); border-radius: var(--radius-md); }
 </style>

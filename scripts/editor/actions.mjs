@@ -262,7 +262,7 @@ export async function trashList() {
   return items.sort((a, b) => b.removedAt.localeCompare(a.removedAt));
 }
 
-export async function trashRestore(key, data, groups) {
+export async function trashRestore(key, data, _groups) {
   if (!/^[a-f0-9-]{36}$/.test(key)) throw new Error('回收站条目无效。');
   const dir = path.join(trash, key);
   const recordRaw = await fs.readFile(path.join(dir, 'records.json'), 'utf8').then(JSON.parse, () => null);

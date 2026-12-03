@@ -10,9 +10,9 @@
   --color-surface: #ffffff;
   --color-text: #1d1d1f;
   /* 次要文字：对 #f5f5f7 约 4.8:1，满足小字 AA；#86868b 仅用于大字号/装饰 */
-  --color-text-muted: #6e6e73;
+  --color-text-muted: #66666b;
   --color-text-faint: #86868b;
-  --color-accent: #0071e3;
+  --color-accent: #0066cc;
   --color-accent-contrast: #ffffff;
   /* 正文内链接：白底/灰底均 ≥4.5:1 */
   --color-link: #0066cc;
@@ -21,7 +21,7 @@
   --color-danger: #ff3b30;
 
   /* 焦点环 */
-  --color-focus: #0071e3;
+  --color-focus: #0066cc;
 
   /* 字号阶梯 */
   --text-xs: 0.75rem; /* 12px 辅助说明 */

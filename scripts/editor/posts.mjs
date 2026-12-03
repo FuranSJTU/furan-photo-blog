@@ -32,7 +32,7 @@ export async function listPosts(data) {
 export async function readPost(id) {
   if (!FILE_RE.test(id)) throw new Error('文章标识无效。');
   const file = path.join(blogDir, `${id}.md`);
-  const raw = await fs.readFile(file, 'utf8').catch((e) => { throw new Error('文章不存在。'); });
+  const raw = await fs.readFile(file, 'utf8').catch(() => { throw new Error('文章不存在。'); });
   const { meta, body } = parseFrontmatter(raw);
   return { id, meta, body, raw };
 }

@@ -219,7 +219,7 @@ function readTokens() {
   check('M1-3', ok, ok ? '0 errors / 0 warnings / 0 hints' : out.slice(-200));
 }
 
-// M1-5：无横向滚动风险（固定宽度 / 100vw）
+// M1-5：防止布局宽度超过 320px 小屏；允许控件尺寸和 max-width 上限
 {
   const cssDir = path.join(root, 'dist', '_astro');
   let bad = [];
@@ -228,14 +228,14 @@ function readTokens() {
     for (const f of readdirSync(cssDir)) {
       if (!f.endsWith('.css')) continue;
       const css = readFileSync(path.join(cssDir, f), 'utf8');
-      const fixed = [...css.matchAll(/(?:min-width|width)\s*:\s*(\d+)px/g)]
+      const fixed = [...css.matchAll(/(?:^|[;{])\s*(?:min-width|width)\s*:\s*(\d+)px/g)]
         .map((m) => Number(m[1]))
-        .filter((n) => n > 1);
+        .filter((n) => n > 320);
       if (fixed.length) bad.push(`${f}: ${[...new Set(fixed)].join(',')}`);
       vw += (css.match(/100vw/g) || []).length;
     }
   }
-  check('M1-5', bad.length === 0 && vw === 0, bad.length === 0 && vw === 0 ? '无 >1px 固定宽度、无 100vw' : `bad=${bad.join('; ')} vw=${vw}`);
+  check('M1-5', bad.length === 0 && vw === 0, bad.length === 0 && vw === 0 ? '无超过 320px 的固定宽度、无 100vw' : `bad=${bad.join('; ')} vw=${vw}`);
 }
 
 // M1-6：对比度（浅色+深色，正文/次要/主色/焦点环 vs 背景与表面）
@@ -482,9 +482,11 @@ const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) :
 async function verifyPhotoPipeline(root, projectRoot) {
   const run = (script) => sh(process.execPath, [path.join(root, 'scripts', script)], { cwd: root });
   mkdirSync(path.join(root, 'src', 'data'), { recursive: true });
+  mkdirSync(path.join(root, 'src', 'content', 'blog'), { recursive: true });
+  writeFileSync(path.join(root, 'src', 'data', 'album-sections.json'), '{}');
   mkdirSync(path.join(root, 'scripts'));
   symlinkSync(path.join(projectRoot, 'node_modules'), path.join(root, 'node_modules'), 'junction');
-  for (const script of ['make-sample-photos.mjs', 'process-photos.mjs', 'validate-photos.mjs']) {
+  for (const script of ['make-sample-photos.mjs', 'process-photos.mjs', 'validate-photos.mjs', 'validate-content.mjs']) {
     copyFileSync(path.join(projectRoot, 'scripts', script), path.join(root, 'scripts', script));
   }
 
@@ -640,7 +642,7 @@ async function verifyPhotoPipeline(root, projectRoot) {
         : `缺失=${missing.map(p=>p.id).join(',')} 非法=${valid.map(p=>p.id+':'+p.dateSource).join(',')}`);
   }
 
-  // ADV-9b（举一反三）：整类删除后条目和产物被清理
+  // ADV-9b：换机器缺整类原图时，已发布条目与产物应保留
   {
     // 选照片最少的分类做删除→清理→还原测试
     const d = JSON.parse(readFileSync(dataFile, 'utf8'));
@@ -676,11 +678,10 @@ async function verifyPhotoPipeline(root, projectRoot) {
       const r = run('process-photos.mjs');
       const dAfter = JSON.parse(readFileSync(dataFile, 'utf8'));
       const remaining = dAfter.photos.filter((p) => p.category === testCat);
-      const pubGone = !existsSync(pubDir) || readdirSync(pubDir).filter(f => !f.startsWith('.')).length === 0;
-      pass = r.status === 0 && remaining.length === 0 && pubGone;
-      detail = pass
-        ? `整类删除 ${testCat}（${catPhotos.length} 张）后条目和产物清理成功`
-        : `清理失败：remaining=${remaining.length} pubGone=${pubGone} exit=${r.status}`;
+      const assetsKept = pubSnapshot.size > 0 && [...pubSnapshot].every(([file, content]) =>
+        existsSync(file) && readFileSync(file).equals(content));
+      pass = r.status === 0 && catPhotos.every(({ id }) => remaining.some((photo) => photo.id === id)) && assetsKept;
+      detail = `缺少原图时保留 ${remaining.length}/${catPhotos.length} 张，产物完整=${assetsKept}，退出码=${r.status}`;
     } finally {
       // 还原
       if (existsSync(path.join(root, '.verify-adv9-guard', testCat))) {
@@ -847,10 +848,7 @@ async function verifyPhotoPipeline(root, projectRoot) {
     check('ADV-12b', pass, detail);
   }
 
-  // M6-1（举一反三）：整类照片全部移除、原图目录随之删除后，
-  // 该分类的产物目录与分类条目不得残留（M6 100 张压测发现的泄漏路径）。
-  // 流程：复制一张样图到临时分类 → 入库 → 删除原图与目录 → 跑管线 →
-  // 断言条目/产物/分类全部清除 → finally 还原状态。
+  // M6-1：显式移除原图与公开产物后，管线收尾清理索引和空分类。
   {
     const d = JSON.parse(readFileSync(dataFile, 'utf8'));
     const srcPhoto = d.photos[0];
@@ -872,9 +870,10 @@ async function verifyPhotoPipeline(root, projectRoot) {
       const d1 = JSON.parse(readFileSync(dataFile, 'utf8'));
       const entered = r1.status === 0 && d1.photos.some((p) => p.id === newId);
 
-      // 只删原图与分类目录，产物目录留给管线清理（这正是被测的泄漏路径）
+      // 同时移除公开产物，模拟显式删除，而非换机器后缺少原图。
       rmSync(newOrig, { force: true });
       rmdirSync(slugDir);
+      rmSync(path.join(root, 'public', 'photos', slug, stem), { recursive: true, force: true });
       const r2 = run('process-photos.mjs');
       const d2 = JSON.parse(readFileSync(dataFile, 'utf8'));
       const entryGone = !d2.photos.some((p) => p.id === newId);
@@ -906,7 +905,7 @@ async function verifyPhotoPipeline(root, projectRoot) {
     writeFileSync(groupsFile, '{}');
     const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
     const category = 'photography';
-    await mutate({ action: 'group', category, title: '测试组', reflection: '测试感悟' });
+    await mutate({ action: 'group-save', category, title: '测试组', reflection: '测试感悟' });
     const group = read(groupsFile)[category][0];
     const before = read(dataFile).photos;
     const sample = readFileSync(path.join(root, 'originals/photography/sample-horiz-01.jpg'));
@@ -919,15 +918,15 @@ async function verifyPhotoPipeline(root, projectRoot) {
     const uploaded = after.length === before.length + 1 && photo
       && existsSync(path.join(root, 'public', photo.src[400].webp))
       && read(groupsFile)[category][0].photoIds.includes(photo.id);
-    await mutate({ action: 'edit', id: photo.id, category, title: '编辑后的标题', alt: photo.alt, description: '新的说明', group: group.id });
-    await mutate({ action: 'remove-group', id: group.id, category });
+    await mutate({ action: 'photo-edit', id: photo.id, category, title: '编辑后的标题', alt: photo.alt, description: '新的说明', group: group.id });
+    await mutate({ action: 'group-delete', id: group.id, category });
     const edited = read(dataFile).photos.find(({ id }) => id === photo.id)?.description === '新的说明'
       && read(groupsFile)[category].length === 0;
-    await mutate({ action: 'remove', id: photo.id, category });
+    await mutate({ action: 'photo-remove', id: photo.id, category });
     const recovered = readdirSync(path.join(root, '.album-editor-trash')).some((entry) => {
       const dir = path.join(root, '.album-editor-trash', entry);
-      return existsSync(path.join(dir, 'original', photo.filename))
-        && existsSync(path.join(dir, 'images/w400.webp'));
+      return existsSync(path.join(dir, 'originals', category, photo.filename))
+        && existsSync(path.join(dir, 'images', category, path.basename(photo.id), 'w400.webp'));
     });
     const removed = read(dataFile).photos.length === before.length && recovered;
     check('M8-10', Boolean(uploaded && edited && removed), `上传=${Boolean(uploaded)}，改字及分组=${edited}，移除及保留备份=${removed}`);
@@ -1075,6 +1074,9 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
         tag, children: [], dataset: {}, style: {}, attrs: {}, offsetParent: {},
         classList: { contains: () => false, add() {} },
         append(...nodes) { this.children.push(...nodes); },
+        replaceChildren(...nodes) { this.children = nodes; },
+        scrollIntoView() {},
+        removeAttribute(name) { delete this.attrs[name]; },
         remove() { elements.splice(elements.indexOf(this), 1); },
         setAttribute(name, value) { this.attrs[name] = value; },
         focus() { focused = this; },
@@ -1105,23 +1107,24 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
     const window = new TestTarget();
     const location = { hash: '', pathname: '/', search: '' };
     const history = { pushState: (_state, _title, url) => { location.hash = url.startsWith('#') ? url : ''; } };
-    const context = { document, window, location, history };
+    const context = { document, window, location, history, requestAnimationFrame() {} };
     runInNewContext(inline, context);
     runInNewContext(readDist(path.join('_astro', bundle)), context);
     card.dispatchEvent(new Event('click'));
     const dialog = document.getElementById('lightbox');
-    const image = elements.find((element) => element.tag === 'img');
+    const image = dialog.querySelector('.lightbox__img');
     const first = dialog?.open && image?.src && image.alt === expected.alt
       && location.hash === `#${card.dataset.photoId}` && focused?.className === 'lightbox__close';
     const source = elements.find((element) => element.tag === 'source');
     const picture = elements.find((element) => element.tag === 'picture');
-    const thumbnail = window.__LIGHTBOX_DATA__.find(({ id }) => id === expected.id)?.thumb;
-    const media = Boolean(thumbnail?.avif && source?.srcset === thumbnail.avif
-      && image?.src === thumbnail.webp && picture?.children[0] === source && picture.children[1] === image);
+    const { tiers } = window.__LIGHTBOX_DATA__.find(({ id }) => id === expected.id);
+    const largest = tiers[Math.max(...Object.keys(tiers).map(Number))];
+    const media = Boolean(source?.srcset?.includes(largest.avif) && image?.srcset?.includes(largest.webp)
+      && image?.src === largest.webp && picture?.children[0] === source && picture.children[1] === image);
     const key = (keyName, shiftKey = false) =>
       dialog?.dispatchEvent(Object.assign(new Event('keydown'), { key: keyName, shiftKey }));
     key('Tab', true);
-    const trapped = focused?.className.includes('lightbox__arrow--next');
+    const trapped = focused?.className?.split(' ').some((name) => name === 'lightbox__thumb' || name === 'lightbox__dot');
     const photos = window.__LIGHTBOX_DATA__;
     const nextPhoto = photos[(photos.findIndex((photo) => photo.id === expected.id) + 1) % photos.length];
     key('ArrowRight');
@@ -1596,7 +1599,7 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
       && !blogSitemap.includes('verify-draft-fixture')
       && !existsSync(path.join(outDir, 'blog/verify-draft-fixture/index.html'));
     const uncovered = readFileSync(path.join(outDir, 'blog/verify-cover-fixture/index.html'), 'utf8');
-    const coverFallback = uncovered.includes('正文可用') && !uncovered.includes('class="blog-cover"')
+    const coverFallback = uncovered.includes('正文可用') && !uncovered.includes('class="blog-post__cover"')
       && blogIndex.includes('/blog/verify-cover-fixture/');
     check('M8-6', draftHidden && coverFallback, `草稿未发布=${draftHidden}，封面缺失仍可阅读=${coverFallback}`);
     const album = readFileSync(path.join(outDir, 'category', albumSlug, 'index.html'), 'utf8');
