@@ -20,7 +20,8 @@ const islandPhotos = photos.map((p) => ({
   height: p.height,
   thumb: p.src[400],
   reflection: reflections[p.id],
-  large: p.src[1600] ?? p.src[800] ?? p.src[400],
+  tiers: p.src,
+  large: p.src[1600] ?? p.src[1200] ?? p.src[800] ?? p.src[400],
 }));
 ---
 

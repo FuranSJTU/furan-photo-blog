@@ -61,7 +61,7 @@ async function submit(request, done) {
     await refresh();
     done?.(result);
     renderAll();
-    notice('已保存到本地。');
+    notice(result?.warning ? result.warning : '已保存到本地。');
   } catch (error) {
     notice(error.message);
     throw error;

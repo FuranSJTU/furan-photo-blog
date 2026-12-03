@@ -51,6 +51,11 @@ export async function ingest(request, category, data, groups) {
     applyPhoto(photo, request, groups);
     photo.addedAt = now();
     data.photos.push(photo);
+    // 低分辨率护栏：最高派生档位不足 1600px 时给出提示，避免在大屏 / Retina 上发虚
+    const maxTier = Math.max(...Object.keys(photo.src).map(Number));
+    const warning = maxTier < 1600
+      ? `这张照片最高仅 ${maxTier}px，大屏与 Retina 屏会偏软，建议用原始大图重新导入。`
+      : undefined;
     await transaction(async (tx) => {
       await tx.move(source, path.join(originals, category, filename));
       await tx.move(path.join(scratch, 'public/photos', category, stem), path.join(assets, category, stem));
@@ -58,7 +63,7 @@ export async function ingest(request, category, data, groups) {
       await tx.write(groupsPath, groups);
       await validateLibrary();
     });
-    return { id: photo.id, title: photo.title };
+    return { id: photo.id, title: photo.title, ...(warning ? { warning } : {}) };
   } finally {
     await fs.rm(scratch, { recursive: true, force: true });
   }

@@ -6,7 +6,7 @@
  *   1. 扫描 originals/<分类>/ 下的图片（jpg/jpeg/png/webp/tiff）
  *   2. 按 EXIF 方向自动旋转（sharp rotate({ auto: true })）
  *   3. 剥离全部元数据（GPS 等隐私信息一律不保留，产物 meta: false）
- *   4. 生成 400 / 800 / 1600 宽的 AVIF 与 WebP（不放大：原图较小时自动跳过更高档位）
+ *   4. 生成 400 / 800 / 1200 / 1600 / 2400 宽的 AVIF 与 WebP（不放大：原图较小时自动跳过更高档位）
  *   5. 提取中心区域主色（64×64 均值），记录宽高与拍摄日期
  *   6. 幂等：原图内容 hash 未变化则整体跳过；原图被删除则移除条目与产物
  *   7. 元数据合并：已填写的 title/alt/description/featured 保留，只补齐缺失字段
@@ -44,9 +44,9 @@ const originalsDir = path.join(root, 'originals');
 const outDir = path.join(root, 'public', 'photos');
 const dataFile = path.join(root, 'src', 'data', 'photos.json');
 
-const WIDTHS = [400, 800, 1600];
+const WIDTHS = [400, 800, 1200, 1600, 2400];
 /** 管线处理版本：变更生成逻辑（如尺寸计算）时递增，强制旧缓存重建 */
-const PIPELINE_VERSION = 8;
+const PIPELINE_VERSION = 9;
 const FORMATS = [
   { fmt: 'avif', quality: 48 },
   { fmt: 'webp', quality: 72 },

@@ -5,6 +5,8 @@
 
 import { animateLightbox, animatePanel, flyPhoto, motionDuration, motionEnabled } from './lightbox-motion';
 
+export interface LightboxTier { avif: string; webp: string }
+
 export interface LightboxPhoto {
   id: string;
   title: string;
@@ -14,14 +16,34 @@ export interface LightboxPhoto {
   width: number;
   height: number;
   reflection?: string;
-  thumb: { avif: string; webp: string };
-  large: { avif: string; webp: string };
+  thumb: LightboxTier;
+  large: LightboxTier;
+  /** 全部派生档位，键为宽度（400/800/1200/1600/2400） */
+  tiers: Record<number, LightboxTier>;
+}
+
+/** 按宽度升序生成 srcset 字符串（指定格式） */
+function tierSrcset(tiers: Record<number, LightboxTier>, format: 'avif' | 'webp'): string {
+  return Object.keys(tiers)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .filter((w) => tiers[w])
+    .map((w) => `${tiers[w][format]} ${w}w`)
+    .join(', ');
+}
+
+/** 取最大可用档位 */
+function largestTier(tiers: Record<number, LightboxTier>): LightboxTier {
+  const widths = Object.keys(tiers).map(Number).sort((a, b) => a - b);
+  return tiers[widths[widths.length - 1]];
 }
 
 const SWIPE_THRESHOLD = 48;
 const SWIPE_VELOCITY = 0.42;
 const DRAG_DISMISS = 105;
 const DOTS_MAX = 8;
+/** 灯箱舞台近似宽度表达式：宽屏扣除侧栏 320px + 间距与内边距，窄屏只留边距 */
+const SIZES_EXPR = '(min-width: 1280px) calc(100vw - 440px), calc(100vw - 160px)';
 
 /**
  * 读取由 Lightbox.astro 的 define:vars 脚本挂到 window 上的照片数据。
@@ -348,17 +370,31 @@ export function initLightbox(root: HTMLElement): void {
       fanSwitch(direction);
     }
 
-    source.srcset = photo.thumb.avif;
-    img.src = photo.thumb.webp;
+    const webpSrcset = tierSrcset(photo.tiers, 'webp');
+    const avifSrcset = tierSrcset(photo.tiers, 'avif');
+    const fallback = largestTier(photo.tiers).webp;
+    source.srcset = avifSrcset;
+    img.srcset = webpSrcset;
+    img.sizes = SIZES_EXPR;
+    img.src = fallback;
     img.alt = photo.alt || photo.title;
     img.width = photo.width;
     img.height = photo.height;
     // 不放大：显示尺寸不超过实际可用的像素，避免把小图拉大后发虚
     capMedia(photo.width, photo.height);
+    // 模态框布局完成后按舞台真实宽度回填 sizes，避免初始 clientWidth 为 0 时选错档
+    requestAnimationFrame(() => {
+      const w = media.clientWidth;
+      if (!w) return;
+      img.sizes = `${w}px`;
+      highImage.sizes = `${w}px`;
+    });
     const token = ++sequence;
     if (typeof highImage.decode === 'function') {
       highImage.classList.remove('lightbox__high--ready');
-      highImage.src = photo.large.webp;
+      highImage.srcset = webpSrcset;
+      highImage.sizes = SIZES_EXPR;
+      highImage.src = fallback;
       void highImage.decode().then(() => {
         if (token !== sequence) return;
         highImage.classList.add('lightbox__high--ready');

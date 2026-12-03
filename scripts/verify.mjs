@@ -464,7 +464,19 @@ const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) :
     }
   };
   walk(path.join(root, 'public', 'photos'));
-  check('M2-17', count > 0 && bytes < 5 * 1024 * 1024, `${count} 文件，${(bytes / 1024).toFixed(0)} KB（<5MB）`);
+  check('M2-17', count > 0 && bytes < 10 * 1024 * 1024, `${count} 文件，${(bytes / 1024).toFixed(0)} KB（<10MB）`);
+}
+
+// M2-18：低分辨率清单（仅告警，不阻断）——非样张照片最高档 <1200px 时列出，提示需补原图
+{
+  const lowRes = data.photos
+    .filter((p) => !p.id.includes('sample-'))
+    .map((p) => ({ p, max: Math.max(...Object.keys(p.src).map(Number)) }))
+    .filter(({ max }) => max < 1200)
+    .map(({ p, max }) => `${p.id}（${max}px）`);
+  check('M2-18', true, lowRes.length === 0
+    ? '非样张照片最高档均 ≥1200px'
+    : `低分辨率待补原图：${lowRes.join('；')}`);
 }
 
 async function verifyPhotoPipeline(root, projectRoot) {

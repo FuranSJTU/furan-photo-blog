@@ -32,6 +32,79 @@
   ],
   "photos": [
     {
+      "id": "album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea",
+      "category": "album-mx76yy20",
+      "filename": "4ab0f690-ed86-428b-a6ee-5db4d90c6fea.jpeg",
+      "title": "薄荷乌鸡",
+      "alt": "薄荷紫苏乌鸡",
+      "description": "",
+      "featured": false,
+      "addedAt": "2026-12-03T07:02:26.887Z",
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 4284,
+      "height": 5712,
+      "src": {
+        "400": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1200.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w2400.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w2400.webp"
+        }
+      },
+      "dominantColor": "#816e48"
+    },
+    {
+      "id": "disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1",
+      "category": "disney",
+      "filename": "d59ddcb5-4068-42a8-8c74-620c0f9882b1.jpeg",
+      "title": "七个小矮人过山车",
+      "alt": "排队30min",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-02",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1200.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w2400.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w2400.webp"
+        }
+      },
+      "dominantColor": "#815344"
+    },
+    {
       "id": "disney/20261127-01-donald-on-the-lake",
       "category": "disney",
       "filename": "20261127-01-donald-on-the-lake.jpg",
@@ -168,6 +241,106 @@
       "dominantColor": "#6093ad"
     },
     {
+      "id": "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac",
+      "category": "garden",
+      "filename": "3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac.jpeg",
+      "title": "大零号湾标题",
+      "alt": "大零号湾 画面描述",
+      "description": "大零号湾说明",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.avif",
+          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.webp"
+        }
+      },
+      "dominantColor": "#6d5847"
+    },
+    {
+      "id": "garden/d3d10bd9-3e54-4022-be12-586b4552a0a5",
+      "category": "garden",
+      "filename": "d3d10bd9-3e54-4022-be12-586b4552a0a5.jpeg",
+      "title": "帐篷",
+      "alt": "一尺花园店内的帐篷",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1200.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w2400.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w2400.webp"
+        }
+      },
+      "dominantColor": "#8e735f"
+    },
+    {
+      "id": "garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601",
+      "category": "garden",
+      "filename": "eb5e8f12-0b8c-43f5-922f-cd1ce116f601.jpeg",
+      "title": "拉花拿铁",
+      "alt": "一杯咖啡从早坐到晚",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-25",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1200.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w2400.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w2400.webp"
+        }
+      },
+      "dominantColor": "#a87c5f"
+    },
+    {
       "id": "disney/20261124-01-chief-bogo",
       "category": "disney",
       "filename": "20261124-01-chief-bogo.jpg",
@@ -191,7 +364,7 @@
       "id": "disney/20261124-02-white-paw-warehouse",
       "category": "disney",
       "filename": "20261124-02-white-paw-warehouse.jpg",
-      "title": "冰雪里的白掌加工厂",
+      "title": "热力追踪",
       "alt": "蓝光照着挂满冰凌的红色货车，吊臂在上方吊起一袋货物",
       "description": "从红色货车的冰凌到半空中的网袋，整条街都笼在冷蓝色灯光里。",
       "featured": false,
@@ -462,147 +635,6 @@
         }
       },
       "dominantColor": "#7d8e78"
-    },
-    {
-      "id": "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac",
-      "category": "garden",
-      "filename": "3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac.jpeg",
-      "title": "大零号湾标题",
-      "alt": "大零号湾 画面描述",
-      "description": "大零号湾说明",
-      "featured": false,
-      "takenAt": "2026-11-25",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.avif",
-          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.avif",
-          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.avif",
-          "webp": "/photos/garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac/w1600.webp"
-        }
-      },
-      "dominantColor": "#6d5847"
-    },
-    {
-      "id": "disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1",
-      "category": "disney",
-      "filename": "d59ddcb5-4068-42a8-8c74-620c0f9882b1.jpeg",
-      "title": "七个小矮人过山车",
-      "alt": "排队30min",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-12-02",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.avif",
-          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.avif",
-          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.avif",
-          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w1600.webp"
-        }
-      },
-      "dominantColor": "#815344"
-    },
-    {
-      "id": "garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601",
-      "category": "garden",
-      "filename": "eb5e8f12-0b8c-43f5-922f-cd1ce116f601.jpeg",
-      "title": "拉花拿铁",
-      "alt": "一杯咖啡从早坐到晚",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-11-25",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.avif",
-          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.avif",
-          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.avif",
-          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w1600.webp"
-        }
-      },
-      "dominantColor": "#a87c5f"
-    },
-    {
-      "id": "garden/d3d10bd9-3e54-4022-be12-586b4552a0a5",
-      "category": "garden",
-      "filename": "d3d10bd9-3e54-4022-be12-586b4552a0a5.jpeg",
-      "title": "帐篷",
-      "alt": "一尺花园店内的帐篷",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-11-25",
-      "dateSource": "exif",
-      "width": 5712,
-      "height": 4284,
-      "src": {
-        "400": {
-          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.avif",
-          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.avif",
-          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.avif",
-          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w1600.webp"
-        }
-      },
-      "dominantColor": "#8e735f"
-    },
-    {
-      "id": "album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea",
-      "category": "album-mx76yy20",
-      "filename": "4ab0f690-ed86-428b-a6ee-5db4d90c6fea.jpeg",
-      "title": "薄荷乌鸡",
-      "alt": "薄荷紫苏乌鸡",
-      "description": "",
-      "featured": false,
-      "takenAt": "2026-12-02",
-      "dateSource": "exif",
-      "width": 4284,
-      "height": 5712,
-      "src": {
-        "400": {
-          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.avif",
-          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.avif",
-          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.avif",
-          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w1600.webp"
-        }
-      },
-      "dominantColor": "#816e48",
-      "addedAt": "2026-12-03T07:02:26.887Z"
     }
   ]
 }

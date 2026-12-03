@@ -51,13 +51,10 @@ export interface PhotoEntry {
   height: number;
   /**
    * 多尺寸图片 srcset 来源（相对站点根）。
-   * 键为宽度档位；格式 "路径 宽度w"，由构建时按浏览器偏好选择格式。
+   * 键为宽度档位（400/800/1200/1600/2400，源图较窄时缺高档位）；
+   * 由构建时按浏览器偏好选择格式。
    */
-  src: {
-    400: { avif: string; webp: string };
-    800: { avif: string; webp: string };
-    1600: { avif: string; webp: string };
-  };
+  src: Record<number, { avif: string; webp: string }>;
   /** 主色（取图中心区域均值），用作加载占位背景，#RRGGBB */
   dominantColor: string;
 }
