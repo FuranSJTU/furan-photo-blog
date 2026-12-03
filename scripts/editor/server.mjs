@@ -169,7 +169,7 @@ async function start() {
           const id = new URL(req.url, origin).searchParams.get('id') ?? '';
           return json(200, await readPost(id));
         }
-        const image = /^\/photos\/([a-z0-9-]+)\/([^/]+)\/(w(?:400|800|1600)\.(avif|webp))$/.exec(req.url);
+        const image = /^\/photos\/([a-z0-9-]+)\/([^/]+)\/(w\d+\.(avif|webp))$/.exec(req.url);
         if (image) {
           const [, category, part, file, format] = image;
           const stem = decodeURIComponent(part);

@@ -464,7 +464,7 @@ const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) :
     }
   };
   walk(path.join(root, 'public', 'photos'));
-  check('M2-17', count > 0 && bytes < 10 * 1024 * 1024, `${count} 文件，${(bytes / 1024).toFixed(0)} KB（<10MB）`);
+  check('M2-17', count > 0 && bytes < 20 * 1024 * 1024, `${count} 文件，${(bytes / 1024).toFixed(0)} KB（<20MB）`);
 }
 
 // M2-18：低分辨率清单（仅告警，不阻断）——非样张照片最高档 <1200px 时列出，提示需补原图
@@ -1427,7 +1427,7 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   check('M6-5', problems.length === 0, problems.length === 0 ? 'disney/garden 已登记且 .gitkeep 就位（跨克隆存活）' : problems.join('；'));
 }
 
-// M6-6（T6.5 体积）：构建产物规模——总 JS gzip ≤100KB、首屏 HTML ≤200KB、照片资产总量 <10MB
+// M6-6（T6.5 体积）：构建产物规模——总 JS gzip ≤100KB、首屏 HTML ≤200KB、照片资产总量 <20MB（含满分辨率档）
 {
   const home = readDist('index.html');
   const homeKB = (Buffer.byteLength(home, 'utf8') / 1024).toFixed(1);
@@ -1465,7 +1465,7 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   const problems = [];
   if (gzTotal > 100 * 1024) problems.push(`JS gzip ${gzTotal}B > 100KB`);
   if (Buffer.byteLength(home, 'utf8') > 200 * 1024) problems.push(`首页 HTML ${homeKB}KB > 200KB`);
-  if (photosBytes > 10 * 1024 * 1024) problems.push(`照片资产 ${(photosBytes / 1048576).toFixed(1)}MB > 10MB`);
+  if (photosBytes > 20 * 1024 * 1024) problems.push(`照片资产 ${(photosBytes / 1048576).toFixed(1)}MB > 20MB`);
   check(
     'M6-6',
     problems.length === 0,

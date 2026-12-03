@@ -64,6 +64,10 @@
         "2400": {
           "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w2400.avif",
           "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w2400.webp"
+        },
+        "4200": {
+          "avif": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w4200.avif",
+          "webp": "/photos/album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea/w4200.webp"
         }
       },
       "dominantColor": "#816e48"
@@ -100,6 +104,10 @@
         "2400": {
           "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w2400.avif",
           "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w5700.avif",
+          "webp": "/photos/disney/d59ddcb5-4068-42a8-8c74-620c0f9882b1/w5700.webp"
         }
       },
       "dominantColor": "#815344"
@@ -188,6 +196,10 @@
         "2400": {
           "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w2400.avif",
           "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w5700.avif",
+          "webp": "/photos/garden/d3d10bd9-3e54-4022-be12-586b4552a0a5/w5700.webp"
         }
       },
       "dominantColor": "#8e735f"
@@ -224,6 +236,10 @@
         "2400": {
           "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w2400.avif",
           "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w5700.avif",
+          "webp": "/photos/garden/eb5e8f12-0b8c-43f5-922f-cd1ce116f601/w5700.webp"
         }
       },
       "dominantColor": "#a87c5f"

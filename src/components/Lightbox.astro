@@ -10,19 +10,23 @@ import type { PhotoEntry } from '@/data/types';
 
 const { photos, reflections = {} } = Astro.props as { photos: PhotoEntry[]; reflections?: Record<string, string> };
 
-const islandPhotos = photos.map((p) => ({
-  id: p.id,
-  title: p.title,
-  alt: p.alt,
-  description: p.description,
-  takenAt: p.takenAt,
-  width: p.width,
-  height: p.height,
-  thumb: p.src[400],
-  reflection: reflections[p.id],
-  tiers: p.src,
-  large: p.src[1600] ?? p.src[1200] ?? p.src[800] ?? p.src[400],
-}));
+const islandPhotos = photos.map((p) => {
+  // 最高档位：档位表按源图动态生成，含满分辨率档，不能写死 1600
+  const topWidth = Math.max(...Object.keys(p.src).map(Number));
+  return {
+    id: p.id,
+    title: p.title,
+    alt: p.alt,
+    description: p.description,
+    takenAt: p.takenAt,
+    width: p.width,
+    height: p.height,
+    thumb: p.src[400],
+    reflection: reflections[p.id],
+    tiers: p.src,
+    large: p.src[topWidth],
+  };
+});
 ---
 
 {photos.length > 0 && (

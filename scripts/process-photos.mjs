@@ -6,7 +6,7 @@
  *   1. 扫描 originals/<分类>/ 下的图片（jpg/jpeg/png/webp/tiff）
  *   2. 按 EXIF 方向自动旋转（sharp rotate({ auto: true })）
  *   3. 剥离全部元数据（GPS 等隐私信息一律不保留，产物 meta: false）
- *   4. 生成 400 / 800 / 1200 / 1600 / 2400 宽的 AVIF 与 WebP（不放大：原图较小时自动跳过更高档位）
+ *   4. 生成 400 / 800 / 1200 / 1600 / 2400 宽的 AVIF 与 WebP，源图更宽时追加满分辨率档（不放大）
  *   5. 提取中心区域主色（64×64 均值），记录宽高与拍摄日期
  *   6. 幂等：原图内容 hash 未变化则整体跳过；原图被删除则移除条目与产物
  *   7. 元数据合并：已填写的 title/alt/description/featured 保留，只补齐缺失字段
@@ -46,7 +46,7 @@ const dataFile = path.join(root, 'src', 'data', 'photos.json');
 
 const WIDTHS = [400, 800, 1200, 1600, 2400];
 /** 管线处理版本：变更生成逻辑（如尺寸计算）时递增，强制旧缓存重建 */
-const PIPELINE_VERSION = 9;
+const PIPELINE_VERSION = 10;
 const FORMATS = [
   { fmt: 'avif', quality: 48 },
   { fmt: 'webp', quality: 72 },
@@ -243,6 +243,10 @@ for (const slug of subDirs) {
     const height = swap ? ow : oh;
 
     // ---- 生成各档位：不放大，旋转后宽度小于档位则跳过 ----
+    // 满分辨率档：源图宽度向下取整到 100px，且高于最高常规档时才追加。
+    // 这样有原图的照片在灯箱里能按 1:1 显示，同时不必把原图本身发布到线上。
+    const fullWidth = Math.floor(width / 100) * 100;
+    const widths = fullWidth > WIDTHS[WIDTHS.length - 1] ? [...WIDTHS, fullWidth] : WIDTHS;
     rmSync(assetDir, { recursive: true, force: true });
     mkdirSync(assetDir, { recursive: true });
 
@@ -251,7 +255,7 @@ for (const slug of subDirs) {
     // 若用 .rotate(angle)，AVIF 编码会保留容器旋转（AVIF 0-6 的 sharp 不烘焙），
     // 导致解码尺寸与 WebP 不一致（ADV-1）。
     const base = sharp(srcPath).autoOrient();
-    for (const w of WIDTHS) {
+    for (const w of widths) {
       if (width < w) continue;
       // 显式传入四舍五入后的目标高度：只给宽度时 sharp 会向下取整，
       // 造成宽高比偏差（如 2048×1365 → 400×266 而非 400×267），

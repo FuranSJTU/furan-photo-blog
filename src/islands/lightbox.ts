@@ -38,6 +38,14 @@ function largestTier(tiers: Record<number, LightboxTier>): LightboxTier {
   return tiers[widths[widths.length - 1]];
 }
 
+/** 取满足目标像素宽度的最小档位；都不够时用最大档（即源图上限） */
+function pickTier(tiers: Record<number, LightboxTier>, need: number): number {
+  const widths = Object.keys(tiers)
+    .map(Number)
+    .sort((a, b) => a - b);
+  return widths.find((w) => w >= need) ?? widths[widths.length - 1];
+}
+
 const SWIPE_THRESHOLD = 48;
 const SWIPE_VELOCITY = 0.42;
 const DRAG_DISMISS = 105;
@@ -382,19 +390,9 @@ export function initLightbox(root: HTMLElement): void {
     img.height = photo.height;
     // 不放大：显示尺寸不超过实际可用的像素，避免把小图拉大后发虚
     capMedia(photo.width, photo.height);
-    // 模态框布局完成后按舞台真实宽度回填 sizes，避免初始 clientWidth 为 0 时选错档
-    requestAnimationFrame(() => {
-      const w = media.clientWidth;
-      if (!w) return;
-      img.sizes = `${w}px`;
-      highImage.sizes = `${w}px`;
-    });
     const token = ++sequence;
     if (typeof highImage.decode === 'function') {
       highImage.classList.remove('lightbox__high--ready');
-      highImage.srcset = webpSrcset;
-      highImage.sizes = SIZES_EXPR;
-      highImage.src = fallback;
       void highImage.decode().then(() => {
         if (token !== sequence) return;
         highImage.classList.add('lightbox__high--ready');
@@ -402,6 +400,19 @@ export function initLightbox(root: HTMLElement): void {
         preloadAdjacent(activeIndex);
       }).catch(() => {});
     }
+    // 模态框布局完成后按舞台真实宽度显式选档：
+    // 低清层回填 sizes 让浏览器重选；高清层直接按「显示宽度 × DPR」取最小够用档，
+    // 避免 srcset 在布局未就绪时误选满分辨率档、白下几 MB。
+    requestAnimationFrame(() => {
+      const w = media.clientWidth;
+      if (!w || token !== sequence) return;
+      img.sizes = `${w}px`;
+      const need = Math.round(w * (window.devicePixelRatio || 1));
+      const tier = pickTier(photo.tiers, need);
+      highImage.removeAttribute('srcset');
+      highImage.removeAttribute('sizes');
+      highImage.src = photo.tiers[tier].webp;
+    });
 
     // 堆叠层：下一张 / 再下一张
     if (n > 1) {
@@ -500,8 +511,12 @@ export function initLightbox(root: HTMLElement): void {
 
   function preloadAdjacent(index: number): void {
     const n = photos.length;
-    const urls = new Set([1, -1].map((offset) => photos[(index + offset + n) % n].large.webp));
-    urls.delete(photos[index].large.webp);
+    // 预加载按当前舞台所需的档位取，不直接拉满分辨率档（可能几 MB）
+    const w = media.clientWidth || 900;
+    const need = Math.round(w * (window.devicePixelRatio || 1));
+    const tierUrl = (i: number) => photos[(i + n) % n].tiers[pickTier(photos[(i + n) % n].tiers, need)]?.webp;
+    const urls = new Set([tierUrl(index + 1), tierUrl(index - 1)].filter(Boolean) as string[]);
+    urls.delete(tierUrl(index) ?? '');
     for (const url of neighbors.keys()) if (!urls.has(url)) neighbors.delete(url);
     for (const url of urls) {
       if (neighbors.has(url)) continue;

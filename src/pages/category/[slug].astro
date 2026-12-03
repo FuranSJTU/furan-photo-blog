@@ -24,7 +24,7 @@ export function getStaticPaths() {
 const slug = Astro.params.slug;
 const category = photosData.categories.find((c) => c.slug === slug);
 const label = category?.label ?? slug;
-const photos = (photosData.photos as PhotoEntry[])
+const photos = (photosData.photos as unknown as PhotoEntry[])
   .filter((p) => p.category === slug)
   .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
 const current = `/category/${slug}/`;
