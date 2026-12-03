@@ -24,11 +24,13 @@ let pushing = false;
 
 export async function ingest(request, category, data, groups) {
   const ext = path.extname(String(request.filename)).toLowerCase();
-  if (!['.jpg', '.jpeg', '.png', '.webp', '.tiff', '.tif'].includes(ext)) throw new Error('请选择 JPG、PNG、WebP 或 TIFF 图片。');
+  const heic = ext === '.heic' || ext === '.heif';
+  if (![...['.jpg', '.jpeg', '.png', '.webp', '.tiff', '.tif'], '.heic', '.heif'].includes(ext)) throw new Error('请选择 JPG、PNG、WebP、TIFF 或 HEIC 图片。');
   const bytes = Buffer.from(String(request.image ?? ''), 'base64');
-  if (!bytes.length || bytes.length > 20 * 1024 * 1024) throw new Error('单张照片必须小于 20 MB。');
+  if (!bytes.length || bytes.length > 40 * 1024 * 1024) throw new Error('单张照片必须小于 40 MB。');
   const stem = randomUUID();
-  const filename = stem + (ext === '.tif' ? '.tiff' : ext);
+  // HEIC 统一转成 JPEG 落库：sharp 的 libvips 不带 HEIC 解码，靠 macOS sips 转码
+  const filename = stem + (heic ? '.jpeg' : ext === '.tif' ? '.tiff' : ext);
   await fs.mkdir(staging, { recursive: true, mode: 0o700 });
   const scratch = await fs.mkdtemp(path.join(staging, 'upload-'));
   try {
@@ -42,7 +44,15 @@ export async function ingest(request, category, data, groups) {
     }
     await fs.writeFile(path.join(scratch, 'src/data/photos.json'), JSON.stringify({ categories: data.categories, photos: [] }));
     await fs.writeFile(path.join(scratch, 'src/data/album-sections.json'), JSON.stringify(groups));
-    await fs.writeFile(source, bytes, { mode: 0o600 });
+    if (heic) {
+      // 先落到临时文件再用 sips 转 JPEG：无损保留原始像素尺寸，EXIF 由后续 exiftool 步骤挑字段保留
+      const raw = path.join(scratch, `incoming${ext}`);
+      await fs.writeFile(raw, bytes, { mode: 0o600 });
+      await run('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', 'best', raw, '--out', source]);
+      await fs.rm(raw, { force: true });
+    } else {
+      await fs.writeFile(source, bytes, { mode: 0o600 });
+    }
     await run('exiftool', ['-overwrite_original', '-all=', '-tagsFromFile', '@', '-DateTimeOriginal', '-CreateDate', '-Orientation', '-ICC_Profile', source]);
     await run(process.execPath, [path.join(scratch, 'scripts/process-photos.mjs')], { timeout: 120000 });
     const generated = await readJson(path.join(scratch, 'src/data/photos.json'));

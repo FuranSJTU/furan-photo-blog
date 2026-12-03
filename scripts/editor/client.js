@@ -232,8 +232,8 @@ fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInpu
 function addFiles(list) {
   for (const file of list) {
     const item = { file, title: file.name.replace(/\.[^.]+$/, ''), alt: '', description: '', group: $('upload-group').value, status: 'pending', error: '' };
-    if (!/\.(jpe?g|png|webp|tiff?)$/i.test(file.name)) { item.status = 'failed'; item.error = '不支持的格式'; }
-    if (file.size > 20 * 1024 * 1024) { item.status = 'failed'; item.error = '超过 20 MB'; }
+    if (!/\.(jpe?g|png|webp|tiff?|heic|heif)$/i.test(file.name)) { item.status = 'failed'; item.error = '不支持的格式（可用 JPG / PNG / WebP / TIFF / HEIC）'; }
+    if (file.size > 40 * 1024 * 1024) { item.status = 'failed'; item.error = '超过 40 MB'; }
     objectURLs.set(item, URL.createObjectURL(file));
     queue.push(item);
   }
