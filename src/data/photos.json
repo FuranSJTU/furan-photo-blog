@@ -553,6 +553,195 @@
       },
       "dominantColor": "#02184f",
       "addedAt": "2026-12-03T13:35:26.685Z"
+    },
+    {
+      "id": "disney/f6b5c290-1890-45c6-8638-263e5e13e944",
+      "category": "disney",
+      "filename": "f6b5c290-1890-45c6-8638-263e5e13e944.jpeg",
+      "title": "12.2",
+      "alt": "花园广场",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w400.avif",
+          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w800.avif",
+          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1200.avif",
+          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1600.avif",
+          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w2400.avif",
+          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w5700.avif",
+          "webp": "/photos/disney/f6b5c290-1890-45c6-8638-263e5e13e944/w5700.webp"
+        }
+      },
+      "dominantColor": "#7b8495",
+      "addedAt": "2026-12-03T17:14:57.072Z"
+    },
+    {
+      "id": "disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2",
+      "category": "disney",
+      "filename": "91838a68-c07e-437c-8d0c-ba9b00f7bfe2.jpeg",
+      "title": "12.2",
+      "alt": "花园广场",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w400.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w800.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1200.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1600.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w2400.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w5700.avif",
+          "webp": "/photos/disney/91838a68-c07e-437c-8d0c-ba9b00f7bfe2/w5700.webp"
+        }
+      },
+      "dominantColor": "#7b8495",
+      "addedAt": "2026-12-03T17:15:21.540Z"
+    },
+    {
+      "id": "disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8",
+      "category": "disney",
+      "filename": "1eacb248-02ed-4e9b-afb1-6fe57fd447b8.jpeg",
+      "title": "12.2",
+      "alt": "花车巡游",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w400.avif",
+          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w800.avif",
+          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1200.avif",
+          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1600.avif",
+          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w2400.avif",
+          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w3000.avif",
+          "webp": "/photos/disney/1eacb248-02ed-4e9b-afb1-6fe57fd447b8/w3000.webp"
+        }
+      },
+      "dominantColor": "#a5a9ae",
+      "addedAt": "2026-12-03T17:15:34.573Z"
+    },
+    {
+      "id": "disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3",
+      "category": "disney",
+      "filename": "719a12ca-aebd-4ded-a51c-a8b1255b35e3.jpeg",
+      "title": "12.2",
+      "alt": "唐老鸭气球",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-03",
+      "dateSource": "mtime",
+      "width": 1080,
+      "height": 1920,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w400.avif",
+          "webp": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w800.avif",
+          "webp": "/photos/disney/719a12ca-aebd-4ded-a51c-a8b1255b35e3/w800.webp"
+        }
+      },
+      "dominantColor": "#758a9a",
+      "addedAt": "2026-12-03T17:15:36.472Z"
+    },
+    {
+      "id": "disney/8f261fac-fdf6-4b9d-96a1-294618cc7530",
+      "category": "disney",
+      "filename": "8f261fac-fdf6-4b9d-96a1-294618cc7530.jpeg",
+      "title": "12.2",
+      "alt": "花车巡游",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-27",
+      "dateSource": "exif",
+      "width": 3024,
+      "height": 4032,
+      "src": {
+        "400": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w400.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w800.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1200.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1600.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w2400.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w2400.webp"
+        },
+        "3000": {
+          "avif": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w3000.avif",
+          "webp": "/photos/disney/8f261fac-fdf6-4b9d-96a1-294618cc7530/w3000.webp"
+        }
+      },
+      "dominantColor": "#a5a9ae",
+      "addedAt": "2026-12-03T17:15:49.770Z"
     }
   ]
 }
