@@ -5,17 +5,23 @@
    ============================================================ */
 
 :root {
-  /* 颜色 — 浅色模式（默认） */
-  --color-bg: #f8f5ef;
-  --color-surface: #fffdf8;
-  --color-text: #23201d;
-  --color-text-muted: #63584f;
-  --color-accent: #94442e;
+  /* 颜色 — 浅色模式（默认）：Apple 中性灰舞台，色彩只来自照片 */
+  --color-bg: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-text: #1d1d1f;
+  /* 次要文字：对 #f5f5f7 约 4.8:1，满足小字 AA；#86868b 仅用于大字号/装饰 */
+  --color-text-muted: #6e6e73;
+  --color-text-faint: #86868b;
+  --color-accent: #0071e3;
   --color-accent-contrast: #ffffff;
-  --color-border: #ded4c8;
+  /* 正文内链接：白底/灰底均 ≥4.5:1 */
+  --color-link: #0066cc;
+  --color-border: #d2d2d7;
+  --color-success: #34c759;
+  --color-danger: #ff3b30;
 
-  /* 焦点环（比 --color-accent 深，两种模式下都清晰可见） */
-  --color-focus: #8c3d22;
+  /* 焦点环 */
+  --color-focus: #0071e3;
 
   /* 字号阶梯 */
   --text-xs: 0.75rem; /* 12px 辅助说明 */
@@ -76,17 +82,20 @@
   --header-height: 4rem;
 
   /* 字体栈（系统字体，零网络请求） */
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', sans-serif;
-  --font-editorial: 'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
+    'Helvetica Neue', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  /* 标题：同族无衬线（原衬线栈保留为注释，回滚即恢复）
+     旧值：'Songti SC', 'Noto Serif CJK SC', 'Noto Serif SC', Georgia, serif */
+  --font-editorial: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
+    'Helvetica Neue', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --color-surface-muted: #f1eae0;
-  --color-tint: #f0e2d7;
-  --color-darkroom: #100d0b;
-  --color-overlay: rgb(15 11 9 / 82%);
+  --color-surface-muted: #e8e8ed;
+  --color-tint: #f5f5f7;
+  --color-darkroom: #000000;
+  --color-overlay: rgb(0 0 0 / 82%);
   --color-clear: transparent;
-  --shadow-lg: 0 22px 72px rgb(23 15 10 / 26%);
+  --shadow-lg: 0 22px 72px rgb(0 0 0 / 18%);
   --text-hero: clamp(2.65rem, 7vw, 6rem);
   --text-section: clamp(1.45rem, 3vw, 2.15rem);
   --text-display: clamp(2rem, 5.2vw, 4rem);
@@ -112,16 +121,28 @@
   --lightbox-media-height: min(66dvh, 52rem);
   --lightbox-ratio-default: 1.5;
   --caption-width: 62ch;
-  --radius-photo: 0.36rem;
+  --radius-photo: 0.75rem;
+  --radius-card: 1.125rem;
+
+  /* 动效：时长 */
   --duration-fast: 150ms;
   --duration-base: 280ms;
   --duration-slow: 420ms;
   --duration-stagger: 60ms;
   --duration-controls: 3200ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 120ms;
+  --dur-hover: 180ms;
+  --dur-ui: 220ms;
+  --dur-modal: 280ms;
+  --dur-page: 320ms;
+
+  /* 动效：曲线（进入/退出用 ease-out；屏内移动用 ease-in-out；UI 永不 ease-in 起步） */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
-  --ease-spring: cubic-bezier(0.2, 0.75, 0.28, 1.05);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(0, 0.398 8.7%, 0.75 17.4%, 0.98 26.1%, 1.08 34.8%, 1.1 43.5%,
+      1.05 60.9%, 1.01 78.3%, 1);
   --motion-enter: 12px;
   --motion-lift: -3px;
   --motion-slide: 16px;
@@ -133,36 +154,40 @@
   --story-cover-ratio: 3 / 2;
   --article-cover-ratio: 2 / 1;
   /* 照片上的文字：叠在遮罩上，两套主题都用浅色字 */
-  --color-on-photo: #fdf8f1;
-  --color-scrim: rgb(16 11 8 / 74%);
-  --shadow-text-photo: 0 1px 2px rgb(16 11 8 / 45%);
-  --color-scrim-soft: rgb(16 11 8 / 30%);
+  --color-on-photo: #f5f5f7;
+  --color-scrim: rgb(0 0 0 / 66%);
+  --shadow-text-photo: 0 1px 2px rgb(0 0 0 / 45%);
+  --color-scrim-soft: rgb(0 0 0 / 30%);
   /* 照片说明浮现时的位移与字距 */
   --motion-caption: 0.5rem;
   --tracking-caption: 0.045em;
   /* 阴影 */
-  --shadow-sm: 0 1px 2px rgb(28 27 26 / 8%);
-  --shadow-md: 0 4px 16px rgb(28 27 26 / 12%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 10%);
 }
 
 /* 深色模式：跟随系统 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #191613;
-    --color-surface: #24201c;
-    --color-text: #f1e8dc;
-    --color-text-muted: #c0b1a3;
-    --color-accent: #efa482;
-    --color-accent-contrast: #1a1210;
-    --color-border: #42372f;
-    --color-focus: #ff9d70;
-    --color-surface-muted: #2c251f;
-    --color-tint: #3d2b24;
-    --shadow-lg: 0 22px 72px rgb(0 0 0 / 52%);
+    --color-bg: #000000;
+    --color-surface: #1d1d1f;
+    --color-text: #f5f5f7;
+    --color-text-muted: #a1a1a6;
+    --color-text-faint: #86868b;
+    --color-accent: #2997ff;
+    --color-accent-contrast: #000000;
+    --color-link: #2997ff;
+    --color-border: #424245;
+    --color-focus: #2997ff;
+    --color-success: #30d158;
+    --color-danger: #ff453a;
+    --color-surface-muted: #2c2c2e;
+    --color-tint: #1d1d1f;
+    --shadow-lg: 0 22px 72px rgb(0 0 0 / 60%);
     --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
     --shadow-md: 0 6px 22px rgb(0 0 0 / 55%);
-    --color-scrim: rgb(6 4 3 / 80%);
-    --color-scrim-soft: rgb(6 4 3 / 38%);
+    --color-scrim: rgb(0 0 0 / 74%);
+    --color-scrim-soft: rgb(0 0 0 / 38%);
   }
 }
 
@@ -182,6 +207,11 @@
     --duration-base: 0ms;
     --duration-slow: 0ms;
     --duration-stagger: 0ms;
+    --dur-press: 0ms;
+    --dur-hover: 0ms;
+    --dur-ui: 0ms;
+    --dur-modal: 0ms;
+    --dur-page: 0ms;
     --motion-enter: 0px;
     --motion-lift: 0px;
     --motion-slide: 0px;
