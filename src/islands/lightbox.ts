@@ -263,7 +263,7 @@ export function initLightbox(root: HTMLElement): void {
         retreat = animateLightbox(outgoing, [
           { transform: 'none', opacity: 1 },
           { transform: `translateX(calc(var(--motion-slide) * ${-Math.sign(direction)}))`, opacity: 0 },
-        ], '--duration-base', '--ease-in');
+        ], '--dur-hover', '--ease-in');
         if (retreat) void retreat.finished.catch(() => {}).finally(() => outgoing.remove());
         else outgoing.remove();
       }
@@ -271,7 +271,7 @@ export function initLightbox(root: HTMLElement): void {
       change = animateLightbox(layers, [
         { transform: `translateX(${travel})`, opacity: 0.36 },
         { transform: 'none', opacity: 1 },
-      ], '--duration-base', '--ease-out');
+      ], '--dur-ui', '--ease-out');
     }
 
     source.srcset = photo.thumb.avif;
@@ -368,7 +368,7 @@ export function initLightbox(root: HTMLElement): void {
       ? lastTrigger : cards.find((card) => card.dataset.photoId === photo.id);
     retreat?.cancel();
     closingMotion = flyPhoto(dialog, media, trigger?.querySelector('img'), photo.width, photo.height, true)
-      ?? animateLightbox(media, [{ opacity: 1 }, { opacity: 0 }], '--duration-base', '--ease-in');
+      ?? animateLightbox(media, [{ opacity: 1 }, { opacity: 0 }], '--dur-ui', '--ease-in');
     if (closingMotion) void closingMotion.finished.catch(() => {}).then(() => {
       if (closeKey === closeState) finish();
     });

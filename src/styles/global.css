@@ -63,7 +63,7 @@ h4 {
 }
 
 a {
-  color: var(--color-accent);
+  color: var(--color-link);
   text-underline-offset: var(--underline-offset);
 }
 
@@ -184,10 +184,10 @@ a:hover {
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   ::view-transition-old(root) {
-    animation: var(--duration-fast) var(--ease-in) both editorial-fade-out;
+    animation: var(--dur-ui) var(--ease-out) both editorial-fade-out;
   }
   ::view-transition-new(root) {
-    animation: var(--duration-base) var(--ease-out) both editorial-fade-in;
+    animation: var(--dur-page) var(--ease-out) both editorial-fade-in;
   }
 }
 

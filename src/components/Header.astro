@@ -92,8 +92,8 @@ const { current = '/' } = Astro.props;
     inline-size: var(--brand-mark);
     block-size: var(--brand-mark);
     border-radius: var(--radius-full);
-    background: var(--color-accent);
-    transition: transform var(--duration-fast) var(--ease-out);
+    background: var(--color-text);
+    transition: transform var(--dur-hover) var(--ease-out);
   }
 
   .site-header__brand:is(:hover, :focus-visible)::before { transform: scale(1.25); }
@@ -122,17 +122,17 @@ const { current = '/' } = Astro.props;
     inset: auto var(--space-2) var(--space-2);
     block-size: var(--stroke-accent);
     border-radius: var(--radius-full);
-    background: var(--color-accent);
+    background: var(--color-text);
     transform: scaleX(0);
     transform-origin: center;
-    transition: transform var(--duration-base) var(--ease-out);
+    transition: transform var(--dur-hover) var(--ease-out);
   }
 
   .site-header__link:hover { color: var(--color-text); }
   .site-header__link:active { transform: scale(var(--scale-press)); }
   .site-header__link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
-  .site-header__link--active { color: var(--color-accent); }
+  .site-header__link--active { color: var(--color-text); }
   .site-header__link--active::after { transform: scaleX(1); }
 
   @media (min-width: 768px) {

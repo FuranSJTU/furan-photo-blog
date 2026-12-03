@@ -128,7 +128,7 @@
   --duration-fast: 150ms;
   --duration-base: 280ms;
   --duration-slow: 420ms;
-  --duration-stagger: 60ms;
+  --duration-stagger: 40ms;
   --duration-controls: 3200ms;
   --dur-press: 120ms;
   --dur-hover: 180ms;

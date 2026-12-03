@@ -120,8 +120,8 @@ const bodyHtml = renderMarkdown(post.body ?? '');
 
 <style>
   .blog-post__meta, .blog-post__tags { color: var(--color-text-muted); font-size: var(--text-sm); display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin: 0; padding: 0; list-style: none; }
-  .blog-post__tags a { color: var(--color-accent); text-decoration: none; }
-  .blog-post__tags a:hover { text-decoration: underline; }
+  .blog-post__tags a { display: inline-block; padding: 0.1rem 0.55rem; border-radius: var(--radius-full); background: var(--color-surface-muted); color: var(--color-text); text-decoration: none; }
+  .blog-post__tags a:hover { background: var(--color-border); }
   .blog-post__toc { margin-block: var(--space-5); padding: var(--space-4) var(--space-5); border: var(--stroke) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
   .blog-post__toc p { margin: 0 0 var(--space-2); font-size: var(--text-xs); letter-spacing: var(--tracking-meta); color: var(--color-text-muted); }
   .blog-post__toc ol { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--space-1); }

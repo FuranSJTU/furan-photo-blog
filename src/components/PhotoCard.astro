@@ -78,7 +78,7 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     color: inherit;
     text-align: start;
     cursor: zoom-in;
-    transition: transform var(--duration-fast) var(--ease-out);
+    transition: transform var(--dur-hover) var(--ease-out);
   }
 
   .photo-card__media {
@@ -87,8 +87,9 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: var(--radius-photo);
+    border-radius: var(--radius-card);
     background-color: var(--card-color, var(--color-surface-muted));
+    transition: box-shadow var(--dur-hover) var(--ease-out);
   }
 
   .photo-card__media picture,
@@ -99,7 +100,7 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
 
   .photo-card__media img {
     object-fit: cover;
-    transition: transform var(--duration-slow) var(--ease-out);
+    transition: transform var(--dur-hover) var(--ease-out);
   }
 
   .photo-card[data-portrait] img { object-position: var(--portrait-crop-position); }
@@ -151,6 +152,8 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
 
   @media (hover: hover) and (pointer: fine) {
     .photo-card:hover:not(:active) { transform: translateY(var(--motion-lift)); }
+    .photo-card:hover .photo-card__media,
+    .photo-card:focus-visible .photo-card__media { box-shadow: var(--shadow-md); }
     .photo-card:hover img { transform: scale(var(--scale-photo-hover)); }
     .photo-card:focus-visible img { transform: scale(var(--scale-photo-hover)); }
 

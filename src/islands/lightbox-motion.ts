@@ -50,7 +50,7 @@ export function flyPhoto(
 
   const from = `translate(${thumb.left - full.left}px, ${thumb.top - full.top}px) scale(${thumb.width / full.width}, ${thumb.height / full.height})`;
   const frames = [{ transform: from }, { transform: 'none' }];
-  const animation = animateLightbox(image, closing ? frames.reverse() : frames, '--duration-slow', closing ? '--ease-in-out' : '--ease-out');
+  const animation = animateLightbox(image, closing ? frames.reverse() : frames, closing ? '--dur-ui' : '--dur-modal', closing ? '--ease-in-out' : '--ease-out');
   if (!animation) {
     image.remove();
     return;
