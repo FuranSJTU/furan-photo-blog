@@ -1,85 +1,164 @@
-/* 灯箱：取景框随片幅收放，照片不留黑边 */
+/* 灯箱：Apple 官网 Photo Spotlight 组图面板
+   深色圆角面板 + 左文右图 + 下一张堆叠露边 + 圆形箭头。
+   固定深色，不随浅/深模式变化。 */
+
 .lightbox {
-  width: min(
-    96vw,
-    var(--lightbox-max),
-    max(var(--lightbox-min-width), calc(var(--lightbox-media-height) * var(--photo-ratio, 1.5)))
-  );
-  max-height: 94dvh;
+  width: min(1400px, calc(100vw - 64px));
+  height: min(880px, calc(100dvh - 64px));
   margin: auto;
-  padding: 0;
-  border: var(--stroke) solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: var(--shadow-lg);
+  padding: var(--lb-panel-pad);
+  border: 0;
+  border-radius: var(--lb-panel-radius);
+  background: var(--lb-panel);
+  color: var(--lb-ink);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 50%);
+  overflow: hidden;
   overscroll-behavior: contain;
 }
 
+/* dialog 未打开时必须真正隐藏，否则 display 会覆盖 UA 的 display:none */
+.lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .lightbox::backdrop {
-  background: var(--color-overlay);
-  backdrop-filter: blur(var(--lightbox-blur));
-  animation: var(--duration-base) var(--ease-out) both editorial-fade-in;
+  background: var(--lb-overlay);
+  backdrop-filter: blur(var(--lb-overlay-blur));
+  animation: var(--dur-modal) var(--ease-out) both editorial-fade-in;
 }
 
 .lightbox[data-closing]::backdrop {
-  animation: var(--duration-base) var(--ease-in) both editorial-fade-out;
+  animation: var(--dur-ui) var(--ease-in) both editorial-fade-out;
 }
 
-.lightbox__nav { display: contents; }
+/* 默认（< 1280px）：上图下文——照片必须是主体，文字只是图注 */
+.lightbox__grid {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+}
 
-.lightbox__close,
-.lightbox__arrow {
-  position: absolute;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: var(--tap-size);
-  height: var(--tap-size);
-  border: var(--stroke) solid var(--color-border);
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
-  color: var(--color-text);
+/* ---------------------------------------------------------------- 左栏 */
+
+.lightbox__info {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  order: 2;
+  max-width: 78ch;
+}
+
+.lightbox__eyebrow {
+  color: var(--lb-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__title {
+  margin: 0;
+  color: var(--lb-ink);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lightbox__desc {
+  margin: 0;
+  color: rgb(245 245 247 / 82%);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lightbox__desc[data-expanded] {
+  display: block;
+  -webkit-line-clamp: unset;
+}
+
+.lightbox__more {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lb-soft);
+  font: inherit;
+  font-size: 0.9375rem;
   cursor: pointer;
-  box-shadow: var(--shadow-md);
-  transition:
-    opacity var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
-.lightbox__close {
-  top: var(--space-3);
-  right: var(--space-3);
+.lightbox__date { display: none; }
+
+.lightbox__reflection {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--lb-soft);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-.lightbox__arrow {
-  top: 50%;
-  transform: translateY(-50%);
+/* ---------------------------------------------------------------- 舞台 */
+
+.lightbox__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  order: 1;
+  padding-right: 28px;
 }
 
-.lightbox__arrow--prev { left: var(--space-3); }
-.lightbox__arrow--next { right: var(--space-3); }
-
-.lightbox button:hover { color: var(--color-accent); }
-.lightbox__close:active { transform: scale(var(--scale-press)); }
-.lightbox__arrow:active { transform: translateY(-50%) scale(var(--scale-press)); }
-
-.lightbox[data-dim-controls] button:not(:hover, :focus-visible) { opacity: 0; }
-
-.lightbox[data-closing] button,
-.lightbox[data-closing] .lightbox__caption {
-  opacity: 0;
-  transition: opacity var(--duration-fast) var(--ease-in);
+.lightbox__stacks {
+  position: absolute;
+  inset: 0 28px 0 0;
+  pointer-events: none;
 }
+
+.lightbox__stack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--lb-photo-radius);
+  pointer-events: none;
+}
+
+.lightbox__stack--1 { transform: translateX(var(--lb-stack-offset)) scale(0.985); opacity: 0.5; }
+.lightbox__stack--2 { transform: translateX(calc(var(--lb-stack-offset) * 2)) scale(0.97); opacity: 0.25; }
 
 .lightbox__media {
   position: relative;
   width: 100%;
-  aspect-ratio: var(--photo-ratio, 1.5);
+  height: 100%;
   overflow: hidden;
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  background: var(--color-darkroom);
+  border-radius: var(--lb-photo-radius);
+  background: var(--lb-panel);
   touch-action: pinch-zoom;
   cursor: zoom-out;
 }
@@ -99,18 +178,20 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  border-radius: var(--lb-photo-radius);
 }
 
-.lightbox__outgoing { position: absolute; pointer-events: none; }
+.lightbox__outgoing { position: absolute; z-index: 1; pointer-events: none; }
 
 .lightbox__high {
   position: absolute;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--duration-base) var(--ease-out);
+  transition: opacity var(--dur-ui) var(--ease-out);
 }
 
 .lightbox__high--ready { opacity: 1; }
+
 .lightbox__media--flying .lightbox__layers { opacity: 0; }
 
 .lightbox__flight {
@@ -122,53 +203,250 @@
   pointer-events: none;
 }
 
-.lightbox__caption {
-  display: grid;
-  gap: var(--space-2);
-  max-width: var(--caption-width);
-  margin-inline: auto;
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  border-block-start: var(--stroke) solid var(--color-border);
-  overflow-wrap: anywhere;
-}
+/* ---------------------------------------------------------------- 底栏 */
 
-.lightbox__meta {
+.lightbox__bar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
-  color: var(--color-text-muted);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-meta);
-  font-variant-numeric: tabular-nums;
- 
+  gap: 24px;
+  margin-top: var(--lb-bar-gap);
 }
 
-.lightbox__title {
-  font: var(--font-weight-semibold) var(--text-section)/var(--leading-editorial) var(--font-editorial);
-  letter-spacing: var(--tracking-editorial);
+.lightbox__dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
 }
 
-.lightbox__desc,
-.lightbox__reflection {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  white-space: pre-line;
+.lightbox__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lb-dim);
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out);
 }
 
-.lightbox__reflection {
-  border-inline-start: var(--stroke-accent) solid var(--color-accent);
-  padding-inline-start: var(--space-3);
-  font-family: var(--font-editorial);
-  line-height: var(--leading-reading);
+.lightbox__dot[aria-current="true"] {
+  background: var(--lb-ink);
 }
 
-@media (max-width: 639px) {
-  .lightbox__caption { padding: var(--space-3) var(--space-4) var(--space-4); }
-  .lightbox__arrow { width: var(--tap-size); height: var(--tap-size); }
+.lightbox__dot:hover { transform: scale(1.25); }
+
+.lightbox__thumbs {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+
+.lightbox__thumbs::-webkit-scrollbar { display: none; }
+
+.lightbox__thumb {
+  flex: 0 0 auto;
+  width: var(--lb-thumb);
+  height: var(--lb-thumb);
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #1d1d1f;
+  opacity: 0.5;
+  cursor: pointer;
+  overflow: hidden;
+  transition: opacity var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
+}
+
+.lightbox__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox__thumb[aria-current="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--lb-ink);
+}
+
+.lightbox__arrows {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+/* ---------------------------------------------------------------- 按钮 */
+
+.lightbox__close,
+.lightbox__arrow {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lb-btn);
+  color: var(--lb-ink);
+  cursor: pointer;
+  transition: background var(--dur-hover) var(--ease-out), opacity var(--dur-ui) var(--ease-out), transform var(--dur-press) var(--ease-out);
+}
+
+.lightbox__close:hover,
+.lightbox__arrow:hover { background: var(--lb-btn-hover); }
+
+.lightbox__close:focus-visible,
+.lightbox__arrow:focus-visible,
+.lightbox__dot:focus-visible,
+.lightbox__thumb:focus-visible {
+  outline: 2px solid var(--lb-ink);
+  outline-offset: 2px;
+}
+
+.lightbox__close:active,
+.lightbox__arrow:active { transform: scale(0.94); }
+
+.lightbox__close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+}
+
+.lightbox__arrow {
+  width: 44px;
+  height: 44px;
+}
+
+/* 闲置变暗（不消失） */
+.lightbox[data-dim-controls] .lightbox__close,
+.lightbox[data-dim-controls] .lightbox__arrow,
+.lightbox[data-dim-controls] .lightbox__dots,
+.lightbox[data-dim-controls] .lightbox__thumbs { opacity: 0.35; }
+
+.lightbox[data-closing] button,
+.lightbox[data-closing] .lightbox__info,
+.lightbox[data-closing] .lightbox__bar {
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-in);
+}
+
+/* ---------------------------------------------------------------- 单张相册 */
+
+.lightbox[data-single] .lightbox__grid {
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox[data-single] .lightbox__stage {
+  width: 100%;
+  max-width: 920px;
+  flex: 1 1 auto;
+  padding-right: 0;
+  order: 1;
+}
+
+.lightbox[data-single] .lightbox__info {
+  order: 2;
+  align-items: center;
+  max-width: 56ch;
+  text-align: center;
+}
+
+.lightbox[data-single] .lightbox__desc,
+.lightbox[data-single] .lightbox__reflection { text-align: center; }
+.lightbox[data-single] .lightbox__stack,
+.lightbox[data-single] .lightbox__stacks,
+.lightbox[data-single] .lightbox__arrows,
+.lightbox[data-single] .lightbox__bar { display: none; }
+
+/* ---------------------------------------------------------------- 宽屏：Apple Spotlight 左文右图 */
+
+@media (min-width: 1280px) {
+  .lightbox__grid {
+    display: grid;
+    grid-template-columns: var(--lb-column) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .lightbox__stage { order: 0; }
+
+  .lightbox__info {
+    order: 0;
+    justify-content: center;
+    gap: 14px;
+    max-width: none;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+
+  .lightbox__info::-webkit-scrollbar { display: none; }
+  .lightbox__eyebrow { font-size: 1.0625rem; }
+  .lightbox__title { font-size: 1.75rem; -webkit-line-clamp: 3; }
+  .lightbox__desc { font-size: 1.0625rem; -webkit-line-clamp: 6; color: rgb(245 245 247 / 85%); }
+  .lightbox__date { display: block; margin: 0; color: var(--lb-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+  .lightbox[data-single] .lightbox__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+  }
+}
+
+/* ---------------------------------------------------------------- 窄屏 */
+
+@media (max-width: 899px) {
+  .lightbox {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 24px);
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .lightbox__stage {
+    max-height: 58dvh;
+    padding-right: 0;
+  }
+
+  .lightbox__stack,
+  .lightbox__stacks { display: none; }
+
+  .lightbox__media,
+  .lightbox__img,
+  .lightbox__high,
+  .lightbox__outgoing { border-radius: 24px; }
+
+  .lightbox__title { font-size: 1.125rem; }
+  .lightbox__desc { font-size: 0.875rem; }
+
+  .lightbox__bar { margin-top: 12px; }
+
+  .lightbox__close {
+    top: 12px;
+    right: 12px;
+    width: var(--tap-size);
+    height: var(--tap-size);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lightbox::backdrop { backdrop-filter: none; animation: none; }
   .lightbox__high { transition: none; }
+  .lightbox__thumbs { scroll-behavior: auto; }
+  .lightbox__dot,
+  .lightbox__thumb,
+  .lightbox__close,
+  .lightbox__arrow { transition: none; }
 }

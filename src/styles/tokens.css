@@ -115,12 +115,29 @@
   --brand-mark: 0.64rem;
   --fade-edge: 1.6rem;
   --header-blur: 12px;
-  --lightbox-blur: 5px;
   --lightbox-max: 76rem;
   --lightbox-min-width: 20rem;
   --lightbox-media-height: min(66dvh, 52rem);
   --lightbox-ratio-default: 1.5;
   --caption-width: 62ch;
+
+  /* 灯箱：Apple 官网 Photo Spotlight 组图面板（固定深色，不随浅/深模式变化） */
+  --lb-overlay: rgb(0 0 0 / 72%);
+  --lb-overlay-blur: 24px;
+  --lb-panel: #000000;
+  --lb-panel-radius: 28px;
+  --lb-panel-pad: 56px;
+  --lb-column: 320px;
+  --lb-photo-radius: 32px;
+  --lb-ink: #f5f5f7;
+  --lb-muted: #86868b;
+  --lb-soft: #a1a1a6;
+  --lb-dim: #48484a;
+  --lb-btn: #1d1d1f;
+  --lb-btn-hover: #2c2c2e;
+  --lb-stack-offset: 14px;
+  --lb-bar-gap: 32px;
+  --lb-thumb: 44px;
   --radius-photo: 0.75rem;
   --radius-card: 1.125rem;
 
@@ -129,7 +146,7 @@
   --duration-base: 280ms;
   --duration-slow: 420ms;
   --duration-stagger: 40ms;
-  --duration-controls: 3200ms;
+  --duration-controls: 2400ms;
   --dur-press: 120ms;
   --dur-hover: 180ms;
   --dur-ui: 220ms;

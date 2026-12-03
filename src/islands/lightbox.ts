@@ -1,9 +1,9 @@
-// Lightbox 核心模块（M3 / T3.3–T3.6）
+// Lightbox 核心模块（M3 / T3.3–T3.6；灯箱改版为 Apple 官网 Photo Spotlight 组图）
 // 零硬编码：照片数据由 Lightbox.astro 注入，行为全部由本模块实现。
 // 特性：hash 深链同步、键盘 ←/→/Esc、触摸滑动、焦点陷阱与还原、
 // 背景滚动锁定、相邻照片预加载、prefers-reduced-motion 降级。
 
-import { animateLightbox, flyPhoto, motionDuration, motionEnabled } from './lightbox-motion';
+import { animateLightbox, animatePanel, flyPhoto, motionDuration, motionEnabled } from './lightbox-motion';
 
 export interface LightboxPhoto {
   id: string;
@@ -21,6 +21,7 @@ export interface LightboxPhoto {
 const SWIPE_THRESHOLD = 48;
 const SWIPE_VELOCITY = 0.42;
 const DRAG_DISMISS = 105;
+const DOTS_MAX = 8;
 
 /**
  * 读取由 Lightbox.astro 的 define:vars 脚本挂到 window 上的照片数据。
@@ -39,6 +40,7 @@ export function initLightbox(root: HTMLElement): void {
   const byId = new Map(photos.map((photo, index) => [photo.id, index]));
   const cards = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-photo-id]'));
   if (cards.length === 0) return;
+  const single = photos.length === 1;
 
   let dialogEl: HTMLDialogElement | null = null;
   let activeIndex = 0;
@@ -47,10 +49,15 @@ export function initLightbox(root: HTMLElement): void {
   let media: HTMLDivElement;
   let layers: HTMLDivElement;
   let highImage: HTMLImageElement;
+  let stackOne: HTMLImageElement;
+  let stackTwo: HTMLImageElement;
+  let dotsWrap: HTMLElement;
+  let caption: HTMLElement;
   let opening: Animation | undefined;
   let change: Animation | undefined;
   let retreat: Animation | undefined;
   let closingMotion: Animation | undefined;
+  let stackMotion: Animation[] = [];
   let closeState = 0;
   let closing = false;
   let priorOverflow = '';
@@ -68,35 +75,59 @@ export function initLightbox(root: HTMLElement): void {
     dlg.setAttribute('role', 'dialog');
     dlg.setAttribute('aria-modal', 'true');
     dlg.setAttribute('aria-label', '照片查看器');
+    if (single) dlg.setAttribute('data-single', '');
 
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'lightbox__close';
     closeBtn.setAttribute('aria-label', '关闭（Esc）');
-    closeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    closeBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     closeBtn.addEventListener('click', () => close());
 
-    const navWrap = document.createElement('div');
-    navWrap.className = 'lightbox__nav';
+    // 左栏：眉题 / 标题 / 描述 / 反思 / 日期
+    caption = document.createElement('aside');
+    caption.className = 'lightbox__info';
+    caption.setAttribute('aria-live', 'polite');
 
-    const prevBtn = document.createElement('button');
-    prevBtn.type = 'button';
-    prevBtn.className = 'lightbox__arrow lightbox__arrow--prev';
-    prevBtn.setAttribute('aria-label', '上一张（←）');
-    prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-    prevBtn.addEventListener('click', (event) => { event.stopPropagation(); step(-1); });
+    const eyebrow = document.createElement('p');
+    eyebrow.className = 'lightbox__eyebrow';
+    const title = document.createElement('p');
+    title.className = 'lightbox__title';
+    const desc = document.createElement('p');
+    desc.className = 'lightbox__desc';
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'lightbox__more';
+    more.textContent = '展开全文';
+    more.hidden = true;
+    more.addEventListener('click', () => {
+      const expanded = desc.hasAttribute('data-expanded');
+      if (expanded) desc.removeAttribute('data-expanded');
+      else desc.setAttribute('data-expanded', '');
+      more.textContent = expanded ? '展开全文' : '收起';
+    });
+    const reflection = document.createElement('blockquote');
+    reflection.className = 'lightbox__reflection';
+    const date = document.createElement('p');
+    date.className = 'lightbox__date';
+    caption.append(eyebrow, title, desc, more, reflection, date);
 
-    const nextBtn = document.createElement('button');
-    nextBtn.type = 'button';
-    nextBtn.className = 'lightbox__arrow lightbox__arrow--next';
-    nextBtn.setAttribute('aria-label', '下一张（→）');
-    nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-    nextBtn.addEventListener('click', (event) => { event.stopPropagation(); step(1); });
-
-    navWrap.append(prevBtn, nextBtn);
-
+    // 右侧舞台：两层堆叠缩略图 + 当前照片
     const stage = document.createElement('div');
     stage.className = 'lightbox__stage';
+    const stacks = document.createElement('div');
+    stacks.className = 'lightbox__stacks';
+    stacks.setAttribute('aria-hidden', 'true');
+    stackTwo = document.createElement('img');
+    stackTwo.className = 'lightbox__stack lightbox__stack--2';
+    stackTwo.alt = '';
+    stackTwo.loading = 'lazy';
+    stackOne = document.createElement('img');
+    stackOne.className = 'lightbox__stack lightbox__stack--1';
+    stackOne.alt = '';
+    stackOne.loading = 'lazy';
+    stacks.append(stackTwo, stackOne);
+
     media = document.createElement('div');
     media.className = 'lightbox__media';
     layers = document.createElement('div');
@@ -126,29 +157,42 @@ export function initLightbox(root: HTMLElement): void {
     highImage.alt = '';
     highImage.setAttribute('aria-hidden', 'true');
     layers.append(picture, highImage);
-    // 左右箭头随媒体区定位，媒体高度随片幅变化时仍然居中
-    media.append(layers, navWrap);
+    media.append(layers);
+    stage.append(stacks, media);
 
-    const caption = document.createElement('div');
-    caption.className = 'lightbox__caption';
-    caption.setAttribute('aria-live', 'polite');
-    const captionTitle = document.createElement('p');
-    captionTitle.className = 'lightbox__title';
-    const captionDesc = document.createElement('p');
-    captionDesc.className = 'lightbox__desc';
-    const captionDate = document.createElement('p');
-    captionDate.className = 'lightbox__date';
-    const reflection = document.createElement('blockquote');
-    reflection.className = 'lightbox__reflection';
-    const counter = document.createElement('p');
-    counter.className = 'lightbox__count';
-    const meta = document.createElement('div');
-    meta.className = 'lightbox__meta';
-    meta.append(captionDate, counter);
-    caption.append(meta, captionTitle, captionDesc, reflection);
+    // 底栏：分页 + 圆形箭头
+    const bar = document.createElement('footer');
+    bar.className = 'lightbox__bar';
+    dotsWrap = document.createElement('div');
+    dotsWrap.className = 'lightbox__dots';
+    dotsWrap.setAttribute('role', 'group');
+    dotsWrap.setAttribute('aria-label', '照片分页');
 
-    stage.append(media, caption);
-    dlg.append(closeBtn, stage);
+    const arrows = document.createElement('div');
+    arrows.className = 'lightbox__arrows';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'lightbox__arrow lightbox__arrow--prev';
+    prevBtn.setAttribute('aria-label', '上一张（←）');
+    prevBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+    prevBtn.addEventListener('click', (event) => { event.stopPropagation(); step(-1); });
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'lightbox__arrow lightbox__arrow--next';
+    nextBtn.setAttribute('aria-label', '下一张（→）');
+    nextBtn.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    nextBtn.addEventListener('click', (event) => { event.stopPropagation(); step(1); });
+
+    arrows.append(prevBtn, nextBtn);
+    bar.append(dotsWrap, arrows);
+
+    const grid = document.createElement('div');
+    grid.className = 'lightbox__grid';
+    grid.append(caption, stage);
+
+    dlg.append(closeBtn, grid, bar);
     document.body.append(dlg);
 
     dlg.addEventListener('close', () => {
@@ -184,6 +228,7 @@ export function initLightbox(root: HTMLElement): void {
     dlg.addEventListener('focusin', wakeControls);
     media.addEventListener('touchstart', wakeControls, { passive: true });
     bindGestures();
+    buildPager();
     return dlg;
   }
 
@@ -235,6 +280,49 @@ export function initLightbox(root: HTMLElement): void {
     media.addEventListener('touchcancel', () => finish(), { passive: true });
   }
 
+  /** 分页：≤ 8 张用圆点，> 8 张用 44px 缩略图条 */
+  function buildPager(): void {
+    const useThumbs = photos.length > DOTS_MAX;
+    dotsWrap.replaceChildren();
+    dotsWrap.className = useThumbs ? 'lightbox__thumbs' : 'lightbox__dots';
+    dotsWrap.setAttribute('aria-label', useThumbs ? '照片缩略图' : '照片分页');
+
+    photos.forEach((photo, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = useThumbs ? 'lightbox__thumb' : 'lightbox__dot';
+      dot.dataset.index = String(index);
+      dot.setAttribute('aria-label', `第 ${index + 1} 张：${photo.title}`);
+      if (useThumbs) {
+        const thumb = document.createElement('img');
+        thumb.src = photo.thumb.webp;
+        thumb.alt = '';
+        thumb.loading = 'lazy';
+        dot.append(thumb);
+      }
+      dot.addEventListener('click', () => {
+        if (index !== activeIndex) showPhoto(index, { direction: Math.sign(index - activeIndex) || 1 });
+      });
+      dotsWrap.append(dot);
+    });
+  }
+
+  function syncPager(): void {
+    const items = Array.from(dotsWrap.children) as HTMLElement[];
+    items.forEach((item, index) => {
+      if (index === activeIndex) item.setAttribute('aria-current', 'true');
+      else item.removeAttribute('aria-current');
+    });
+    const current = items[activeIndex];
+    if (!current) return;
+    const useThumbs = dotsWrap.classList.contains('lightbox__thumbs');
+    current.scrollIntoView({
+      inline: 'center',
+      block: 'nearest',
+      behavior: useThumbs && motionEnabled() ? 'smooth' : 'auto',
+    });
+  }
+
   function showPhoto(index: number, opts: { updateHash?: boolean; direction?: number } = {}): void {
     const n = photos.length;
     activeIndex = ((index % n) + n) % n;
@@ -244,34 +332,13 @@ export function initLightbox(root: HTMLElement): void {
     const img = dialogEl.querySelector<HTMLImageElement>('.lightbox__img');
     const source = dialogEl.querySelector<HTMLSourceElement>('.lightbox__stage source');
     if (!img || !source) return;
-    // 对话框宽度随片幅比例收放，照片不留黑边
-    dialogEl.style?.setProperty?.('--photo-ratio', String(photo.width / photo.height));
 
     opening?.cancel();
     change?.cancel();
     retreat?.cancel();
     const direction = opts.direction ?? 0;
     if (direction && motionEnabled()) {
-      const existing = highImage.classList.contains('lightbox__high--ready') ? highImage : img;
-      if (existing.complete && existing.naturalWidth && typeof layers.animate === 'function') {
-        const outgoing = document.createElement('img');
-        outgoing.alt = '';
-        outgoing.setAttribute('aria-hidden', 'true');
-        outgoing.className = 'lightbox__outgoing';
-        outgoing.src = existing.currentSrc || existing.src;
-        media.insertBefore(outgoing, layers);
-        retreat = animateLightbox(outgoing, [
-          { transform: 'none', opacity: 1 },
-          { transform: `translateX(calc(var(--motion-slide) * ${-Math.sign(direction)}))`, opacity: 0 },
-        ], '--dur-hover', '--ease-in');
-        if (retreat) void retreat.finished.catch(() => {}).finally(() => outgoing.remove());
-        else outgoing.remove();
-      }
-      const travel = `calc(var(--motion-slide) * ${Math.sign(direction)})`;
-      change = animateLightbox(layers, [
-        { transform: `translateX(${travel})`, opacity: 0.36 },
-        { transform: 'none', opacity: 1 },
-      ], '--dur-ui', '--ease-out');
+      fanSwitch(direction);
     }
 
     source.srcset = photo.thumb.avif;
@@ -290,6 +357,12 @@ export function initLightbox(root: HTMLElement): void {
       }).catch(() => {});
     }
 
+    // 堆叠层：下一张 / 再下一张
+    if (n > 1) {
+      stackOne.src = photos[(activeIndex + 1) % n].thumb.webp;
+      stackTwo.src = photos[(activeIndex + 2) % n].thumb.webp;
+    }
+
     const update = (selector: string, value: string, hideEmpty = false) => {
       const element = dialogEl?.querySelector<HTMLElement>(selector);
       if (element) {
@@ -297,16 +370,81 @@ export function initLightbox(root: HTMLElement): void {
         if (hideEmpty) element.hidden = !value;
       }
     };
+    const counter = n > 1 ? ` · ${String(activeIndex + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}` : '';
+    update('.lightbox__eyebrow', `精选${counter}${photo.takenAt ? ` · ${photo.takenAt}` : ''}`);
     update('.lightbox__title', photo.title);
     update('.lightbox__desc', photo.description || '', true);
     update('.lightbox__reflection', photo.reflection || '', true);
     update('.lightbox__date', photo.takenAt);
-    update('.lightbox__count', `${activeIndex + 1} / ${n}`);
+
+    // 描述折叠：内容超长才给“展开全文”
+    const descEl = dialogEl.querySelector<HTMLElement>('.lightbox__desc');
+    const moreEl = dialogEl.querySelector<HTMLButtonElement>('.lightbox__more');
+    if (descEl && moreEl) {
+      descEl.removeAttribute('data-expanded');
+      moreEl.textContent = '展开全文';
+      const clampLines = window.matchMedia?.('(max-width: 899px)').matches ? 2 : 6;
+      moreEl.hidden = !photo.description || photo.description.length <= clampLines * 30;
+    }
+
+    syncPager();
     dialogEl.setAttribute('aria-label', `照片查看器：${photo.title}`);
 
     if (opts.updateHash !== false) {
       const newHash = `#${photo.id}`;
       if (location.hash !== newHash) history.pushState(null, '', newHash);
+    }
+  }
+
+  /** fan 切换：前台图退出 → 堆叠 1 浮到前台 → 堆叠 2 补位 → 堆叠 1 换成新下一张 */
+  function fanSwitch(direction: number): void {
+    if (!dialogEl) return;
+    const slide = `calc(var(--motion-slide) * ${direction})`;
+    stackMotion.forEach((item) => item.cancel());
+    stackMotion = [];
+
+    // ① 前台图向切换方向滑出淡出
+    const existing = highImage.classList.contains('lightbox__high--ready') ? highImage : layers.querySelector('img');
+    if (existing && existing.complete && existing.naturalWidth && typeof layers.animate === 'function') {
+      const outgoing = document.createElement('img');
+      outgoing.alt = '';
+      outgoing.setAttribute('aria-hidden', 'true');
+      outgoing.className = 'lightbox__outgoing';
+      outgoing.src = (existing as HTMLImageElement).currentSrc || (existing as HTMLImageElement).src;
+      media.append(outgoing);
+      retreat = animateLightbox(outgoing, [
+        { transform: 'none', opacity: 1 },
+        { transform: `translateX(calc(${slide} * -1))`, opacity: 0 },
+      ], '--dur-hover', '--ease-in');
+      if (retreat) void retreat.finished.catch(() => {}).finally(() => outgoing.remove());
+      else outgoing.remove();
+    }
+
+    // ②③ 堆叠层前移：14px/.985/.5 → 0/1/1；28px/.97/.25 → 14px/.985/.5
+    const one = animateLightbox(stackOne, [
+      { transform: 'translateX(var(--lb-stack-offset)) scale(0.985)', opacity: 0.5 },
+      { transform: 'translateX(0) scale(1)', opacity: 1 },
+    ], '--dur-modal', '--ease-out');
+    const two = animateLightbox(stackTwo, [
+      { transform: 'translateX(calc(var(--lb-stack-offset) * 2)) scale(0.97)', opacity: 0.25 },
+      { transform: 'translateX(var(--lb-stack-offset)) scale(0.985)', opacity: 0.5 },
+    ], '--dur-modal', '--ease-out');
+    // ④ 新图从切换方向淡入
+    change = animateLightbox(layers, [
+      { transform: `translateX(${slide})`, opacity: 0.36 },
+      { transform: 'none', opacity: 1 },
+    ], '--dur-modal', '--ease-out');
+    if (one) stackMotion.push(one);
+    if (two) stackMotion.push(two);
+
+    // 左栏文字跟着淡入
+    const info = dialogEl.querySelector('.lightbox__info');
+    if (info) {
+      const text = animateLightbox(info, [
+        { opacity: 0, transform: `translateX(${direction > 0 ? '10px' : '-10px'})` },
+        { opacity: 1, transform: 'none' },
+      ], '--dur-ui', '--ease-out');
+      if (text) stackMotion.push(text);
     }
   }
 
@@ -338,7 +476,11 @@ export function initLightbox(root: HTMLElement): void {
     updateFocusables();
     dialogEl.querySelector<HTMLButtonElement>('.lightbox__close')?.focus({ preventScroll: true });
     const photo = photos[index];
-    opening = flyPhoto(dialogEl, media, trigger?.querySelector('img'), photo.width, photo.height);
+    const panel = animatePanel(dialogEl, 'in');
+    if (panel) opening = panel;
+    const fly = flyPhoto(dialogEl, media, trigger?.querySelector('img'), photo.width, photo.height);
+    if (fly && opening) opening = fly;
+    else if (fly) opening = fly;
     wakeControls();
   }
 
@@ -362,12 +504,15 @@ export function initLightbox(root: HTMLElement): void {
     const closeKey = ++closeState;
     opening?.cancel();
     change?.cancel();
+    stackMotion.forEach((item) => item.cancel());
     dialog.setAttribute('data-closing', '');
     const photo = photos[activeIndex];
     const trigger = lastTrigger?.dataset.photoId === photo.id
       ? lastTrigger : cards.find((card) => card.dataset.photoId === photo.id);
     retreat?.cancel();
+    const panel = animatePanel(dialog, 'out');
     closingMotion = flyPhoto(dialog, media, trigger?.querySelector('img'), photo.width, photo.height, true)
+      ?? panel
       ?? animateLightbox(media, [{ opacity: 1 }, { opacity: 0 }], '--dur-ui', '--ease-in');
     if (closingMotion) void closingMotion.finished.catch(() => {}).then(() => {
       if (closeKey === closeState) finish();

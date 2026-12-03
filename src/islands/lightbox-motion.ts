@@ -15,6 +15,25 @@ export function animateLightbox(element: Element, frames: Keyframe[], speed: str
   });
 }
 
+/**
+ * 面板入场 / 退场：只动对话框内部的 grid，不动 dialog 本身——
+ * dialog 上一旦有 transform / filter，内部 position: fixed 的飞入图会以它为包含块而错位。
+ */
+export function animatePanel(dialog: HTMLElement, dir: 'in' | 'out') {
+  const grid = dialog.querySelector<HTMLElement>('.lightbox__grid');
+  if (!grid) return;
+  if (dir === 'in') {
+    return animateLightbox(grid, [
+      { opacity: 0, transform: 'scale(0.985)' },
+      { opacity: 1, transform: 'scale(1)' },
+    ], '--dur-modal', '--ease-out');
+  }
+  return animateLightbox(grid, [
+    { opacity: 1, transform: 'scale(1)' },
+    { opacity: 0, transform: 'scale(0.99)' },
+  ], '--dur-ui', '--ease-in');
+}
+
 function visiblePhotoRect(media: HTMLElement, width: number, height: number): DOMRect {
   const box = media.getBoundingClientRect();
   const scale = Math.min(box.width / width, box.height / height);
