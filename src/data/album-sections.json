@@ -2,39 +2,28 @@
   "disney": [
     {
       "id": "park",
-      "title": "园区随拍",
-      "description": "入口钟楼前的米奇花坛，还有湖面上倒映的唐老鸭。",
+      "title": "明日世界",
+      "description": "创极速光轮：沉浸感十足的过山车🎢，肾上腺素飙升\n喷气背包飞行器\n巴斯光年营救",
       "reflection": "",
-      "photoIds": [
-        "disney/20261127-02-park-entrance",
-        "disney/20261127-01-donald-on-the-lake"
-      ]
+      "photoIds": []
     },
     {
       "id": "zootopia",
       "title": "疯狂动物城",
       "description": "霓虹照亮剧院外墙，蓝光落在结冰的货车上，牛局长站在警局讲台前。",
       "reflection": "",
-      "photoIds": [
-        "disney/20261124-03-zootopia-neon",
-        "disney/20261124-02-white-paw-warehouse",
-        "disney/20261124-01-chief-bogo"
-      ]
+      "photoIds": []
     },
     {
       "id": "parade",
-      "title": "午后的巡游",
+      "title": "奇想花园",
       "description": "从蓝衣队伍走过广场，到花车驶过后留在镜头里的背影。",
       "reflection": "",
-      "photoIds": [
-        "disney/20261127-03-parade-banner",
-        "disney/20261127-04-parade-wave",
-        "disney/20261127-05-parade-float"
-      ]
+      "photoIds": []
     },
     {
       "id": "803481e0-8fac-4bb8-be0a-27a132f9d7c9",
-      "title": "12.3迪士尼",
+      "title": "奇幻世界",
       "description": "",
       "reflection": "",
       "photoIds": [

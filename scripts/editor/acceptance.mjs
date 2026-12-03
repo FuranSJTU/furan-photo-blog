@@ -17,13 +17,13 @@ for (const f of ['lib.mjs', 'actions.mjs', 'posts.mjs']) await fs.copyFile(path.
 
 const base = JSON.parse(await fs.readFile(path.join(repo, 'src/data/photos.json'), 'utf8'));
 const groups = JSON.parse(await fs.readFile(path.join(repo, 'src/data/album-sections.json'), 'utf8'));
-const keep = base.photos.filter((p) => p.category === 'disney').slice(0, 3);
+const keep = base.photos.filter((p) => p.category === "disney");
 // 为每张测试照片准备占位产物目录和原图
 for (const p of keep) {
   const stem = p.id.split('/')[1];
-  await fs.mkdir(path.join(tmp, 'public/photos/disney', stem), { recursive: true });
-  await fs.mkdir(path.join(tmp, 'originals/disney'), { recursive: true });
-  await fs.writeFile(path.join(tmp, 'originals/disney', p.filename), 'x');
+  await fs.mkdir(path.join(tmp, 'public/photos', p.category, stem), { recursive: true });
+  await fs.mkdir(path.join(tmp, 'originals', p.category), { recursive: true });
+  await fs.writeFile(path.join(tmp, 'originals', p.category, p.filename), 'x');
 }
 await fs.writeFile(path.join(dataDir, 'photos.json'), JSON.stringify({ categories: base.categories, photos: keep }, null, 2));
 await fs.writeFile(path.join(dataDir, 'album-sections.json'), JSON.stringify(groups, null, 2));
