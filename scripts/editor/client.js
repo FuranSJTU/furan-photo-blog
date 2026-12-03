@@ -579,3 +579,26 @@ try {
   renderAll();
   loadPublish().catch(() => {});
 } catch (error) { notice(error.message); }
+
+// ---------------------------------------------------------------- 分段控件滑块（纯视觉）
+// CSP 禁止内联脚本，故放在外部模块中；只读取 DOM 状态定位白色选中块，不影响业务逻辑。
+(() => {
+  const track = document.getElementById('tabs');
+  const thumb = track?.querySelector('.seg__thumb');
+  if (!track || !thumb) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) thumb.style.transition = 'none';
+  const place = () => {
+    const active = track.querySelector('button[aria-selected="true"]');
+    if (!active) return;
+    const r = active.getBoundingClientRect();
+    const t = track.getBoundingClientRect();
+    if (!r.width) return;
+    thumb.style.width = `${r.width}px`;
+    thumb.style.transform = `translateX(${r.left - t.left - 3}px)`;
+  };
+  new MutationObserver(place).observe(track, {
+    subtree: true, attributes: true, attributeFilter: ['aria-selected'],
+  });
+  addEventListener('resize', place);
+  place();
+})();
