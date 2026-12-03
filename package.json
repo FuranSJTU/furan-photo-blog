@@ -14,6 +14,7 @@
     "astro": "node ./scripts/run-astro.mjs",
     "check": "node ./scripts/run-astro.mjs check",
     "editor": "node scripts/editor/server.mjs",
+    "content": "node scripts/validate-content.mjs",
     "photos": "node scripts/process-photos.mjs",
     "verify": "node scripts/verify.mjs"
   },

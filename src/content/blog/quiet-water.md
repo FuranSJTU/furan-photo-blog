@@ -2,6 +2,7 @@
 title: 把一片湖留给蓝色
 description: 从竖幅湖景看冷色、留白和水面的层次。
 published: "2026-11-25"
+tags: ["摄影", "旅行"]
 coverPhoto: travel/sample-vert-06
 ---
 

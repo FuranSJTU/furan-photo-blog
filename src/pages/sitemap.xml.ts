@@ -39,6 +39,15 @@ export async function GET({ site }: Params) {
   for (const post of posts) {
     urls.push({ loc: joinUrl(site, blogHref(post.id)), lastmod: post.data.published });
   }
+  const tags = new Map<string, string>();
+  const years = new Map<string, string>();
+  for (const post of posts) {
+    for (const tag of post.data.tags ?? []) tags.set(tag, post.data.published > (tags.get(tag) ?? '') ? post.data.published : (tags.get(tag) ?? ''));
+    const year = post.data.published.slice(0, 4);
+    years.set(year, post.data.published > (years.get(year) ?? '') ? post.data.published : (years.get(year) ?? ''));
+  }
+  for (const [tag, lastmod] of tags) urls.push({ loc: joinUrl(site, `/blog/tag/${encodeURIComponent(tag)}/`), lastmod });
+  for (const [year, lastmod] of years) urls.push({ loc: joinUrl(site, `/blog/${year}/`), lastmod });
 
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

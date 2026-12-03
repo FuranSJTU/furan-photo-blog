@@ -2,6 +2,7 @@
 title: 暖光下的手作桌
 description: 记录一张工作桌时，试着给材料、光线和手留下各自的位置。
 published: "2026-11-18"
+tags: ["手作"]
 coverPhoto: crafts/sample-horiz-07
 ---
 

@@ -332,7 +332,7 @@ for (const slug of subDirs) {
     // 默认 alt 为“文件名（待补充描述）”：明确标记这是占位文本，
     // 提醒站长为每张照片填写有意义的画面描述（验收标准 A2）。
     const prev = existing ?? {};
-    byId.set(id, {
+    const entry = {
       id,
       category: slug,
       filename: file,
@@ -340,24 +340,33 @@ for (const slug of subDirs) {
       alt: prev.alt || `${stem}（待补充描述）`,
       description: prev.description || '',
       featured: prev.featured ?? false,
+      ...(prev.order !== undefined ? { order: prev.order } : {}),
+      ...(prev.addedAt ? { addedAt: prev.addedAt } : {}),
       takenAt,
       dateSource,
       width,
       height,
       src,
       dominantColor: color,
-    });
+    };
+    // 重新处理已有照片时保留手工编辑字段（管线会重建整个条目）
+    if (existing) for (const k of ['title', 'alt', 'description', 'featured', 'order', 'addedAt']) if (k in existing) entry[k] = existing[k];
+    byId.set(id, entry);
     if (!existing) added += 1;
     else updated += 1;
   }
 
-  // ---- 清理：当前分类中原图已删除的照片条目与产物 ----
+  // ---- 清理：当前分类中原图已删除、且产物也不存在的照片条目 ----
+  // 注意：通过编辑器上传的照片，其原图只在本机（originals/ 不入库）。换机器克隆后 originals/
+  // 里没有这些文件，但 public/photos/ 产物仍在。此时绝不能因为「原图不在」就删条目，
+  // 否则会误删所有编辑器上传的照片。只有原图与产物都不存在时才视为真正删除。
   for (const [id, entry] of [...byId]) {
     if (entry.category !== slug || expectedIds.has(id)) continue;
-    rmSync(path.join(outDir, slug, path.basename(id)), { recursive: true, force: true });
+    const assetDir = path.join(outDir, slug, path.basename(id));
+    if (existsSync(assetDir)) continue;
     byId.delete(id);
     removed += 1;
-    log(`移除 ${id}（原图已删除）`);
+    log(`移除 ${id}（原图与产物均已不存在）`);
   }
 }
 
@@ -374,14 +383,16 @@ if (byId.size > 0 && allFoundIds.size === 0 && !explicitClearAll) {
   process.exit(1);
 }
 
-// ---- ADV-9：全局清理——整类目录被移除后，该分类的条目和产物不会被上面的循环触及 ----
+// ---- ADV-9：全局清理——整类目录被移除后的条目 ----
+// 同样遵循「原图与产物都不存在才移除」的原则（保护编辑器上传的照片）。
 for (const [id, entry] of [...byId]) {
   if (allFoundIds.has(id)) continue;
   const slug = entry.category;
-  rmSync(path.join(outDir, slug, path.basename(id)), { recursive: true, force: true });
+  const assetDir = path.join(outDir, slug, path.basename(id));
+  if (existsSync(assetDir)) continue;
   byId.delete(id);
   removed += 1;
-  log(`移除 ${id}（原图已删除）`);
+  log(`移除 ${id}（原图与产物均已不存在）`);
 }
 
 // ---- 孤立产物清理：public/photos/ 下存在、但已无数据条目且无原图目录的资产目录 ----
@@ -413,8 +424,8 @@ for (const [id, entry] of [...byId]) {
   }
 }
 
-// 移除空分类（无照片条目且原图目录已不存在；
-// 原图目录仍在的空分类如 disney/garden 保留，投放照片后自动出现）
+// 已登记的相册始终保留（空相册由编辑器创建，跨克隆靠 originals/<slug>/.gitkeep 存活）。
+// 仅当相册既无照片、原图目录又已不存在时才移除。
 for (const slug of [...categories.keys()]) {
   const hasPhotos = [...byId.values()].some((p) => p.category === slug);
   if (!hasPhotos && !existsSync(path.join(originalsDir, slug))) {
@@ -443,4 +454,6 @@ log(`数据已写入 ${path.relative(root, dataFile)}（共 ${photos.length} 张
 // ---------------------------------------------------------------- 数据校验（T2.4）
 
 const { validate } = await import('./validate-photos.mjs');
-process.exit(validate());
+if (validate() !== 0) process.exit(1);
+const content = await import('./validate-content.mjs');
+process.exit(0);

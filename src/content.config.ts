@@ -10,6 +10,7 @@ const blog = defineCollection({
     published: z.iso.date(),
     coverPhoto: z.string().trim().min(1).optional(),
     draft: z.boolean().default(false),
+    tags: z.array(z.string().trim().min(1)).default([]),
   }),
 });
 

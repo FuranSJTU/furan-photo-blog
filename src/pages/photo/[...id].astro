@@ -11,6 +11,7 @@
  */
 import Base from '@/layouts/Base.astro';
 import photosData from '@/data/photos.json';
+import { getPublishedPosts, postsForPhoto, blogHref } from '@/data/blog';
 import { site } from '@/data/site';
 
 export function getStaticPaths() {
@@ -25,6 +26,7 @@ const catLabel =
   photosData.categories.find((c) => c.slug === photo?.category)?.label ??
   photo?.category ??
   '';
+const sources = photo ? postsForPhoto(photo.id, await getPublishedPosts()) : [];
 
 // 重定向脚本：跳到首页对应照片 hash，自动打开灯箱
 const redirectTarget = `/#${id}`;
@@ -61,6 +63,17 @@ const ld = photo
         <p class="photo-link__meta">{catLabel} · {photo.takenAt}</p>
         <h1 class="page-title">{photo.title}</h1>
         {photo.description && <p class="page-intro">{photo.description}</p>}
+        {sources.length > 0 && (
+          <p class="photo-link__sources">
+            出自文章：
+            {sources.map((post, index) => (
+              <>
+                {index > 0 && '、'}
+                <a href={blogHref(post.id)}>{post.data.title}</a>
+              </>
+            ))}
+          </p>
+        )}
         <a class="photo-link__cta" href={redirectTarget}>在照片墙中查看 →</a>
         <noscript>
           <p class="photo-link__noscript">
@@ -96,6 +109,20 @@ const ld = photo
     color: var(--color-text-muted);
     font-size: var(--text-sm);
     letter-spacing: var(--tracking-meta);
+  }
+
+  .photo-link__sources {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .photo-link__sources a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .photo-link__sources a:hover {
+    text-decoration: underline;
   }
 
   .photo-link__cta {

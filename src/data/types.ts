@@ -5,6 +5,10 @@
 export interface Category {
   slug: string;
   label: string;
+  /** 相册简介（可选） */
+  description?: string;
+  /** 相册封面照片 id（可选；缺省时取相册内最新照片） */
+  coverPhoto?: string;
 }
 
 /** photos.json 的顶层结构 */
@@ -31,6 +35,13 @@ export interface PhotoEntry {
   description: string;
   /** 是否精选（首页精选区展示） */
   featured: boolean;
+  /**
+   * 相册内的自定义排序权重：数值越小越靠前。
+   * 仅在编辑器里拖动/上下移动过照片后写入；未设置时按拍摄日期倒序。
+   */
+  order?: number;
+  /** 入库时间（编辑器上传时写入，ISO 8601），用于按添加时间排序 */
+  addedAt?: string;
   /** 拍摄日期，来自 EXIF DateTimeOriginal，格式 YYYY-MM-DD；缺失时回退到文件修改日期 */
   takenAt: string;
   /** 日期来源：exif（EXIF 日期）或 mtime（文件修改时间回退） */

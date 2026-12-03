@@ -27,15 +27,15 @@ npm run verify  # 交付前自检门（必须全 PASS 才能交付）
 > 原图**绝不进 Git**（`originals/` 已被忽略），请在仓库外另做备份。
 > 暂无照片的分类可跑 `node scripts/setup-category.mjs <slug>` 登记（如 `disney`、`garden`）。
 
-## 在浏览器里管理相册
+## 在浏览器里管理内容
 
-在项目目录运行 `npm run editor`，打开 `http://127.0.0.1:4324/`。macOS 也可以双击 `打开相册编辑器.command`。编辑器只监听本机，关闭终端后停止。
+在项目目录运行 `npm run editor`，打开 `http://127.0.0.1:4324/`。macOS 也可以双击 `打开相册编辑器.command`。编辑器只监听本机，关闭终端后停止。完整说明见 [`docs/EDITOR_GUIDE.md`](docs/EDITOR_GUIDE.md)。
 
-- 在「添加照片」选择一张图片，写标题、画面描述和单张说明，点击「添加到相册」。
-- 「分组和感悟」可新增、编辑或移除分组。移除组后，组内照片仍留在相册。
-- 「已有照片」支持改文字、换组和移除。移除的文件保留在仓库的 `.album-editor-trash/`。
-- 保存会同时更新照片资料、分组和必要的图片产物。上传支持 JPG、PNG、WebP、TIFF，每张不超过 20 MB；导入时使用 ExifTool。
-- 顶部「同步到 GitHub」面板可以写提交信息，一键 `git add -A` + 提交 + 推送 `main`，随后由 Cloudflare 自动构建上线；需要本机先完成一次 GitHub 授权。详见 [`docs/EDITOR_GIT_SYNC.md`](docs/EDITOR_GIT_SYNC.md)。
+- **照片**：一次选择或多张拖入上传，逐张填写标题、画面描述和分组；失败可单独重试。已有照片支持搜索、筛选、多选、批量移动相册/改分组/设精选、拖拽排序。
+- **相册**：新建、改名、简介、封面、排序；空相册可删除。每个相册内可管理分组（标题、说明、感悟、顺序）。
+- **文章**：新建/编辑/复制/删除博客，Markdown 编辑带实时预览，可直接插入相册里的照片或整个分组（`[[photo:id]]` / `[[group:相册/分组]`），支持标签与草稿。
+- **回收站**：移除的照片和文章可恢复或彻底删除。
+- **发布**：先运行数据与构建检查，再在「同步到 GitHub」一键提交推送，Cloudflare 自动构建上线。详见 [`docs/EDITOR_GIT_SYNC.md`](docs/EDITOR_GIT_SYNC.md)。
 - 开发预览可用 `npm run dev -- --port 4323`，公网更新仍走 Cloudflare 的构建与发布流程。
 
 ## 整理迪士尼相册

@@ -2,6 +2,7 @@
 title: 黄昏之后，山还在发光
 description: 从一张橙色天空的照片出发，聊聊日落后那几分钟值得等什么。
 published: "2026-11-30"
+tags: ["摄影", "黄昏"]
 coverPhoto: photography/sample-horiz-01
 ---
 
