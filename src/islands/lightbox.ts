@@ -323,6 +323,13 @@ export function initLightbox(root: HTMLElement): void {
     });
   }
 
+  /** 把照片框限制在真实像素以内：宁可留黑边，也不要把 800 档拉成 910 显示 */
+  function capMedia(width: number, height: number): void {
+    if (!width || !height) return;
+    media.style.maxWidth = `${width}px`;
+    media.style.maxHeight = `${height}px`;
+  }
+
   function showPhoto(index: number, opts: { updateHash?: boolean; direction?: number } = {}): void {
     const n = photos.length;
     activeIndex = ((index % n) + n) % n;
@@ -346,6 +353,8 @@ export function initLightbox(root: HTMLElement): void {
     img.alt = photo.alt || photo.title;
     img.width = photo.width;
     img.height = photo.height;
+    // 不放大：显示尺寸不超过实际可用的像素，避免把小图拉大后发虚
+    capMedia(photo.width, photo.height);
     const token = ++sequence;
     if (typeof highImage.decode === 'function') {
       highImage.classList.remove('lightbox__high--ready');
@@ -353,6 +362,7 @@ export function initLightbox(root: HTMLElement): void {
       void highImage.decode().then(() => {
         if (token !== sequence) return;
         highImage.classList.add('lightbox__high--ready');
+        capMedia(highImage.naturalWidth, highImage.naturalHeight);
         preloadAdjacent(activeIndex);
       }).catch(() => {});
     }
