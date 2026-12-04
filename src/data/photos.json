@@ -113,30 +113,6 @@
       "dominantColor": "#815344"
     },
     {
-      "id": "travel/sample-vert-06",
-      "category": "travel",
-      "filename": "sample-vert-06.jpg",
-      "title": "无日期湖景",
-      "alt": "无拍摄日期的竖幅蓝色湖景",
-      "description": "",
-      "featured": true,
-      "takenAt": "2026-11-26",
-      "dateSource": "mtime",
-      "width": 1200,
-      "height": 1800,
-      "src": {
-        "400": {
-          "avif": "/photos/travel/sample-vert-06/w400.avif",
-          "webp": "/photos/travel/sample-vert-06/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/travel/sample-vert-06/w800.avif",
-          "webp": "/photos/travel/sample-vert-06/w800.webp"
-        }
-      },
-      "dominantColor": "#6093ad"
-    },
-    {
       "id": "garden/3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac",
       "category": "garden",
       "filename": "3f0b1abb-fe8c-42dd-a10b-40aa8ebaa6ac.jpeg",
@@ -363,62 +339,6 @@
         }
       },
       "dominantColor": "#777248"
-    },
-    {
-      "id": "travel/sample-horiz-04",
-      "category": "travel",
-      "filename": "sample-horiz-04.jpg",
-      "title": "湖光山色",
-      "alt": "旅行中的湖光山色，蓝色湖面倒映天空",
-      "description": "",
-      "featured": true,
-      "takenAt": "2026-06-18",
-      "dateSource": "exif",
-      "width": 2048,
-      "height": 1365,
-      "src": {
-        "400": {
-          "avif": "/photos/travel/sample-horiz-04/w400.avif",
-          "webp": "/photos/travel/sample-horiz-04/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/travel/sample-horiz-04/w800.avif",
-          "webp": "/photos/travel/sample-horiz-04/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/travel/sample-horiz-04/w1600.avif",
-          "webp": "/photos/travel/sample-horiz-04/w1600.webp"
-        }
-      },
-      "dominantColor": "#627b87"
-    },
-    {
-      "id": "travel/sample-rot6-05",
-      "category": "travel",
-      "filename": "sample-rot6-05.jpg",
-      "title": "旋转载体",
-      "alt": "手机竖拍旋转后的粉色调山景（验证 EXIF 方向修正）",
-      "description": "",
-      "featured": true,
-      "takenAt": "2026-06-18",
-      "dateSource": "exif",
-      "width": 1600,
-      "height": 1000,
-      "src": {
-        "400": {
-          "avif": "/photos/travel/sample-rot6-05/w400.avif",
-          "webp": "/photos/travel/sample-rot6-05/w400.webp"
-        },
-        "800": {
-          "avif": "/photos/travel/sample-rot6-05/w800.avif",
-          "webp": "/photos/travel/sample-rot6-05/w800.webp"
-        },
-        "1600": {
-          "avif": "/photos/travel/sample-rot6-05/w1600.avif",
-          "webp": "/photos/travel/sample-rot6-05/w1600.webp"
-        }
-      },
-      "dominantColor": "#b19a9e"
     },
     {
       "id": "crafts/sample-horiz-07",
@@ -1029,6 +949,334 @@
       },
       "dominantColor": "#966d57",
       "addedAt": "2026-12-03T17:20:18.524Z"
+    },
+    {
+      "id": "travel/8014a203-3830-4895-a2af-1cf0c64534db",
+      "category": "travel",
+      "filename": "8014a203-3830-4895-a2af-1cf0c64534db.jpeg",
+      "title": "交大",
+      "alt": "致远湖畔的椅子上总有人慵懒的晒太阳，一个人或者两个人",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-30",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w400.avif",
+          "webp": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w800.avif",
+          "webp": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w1200.avif",
+          "webp": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w1600.avif",
+          "webp": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w2400.avif",
+          "webp": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w5700.avif",
+          "webp": "/photos/travel/8014a203-3830-4895-a2af-1cf0c64534db/w5700.webp"
+        }
+      },
+      "dominantColor": "#7a8798",
+      "addedAt": "2026-12-04T09:04:45.371Z"
+    },
+    {
+      "id": "travel/788b1724-47ca-45df-9a01-c068fd9fbaea",
+      "category": "travel",
+      "filename": "788b1724-47ca-45df-9a01-c068fd9fbaea.jpeg",
+      "title": "兰香湖",
+      "alt": "10km骑行的好去处",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-01",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w400.avif",
+          "webp": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w800.avif",
+          "webp": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w1200.avif",
+          "webp": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w1600.avif",
+          "webp": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w2400.avif",
+          "webp": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w5700.avif",
+          "webp": "/photos/travel/788b1724-47ca-45df-9a01-c068fd9fbaea/w5700.webp"
+        }
+      },
+      "dominantColor": "#7389a6",
+      "addedAt": "2026-12-04T09:05:39.564Z"
+    },
+    {
+      "id": "travel/4ba711ce-02d6-4739-983f-46bc17af9b8f",
+      "category": "travel",
+      "filename": "4ba711ce-02d6-4739-983f-46bc17af9b8f.jpeg",
+      "title": "兰香湖",
+      "alt": "10km骑行的好去处",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-01",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w400.avif",
+          "webp": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w800.avif",
+          "webp": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w1200.avif",
+          "webp": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w1600.avif",
+          "webp": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w2400.avif",
+          "webp": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w5700.avif",
+          "webp": "/photos/travel/4ba711ce-02d6-4739-983f-46bc17af9b8f/w5700.webp"
+        }
+      },
+      "dominantColor": "#637b9c",
+      "addedAt": "2026-12-04T09:06:28.042Z"
+    },
+    {
+      "id": "travel/6df934d5-484c-454c-9437-560f9318459d",
+      "category": "travel",
+      "filename": "6df934d5-484c-454c-9437-560f9318459d.jpeg",
+      "title": "交大",
+      "alt": "河上有划船队",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-30",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w400.avif",
+          "webp": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w800.avif",
+          "webp": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w1200.avif",
+          "webp": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w1600.avif",
+          "webp": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w2400.avif",
+          "webp": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w5700.avif",
+          "webp": "/photos/travel/6df934d5-484c-454c-9437-560f9318459d/w5700.webp"
+        }
+      },
+      "dominantColor": "#84888d",
+      "addedAt": "2026-12-04T09:07:47.631Z"
+    },
+    {
+      "id": "photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e",
+      "category": "photography",
+      "filename": "1bf066a5-394e-4f3b-b629-a181f41a3b2e.jpeg",
+      "title": "兰香湖",
+      "alt": "10km骑行",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-01",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w400.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w800.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1200.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1600.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w2400.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w5700.avif",
+          "webp": "/photos/photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e/w5700.webp"
+        }
+      },
+      "dominantColor": "#7389a6",
+      "addedAt": "2026-12-04T09:37:20.003Z"
+    },
+    {
+      "id": "photography/1d0609ce-6047-4458-b689-784da82085b1",
+      "category": "photography",
+      "filename": "1d0609ce-6047-4458-b689-784da82085b1.jpeg",
+      "title": "兰香湖",
+      "alt": "10km骑行",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-12-01",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w400.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w800.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1200.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1600.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w2400.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w5700.avif",
+          "webp": "/photos/photography/1d0609ce-6047-4458-b689-784da82085b1/w5700.webp"
+        }
+      },
+      "dominantColor": "#637b9c",
+      "addedAt": "2026-12-04T09:37:31.639Z"
+    },
+    {
+      "id": "photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee",
+      "category": "photography",
+      "filename": "3cff9efc-c86e-4cd3-993b-a2f42c5852ee.jpeg",
+      "title": "校内小河",
+      "alt": "河面上有划船队",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-30",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w400.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w800.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1200.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1600.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w2400.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w5700.avif",
+          "webp": "/photos/photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee/w5700.webp"
+        }
+      },
+      "dominantColor": "#84888d",
+      "addedAt": "2026-12-04T09:37:57.154Z"
+    },
+    {
+      "id": "photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3",
+      "category": "photography",
+      "filename": "b7a5f896-d3d9-4037-8964-4de71a78b9e3.jpeg",
+      "title": "致远湖",
+      "alt": "致远湖畔的长椅上常常有人发呆，一个人或者两个人",
+      "description": "",
+      "featured": false,
+      "takenAt": "2026-11-30",
+      "dateSource": "exif",
+      "width": 5712,
+      "height": 4284,
+      "src": {
+        "400": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w400.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w400.webp"
+        },
+        "800": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w800.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w800.webp"
+        },
+        "1200": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1200.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1200.webp"
+        },
+        "1600": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1600.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w1600.webp"
+        },
+        "2400": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w2400.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w2400.webp"
+        },
+        "5700": {
+          "avif": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w5700.avif",
+          "webp": "/photos/photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3/w5700.webp"
+        }
+      },
+      "dominantColor": "#7a8798",
+      "addedAt": "2026-12-04T09:38:18.640Z"
     }
   ]
 }
