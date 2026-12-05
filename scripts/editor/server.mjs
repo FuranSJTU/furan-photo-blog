@@ -86,8 +86,8 @@ export async function ingest(request, category, data, groups) {
 
 function applyPhoto(photo, request, groups) {
   photo.title = required(request.title, '标题');
-  photo.alt = required(request.alt, '画面描述', 4);
-  photo.description = String(request.description ?? '').trim().slice(0, 5000);
+  photo.alt = String(request.alt ?? '').trim() || photo.title;
+  photo.description = String(request.description ?? '').trim();
   const options = groups[photo.category] ?? [];
   const group = options.find(({ id }) => id === request.group);
   if (request.group && !group) throw new Error('这个分组已不存在。');
@@ -109,7 +109,16 @@ export async function mutate(request) {
   if (action === 'upload') {
     const category = request.category;
     if (!/^[a-z0-9][a-z0-9-]*$/.test(category) || !data.categories.some(({ slug }) => slug === category)) throw new Error('请选择有效的相册。');
+    await validateLibrary();
     return ingest(request, category, data, groups);
+  }
+  if (action === 'photo-remove' || action === 'photo-move') {
+    const ids = Array.isArray(request.ids) ? request.ids : [request.id];
+    const references = await photoReferences();
+    const titles = new Set(ids.flatMap((id) => (references.get(id) ?? []).map(({ title }) => title)));
+    if (titles.size) {
+      throw new Error(`照片仍被文章引用：${[...titles].join('、')}。请先更新文章里的封面或正文引用。`);
+    }
   }
   if (action.startsWith('album-')) return albumAction(request, data, groups);
   if (action.startsWith('group-')) return groupAction(request, data, groups);
@@ -128,7 +137,13 @@ export async function mutate(request) {
 }
 
 async function validateLibrary() {
-  await run(process.execPath, [path.join(root, 'scripts/validate-content.mjs')]);
+  try {
+    await run(process.execPath, [path.join(root, 'scripts/validate-content.mjs')]);
+  } catch (error) {
+    const details = error.stderr?.trim();
+    throw new Error(details ? `内容引用校验失败：
+${details}` : '无法运行内容引用校验。', { cause: error });
+  }
 }
 
 async function body(req, limit = 28 * 1024 * 1024) {

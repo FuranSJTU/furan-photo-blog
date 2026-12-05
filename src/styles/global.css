@@ -169,6 +169,7 @@ a:hover {
   margin-top: var(--space-2);
   color: var(--color-text-muted);
   max-width: var(--measure-empty);
+  white-space: pre-line;
 }
 
 ::selection {

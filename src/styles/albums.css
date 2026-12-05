@@ -23,6 +23,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.album-heading__description {
+  white-space: pre-line;
+}
+
 .album-heading__links {
   display: flex;
   flex-wrap: wrap;

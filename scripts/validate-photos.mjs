@@ -69,18 +69,6 @@ for (const p of photos) {
     err(`${where}：alt 与 id 相同，是有意义描述的要求未满足（请写画面内容，如“黄昏的河边”）`);
   }
 
-  // 3a. alt 必须是有意义的描述（A2）：长度 ≥4，不得是占位/无信息模式
-  //     （真实照片 alt 由人工填写；占位模式拦截「照片」「图」「无」等敷衍值）
-  if (p.alt) {
-    const alt = String(p.alt).trim();
-    if (alt.length < 4) {
-      err(`${where}：alt 过短（<4 字）：「${alt}」，请写画面内容`);
-    }
-    if (/^.{0,3}(照片|图片|图|image|photo|picture|无|暂无|待定|test|占位)$|^.{0,2}(的)?(照片|图片|图)$/.test(alt) && alt.length < 10) {
-      err(`${where}：alt 是占位/无信息文本：「${alt}」`);
-    }
-  }
-
   // 4. 分类必须已声明
   if (p.category && !declared.has(p.category)) {
     err(`${where}：分类 "${p.category}" 未在 categories 中声明（现有：${[...declared].join(', ') || '无'}）`);

@@ -149,8 +149,8 @@ export async function photoAction(request, data, groups) {
   if (action === 'photo-edit') {
     const photo = picked[0];
     photo.title = required(request.title, '标题');
-    photo.alt = required(request.alt, '画面描述', 4);
-    photo.description = text(request.description);
+    photo.alt = String(request.alt ?? '').trim() || photo.title;
+    photo.description = String(request.description ?? '').trim();
     setGroup(photo, request.group, groups);
     return transaction(async (tx) => {
       await tx.write(dataPath, data);
@@ -197,6 +197,10 @@ export async function movePhotos(data, groups, from, to, ids) {
     remap.set(photo.id, `${to}/${stem}`);
     photo.id = `${to}/${stem}`;
     photo.category = to;
+    for (const variants of Object.values(photo.src)) {
+      variants.avif = `/photos/${photo.id}/${path.posix.basename(variants.avif)}`;
+      variants.webp = `/photos/${photo.id}/${path.posix.basename(variants.webp)}`;
+    }
     for (const section of groups[from] ?? []) section.photoIds = section.photoIds.filter((id) => !ids.includes(id));
   }
   // 原相册封面指向被移走的照片 → 清除

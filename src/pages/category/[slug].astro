@@ -24,6 +24,7 @@ export function getStaticPaths() {
 const slug = Astro.params.slug;
 const category = photosData.categories.find((c) => c.slug === slug);
 const label = category?.label ?? slug;
+const description = category?.description?.trim();
 const photos = (photosData.photos as unknown as PhotoEntry[])
   .filter((p) => p.category === slug)
   .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
@@ -36,11 +37,11 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
 
 <Base
   title={label}
-  description={`${label}分类下的照片（${photos.length} 张）· ${site.name}`}
+  description={description || `${label}分类下的照片（${photos.length} 张）· ${site.name}`}
   current={current}
 >
   {sections?.length ? (
-    <SectionedAlbum label={label} current={current} sections={sections} />
+    <SectionedAlbum label={label} description={description} current={current} sections={sections} />
   ) : (
     <>
       <div class="container">
@@ -51,6 +52,7 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
               ? `「${label}」共 ${photos.length} 张照片，按拍摄日期倒序排列。`
               : `「${label}」分类下暂时没有照片。`}
           </p>
+          {description && <p class="page-intro album-description">{description}</p>}
           <CategoryTabs current={current} />
         </header>
       </div>
@@ -78,6 +80,8 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
 </Base>
 
 <style>
+  .album-description { white-space: pre-line; }
+
   .empty-state {
     max-width: 60ch;
     border: var(--stroke) dashed var(--color-border);

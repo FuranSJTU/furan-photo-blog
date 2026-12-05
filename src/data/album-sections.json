@@ -57,7 +57,26 @@
         "album-mx76yy20/4ab0f690-ed86-428b-a6ee-5db4d90c6fea",
         "album-mx76yy20/dedd0e63-e470-43e0-83a1-8f38556e1d38",
         "album-mx76yy20/63159301-d81a-4ab2-b79b-aebbc9514c1f",
-        "album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2"
+        "album-mx76yy20/767f32ab-c0fc-4885-8a2c-1926213582c2",
+        "album-mx76yy20/4c8b6a4d-87ba-42a1-9d10-a5d3e005379e",
+        "album-mx76yy20/9d37039c-3203-4b6d-bd78-08bb36975e77",
+        "album-mx76yy20/b73a939b-29d8-48d9-b5ee-0b319be04300",
+        "album-mx76yy20/ec533838-8e65-47a5-aed7-241a05ed7ac4"
+      ]
+    }
+  ],
+  "travel": [
+    {
+      "id": "7e09508f-236a-48f9-a38e-fa3e3188d24f",
+      "title": "湖州 龙王山",
+      "description": "2024年1月24日，与火箭哥刘宇航在浙江湖州欣赏雾凇",
+      "reflection": "",
+      "photoIds": [
+        "travel/2afe9140-b9f9-4f8b-83ad-dcc8f58cab85",
+        "travel/8f870b86-ce99-4be7-b1f0-6a1123f76969",
+        "travel/c370cde7-f742-4f65-a121-f7a9f956db11",
+        "travel/d5e4105a-350c-43da-9316-aaf182268aaa",
+        "travel/ddef697d-cf55-4b8d-a7d8-4e979739349e"
       ]
     }
   ]

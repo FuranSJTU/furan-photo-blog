@@ -7,11 +7,12 @@ import { photoRows, rowLayout } from '@/data/album-layout';
 
 interface Props {
   label: string;
+  description?: string;
   current: string;
   sections: AlbumSection[];
 }
 
-const { label, current, sections } = Astro.props;
+const { label, description, current, sections } = Astro.props;
 const total = sections.reduce((count, section) => count + section.photos.length, 0);
 
 let preloadCount = 0;
@@ -22,6 +23,7 @@ let preloadCount = 0;
     <div>
       <h1>{label}</h1>
       <p class="album-heading__summary">{sections.length} 组 · {total} 张照片</p>
+      {description && <p class="page-intro album-heading__description">{description}</p>}
     </div>
     {sections.length > 1 && (
       <nav class="album-heading__links" aria-label="本页相册分组">

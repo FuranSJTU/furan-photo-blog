@@ -1404,17 +1404,11 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   }
 }
 
-// M6-4（A2）：alt 文本质量——无占位/无信息模式（与 validate-photos.mjs 规则一致）
+// M6-4：默认标题或手填描述均须提供非空 alt。
 {
   const d = JSON.parse(readFileSync(dataFile, 'utf8'));
-  const bad = [];
-  for (const p of d.photos) {
-    const alt = String(p.alt || '').trim();
-    if (alt.length < 4) bad.push(`${p.id}: 过短「${alt}」`);
-    else if (/(照片|图片|图|image|photo|picture|无|暂无|待定|test|占位)$/i.test(alt) && alt.length < 10) bad.push(`${p.id}: 占位「${alt}」`);
-    else if (alt === p.id) bad.push(`${p.id}: 等于 id`);
-  }
-  check('M6-4', bad.length === 0, bad.length === 0 ? `${d.photos.length} 张照片 alt 均有意义（≥4 字，无占位）` : bad.slice(0, 3).join('；'));
+  const bad = d.photos.filter(({ alt }) => typeof alt !== 'string' || !alt.trim());
+  check('M6-4', bad.length === 0, bad.length === 0 ? `${d.photos.length} 张照片均有 alt` : bad.map(({ id }) => id).join(', '));
 }
 
 // M6-5（空分类持久化）：disney/garden 的 originals 子目录带 .gitkeep 且已在 photos.json 登记

@@ -168,7 +168,7 @@ function openPhoto(photo) {
   const form = $('photo-form');
   options(form.elements.group, groups().map((g) => [g.id, g.title]), '其他照片');
   form.elements.group.value = groupOf(photo);
-  for (const name of ['title', 'description', 'alt']) form.elements.namedItem(name).value = photo[name];
+  for (const name of ['title', 'description', 'alt']) form.elements.namedItem(name).value = photo[name] ?? '';
   $('photo-dialog').showModal();
 }
 
@@ -191,7 +191,7 @@ $('next-page').addEventListener('click', () => { page++; renderPhotos(); });
 $('batch-feature').addEventListener('click', () => submit({ action: 'photo-featured', ids: [...selected], featured: true }).catch(() => {}));
 $('batch-unfeature').addEventListener('click', () => submit({ action: 'photo-featured', ids: [...selected], featured: false }).catch(() => {}));
 $('batch-move').addEventListener('click', () => pickAlbum('移动到相册', async (slug) => {
-  try { await submit({ action: 'photo-move', ids: [...selected], category: category.value, target: slug }, () => { selected.clear(); notice('已移动。若这些照片被文章引用，请到「文章」里检查引用是否需要更新。'); }); } catch {}
+  try { await submit({ action: 'photo-move', ids: [...selected], category: category.value, target: slug }, () => { selected.clear(); notice('已移动。'); }); } catch {}
 }));
 $('batch-group').addEventListener('click', () => pickOption('修改分组', [['', '其他照片（不分组）'], ...groups().map((g) => [g.id, g.title])], async (id) => {
   try { await submit({ action: 'photo-group', ids: [...selected], group: id }, () => selected.clear()); } catch {}
@@ -199,7 +199,7 @@ $('batch-group').addEventListener('click', () => pickOption('修改分组', [[''
 $('batch-remove').addEventListener('click', () => {
   const ids = [...selected];
   const refs = ids.flatMap((id) => postRefs(id));
-  const warn = refs.length ? `\n\n注意：其中 ${refs.length} 处被文章引用：\n${[...new Set(refs.map((r) => r.title))].join('、')}\n删除后文章中的引用会失效，构建将报错。` : '';
+  const warn = refs.length ? `\n\n注意：其中 ${refs.length} 处被文章引用：\n${[...new Set(refs.map((r) => r.title))].join('、')}\n请先更新引用，再移除照片。` : '';
   if (confirm(`从相册移除 ${ids.length} 张照片？文件会进入回收站。${warn}`)) submit({ action: 'photo-remove', ids }, () => selected.clear()).catch(() => {});
 });
 
@@ -246,14 +246,14 @@ function renderQueue() {
     const card = el('article', { class: 'card', style: 'cursor:default' },
       el('img', { src: objectURLs.get(item), alt: '' }),
       el('input', { value: item.title, placeholder: '标题', 'aria-label': '标题', oninput: (e) => { item.title = e.target.value; } }),
-      el('input', { value: item.alt, placeholder: '画面描述（必填）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
-      el('input', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
+      el('textarea', { value: item.alt, placeholder: '画面描述（可选）', 'aria-label': '画面描述', oninput: (e) => { item.alt = e.target.value; } }),
+      el('textarea', { value: item.description, placeholder: '说明（可选）', 'aria-label': '说明', oninput: (e) => { item.description = e.target.value; } }),
       el('select', { 'aria-label': '分组', onchange: (e) => { item.group = e.target.value; } }, new Option('其他照片', ''), ...groups().map((g) => new Option(g.title, g.id))),
       el('small', { class: item.status === 'failed' ? 'status' : 'status', text: item.status === 'pending' ? `${(item.file.size / 1024 / 1024).toFixed(1)} MB · 等待` : item.status === 'done' ? '已添加' : item.status === 'uploading' ? '处理中…' : `失败：${item.error}` }),
       button('移除', () => { queue.splice(index, 1); renderQueue(); }, 'danger'),
     );
     card.querySelector('select').value = item.group;
-    if (item.status !== 'pending' && item.status !== 'failed') card.querySelectorAll('input,select,button').forEach((n) => { n.disabled = true; });
+    if (item.status !== 'pending' && item.status !== 'failed') card.querySelectorAll('input,textarea,select,button').forEach((n) => { n.disabled = true; });
     box.append(card);
   }
   syncControls();
@@ -264,7 +264,6 @@ $('start-upload').addEventListener('click', async () => {
   let ok = 0, fail = 0;
   const warnings = [];
   for (const item of pending) {
-    if (!item.alt.trim()) { item.status = 'failed'; item.error = '画面描述未填写'; fail++; continue; }
     item.status = 'uploading'; renderQueue();
     try {
       const image = await new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result.split(',')[1]); r.onerror = reject; r.readAsDataURL(item.file); });
