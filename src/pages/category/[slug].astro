@@ -24,7 +24,7 @@ export function getStaticPaths() {
 const slug = Astro.params.slug;
 const category = photosData.categories.find((c) => c.slug === slug);
 const label = category?.label ?? slug;
-const description = category?.description?.trim();
+const description = category?.description?.trim() ? category.description : undefined;
 const photos = (photosData.photos as unknown as PhotoEntry[])
   .filter((p) => p.category === slug)
   .sort((a, b) => b.takenAt.localeCompare(a.takenAt) || a.id.localeCompare(b.id));
@@ -37,7 +37,7 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
 
 <Base
   title={label}
-  description={description || `${label}分类下的照片（${photos.length} 张）· ${site.name}`}
+  description={description?.replace(/\s+/g, ' ').trim() || `${label}分类下的照片（${photos.length} 张）· ${site.name}`}
   current={current}
 >
   {sections?.length ? (
@@ -80,7 +80,7 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
 </Base>
 
 <style>
-  .album-description { white-space: pre-line; }
+  .album-description { white-space: pre-wrap; overflow-wrap: anywhere; }
 
   .empty-state {
     max-width: 60ch;

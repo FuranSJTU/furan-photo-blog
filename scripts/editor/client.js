@@ -322,6 +322,17 @@ async function moveAlbum(index, delta) {
   order.splice(to, 0, order.splice(index, 1)[0]);
   submit({ action: 'album-reorder', order }).catch(() => {});
 }
+for (const button of document.querySelectorAll('[data-album-line-break]')) {
+  button.addEventListener('click', () => {
+    const field = button.form.elements.namedItem('description');
+    const start = field.selectionStart;
+    const end = field.selectionEnd;
+    field.focus();
+    if (field.value.length - (end - start) < field.maxLength) {
+      field.setRangeText('\n', start, end, 'end');
+    }
+  });
+}
 $('album-create').addEventListener('submit', (e) => {
   e.preventDefault();
   submit({ action: 'album-create', ...Object.fromEntries(new FormData(e.target)) }, (r) => { e.target.reset(); category.value = r.slug; category.dispatchEvent(new Event('change')); }).catch(() => {});

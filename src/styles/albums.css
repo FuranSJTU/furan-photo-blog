@@ -24,7 +24,8 @@
 }
 
 .album-heading__description {
-  white-space: pre-line;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .album-heading__links {

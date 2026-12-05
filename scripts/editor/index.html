@@ -143,7 +143,10 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
     <form id="album-create" class="fields">
       <label>相册名称<input name="label" maxlength="40" required placeholder="例如：城市漫步"></label>
       <label>英文标识（可选，留空自动生成）<input name="slug" pattern="[a-z0-9][a-z0-9-]*" placeholder="例如：city-walk"></label>
-      <label class="wide">简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+      <div class="wide">
+        <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+        <button type="button" data-album-line-break>插入换行</button>
+      </div>
       <div class="actions wide"><button class="primary">新建相册</button></div>
     </form>
   </section>
@@ -152,7 +155,10 @@ dialog::backdrop{background:rgb(0 0 0 / 32%)}
     <form id="album-form" class="fields">
       <label>相册名称<input name="label" maxlength="40" required></label>
       <label>封面照片<select name="coverPhoto"></select></label>
-      <label class="wide">简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+      <div class="wide">
+        <label>简介<textarea name="description" rows="4" maxlength="300"></textarea></label>
+        <button type="button" data-album-line-break>插入换行</button>
+      </div>
       <div class="actions wide"><button class="primary">保存相册</button><button id="album-delete" type="button" class="danger">删除相册</button></div>
     </form>
   </section>

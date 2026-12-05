@@ -8,8 +8,8 @@ export interface NavItem {
 
 export const site = {
   name: '光隙照片集',
-  description: '记录日常光景：迪士尼的奇妙瞬间、一尺花园的四季，以及路上的风景与手上的作品。',
-  email: 'hello@example.com',
+  description: '时光匆匆如白驹过隙，总有一些时刻值得记录，值得常常怀念。',
+  email: '350256278@qq.com',
   nav: [
     { label: '首页', href: '/' },
     { label: '博客', href: '/blog/' },

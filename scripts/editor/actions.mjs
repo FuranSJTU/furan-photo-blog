@@ -30,13 +30,14 @@ async function touchKeep(slug) {
 export async function albumAction(request, data, groups) {
   const albums = data.categories;
   const current = albums.find((c) => c.slug === request.slug);
+  const description = String(request.description ?? '').replace(/\r\n?/g, '\n').slice(0, 300);
 
   if (request.action === 'album-create') {
     const label = required(request.label, '相册名称');
     let slug = request.slug ? String(request.slug).trim() : slugify(label);
     if (!SLUG_RE.test(slug)) throw new Error('相册标识只能用小写字母、数字和连字符。');
     if (albums.some((c) => c.slug === slug)) throw new Error(`标识「${slug}」已被使用，请换一个。`);
-    albums.push({ slug, label, ...(request.description ? { description: text(request.description, 300) } : {}) });
+    albums.push({ slug, label, ...(description.trim() ? { description } : {}) });
     await transaction(async (tx) => {
       await tx.write(dataPath, data);
       await touchKeep(slug);
@@ -47,7 +48,7 @@ export async function albumAction(request, data, groups) {
   if (request.action === 'album-update') {
     if (!current) throw new Error('相册不存在。');
     current.label = required(request.label, '相册名称');
-    if (request.description?.trim()) current.description = text(request.description, 300);
+    if (description.trim()) current.description = description;
     else delete current.description;
     if (request.coverPhoto) {
       const photo = data.photos.find((p) => p.id === request.coverPhoto);
