@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import Base from '@/layouts/Base.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import { archiveYears, getPublishedPosts } from '@/data/blog';
@@ -13,10 +14,10 @@ const year = Astro.params.year ?? '';
 const { list } = Astro.props;
 ---
 
-<Base title={`${year} 年`} description={`${year} 年发布的 ${list.length} 篇文章`} current="/blog/" canonical={new URL(`/blog/${year}/`, Astro.site).href}>
+<Base title={`${year} 年`} description={`${year} 年发布的 ${list.length} 篇文章`} current="/blog/" canonical={new URL(withBase(`/blog/${year}/`), Astro.site).href}>
   <div class="container blog-index">
     <header class="page-head">
-      <a class="back-link" href="/blog/">← 博客</a>
+      <a class="back-link" href={withBase('/blog/')}>← 博客</a>
       <h1 class="page-title">{year}</h1>
       <p>{list.length} 篇文章</p>
     </header>

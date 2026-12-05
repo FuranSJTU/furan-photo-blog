@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import Base from '@/layouts/Base.astro';
 import { site } from '@/data/site';
 ---
@@ -9,7 +10,7 @@ import { site } from '@/data/site';
       <header class="about__heading">
         <img
           class="about__avatar"
-          src="/avatar.jpg"
+          src={withBase('/avatar.jpg')}
           alt="光隙照片集头像"
           width="96"
           height="96"

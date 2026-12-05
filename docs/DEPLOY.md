@@ -116,3 +116,15 @@ ALBUM_PAGES_BRANCH=main
 已有编辑器运行时，先在它的终端按 Ctrl+C，再双击 `打开相册编辑器.command` 或运行 `npm run editor`。Wrangler 要在 PATH 上，或用 `ALBUM_WRANGLER` 指定可执行文件的绝对路径。默认规范域为项目的 `pages.dev` 域名。使用自定义域时设置 `ALBUM_PUBLIC_URL=https://你的域名`。
 
 打开 [本地编辑器](http://127.0.0.1:4324/)，保存修改，核对「公网发布」显示的项目、分支和域名，然后点「检查并发布」。验收通过后才构建和上传。Cloudflare 返回成功后，可以用页面的链接打开此次部署，在目标域名检查内容。用 Git 集成自动部署同一生产站时，记得同步备份本地修改，避免后续 Git 构建覆盖手动上传的版本。
+
+## GitHub Pages
+
+GitHub Pages 可作为并行发布入口。首次在仓库 **Settings → Pages → Build and deployment** 将 **Source** 设为 **GitHub Actions**，再推送到 `main`，或在 Actions 中手动运行 `CI`。发布步骤会等待现有验收通过，只上传 `dist/` 静态站点。
+
+工作流从 Pages 读取站点域名和子路径，默认项目地址为 `https://furansjtu.github.io/furan-photo-blog/`。如需本地验证同样的构建：
+
+```bash
+SITE_URL=https://furansjtu.github.io SITE_BASE_PATH=/furan-photo-blog npm run build
+```
+
+Cloudflare 与本地开发可继续使用根路径。相册编辑器仍在本机运行。

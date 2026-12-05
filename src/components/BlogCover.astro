@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import type { PhotoEntry } from '@/data/types';
 import { photoSrcset } from '@/data/photo-srcset';
 
@@ -15,7 +16,7 @@ const fallback = photo.src[800] ?? photo.src[400];
 <picture class="blog-cover" style={`--cover-color: ${photo.dominantColor}`}>
   <source type="image/avif" srcset={photoSrcset(photo, 'avif')} sizes={sizes} />
   <img
-    src={fallback.webp}
+    src={withBase(fallback.webp)}
     srcset={photoSrcset(photo, 'webp')}
     sizes={sizes}
     width={photo.width}

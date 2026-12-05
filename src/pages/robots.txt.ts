@@ -3,15 +3,14 @@
  * 允许全部页面抓取，并指向 sitemap。
  * 不放 /photos/ 的 Disallow：照片页需被搜索引擎收录（分享友好）。
  */
+import { withBase } from '@/data/urls';
+
 interface Params {
   site: URL;
 }
 
-// Astro 的 site 已含末尾斜杠（http://host/），直接拼接路径即可
-const joinUrl = (base: URL, p: string) => new URL(p.replace(/^\//, ''), base).href;
-
 export async function GET({ site }: Params) {
-  const body = `User-agent: *\nAllow: /\n\nSitemap: ${joinUrl(site, '/sitemap.xml')}\n`;
+  const body = `User-agent: *\nAllow: /\n\nSitemap: ${new URL(withBase('/sitemap.xml'), site).href}\n`;
   return new Response(body, {
     headers: { 'content-type': 'text/plain; charset=utf-8' },
   });

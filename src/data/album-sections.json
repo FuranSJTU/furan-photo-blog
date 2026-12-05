@@ -93,5 +93,18 @@
         "photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3"
       ]
     }
+  ],
+  "cycling": [
+    {
+      "id": "f3dcee88-d928-4c60-a2ec-4f2fbac4b683",
+      "title": "通勤路上",
+      "description": "",
+      "reflection": "",
+      "photoIds": [
+        "cycling/05a279ad-89c8-4c4d-bf53-7edf084dc6b9",
+        "cycling/16e14bf2-04bc-4f76-ba4f-16de4b65190b",
+        "cycling/7382d676-023b-49ef-96a8-213c776ecd5e"
+      ]
+    }
   ]
 }

@@ -4,6 +4,7 @@
  * lastmod 用该页所含照片的最新 takenAt（无照片则用构建日期）。
  * 照片本身是图片资源，不进 sitemap（T5.4 可选 ImageGallery 结构化数据另行处理）。
  */
+import { withBase } from '@/data/urls';
 import photosData from '@/data/photos.json';
 import { blogHref, getPublishedPosts } from '@/data/blog';
 
@@ -11,8 +12,8 @@ interface Params {
   site: URL;
 }
 
-// Astro 的 site 已含末尾斜杠（http://host/），new URL(path, base) 会正确替换路径
-const joinUrl = (base: URL, p: string) => new URL(p.replace(/^\//, ''), base).href;
+// 链接已经带有部署子路径，使用站点域名生成绝对地址。
+const joinUrl = (base: URL, p: string) => new URL(p, base).href;
 
 export async function GET({ site }: Params) {
   const buildDate = new Date().toISOString().slice(0, 10);
@@ -24,18 +25,18 @@ export async function GET({ site }: Params) {
   }
 
   const urls: Array<{ loc: string; lastmod: string }> = [
-    { loc: joinUrl(site, '/'), lastmod: buildDate },
-    { loc: joinUrl(site, '/about/'), lastmod: buildDate },
+    { loc: joinUrl(site, withBase('/')), lastmod: buildDate },
+    { loc: joinUrl(site, withBase('/about/')), lastmod: buildDate },
   ];
   for (const c of photosData.categories) {
     urls.push({
-      loc: joinUrl(site, `/category/${c.slug}/`),
+      loc: joinUrl(site, withBase(`/category/${c.slug}/`)),
       lastmod: latestByCategory.get(c.slug) ?? buildDate,
     });
   }
 
   const posts = await getPublishedPosts();
-  urls.push({ loc: joinUrl(site, '/blog/'), lastmod: posts[0]?.data.published ?? buildDate });
+  urls.push({ loc: joinUrl(site, withBase('/blog/')), lastmod: posts[0]?.data.published ?? buildDate });
   for (const post of posts) {
     urls.push({ loc: joinUrl(site, blogHref(post.id)), lastmod: post.data.published });
   }
@@ -46,8 +47,8 @@ export async function GET({ site }: Params) {
     const year = post.data.published.slice(0, 4);
     years.set(year, post.data.published > (years.get(year) ?? '') ? post.data.published : (years.get(year) ?? ''));
   }
-  for (const [tag, lastmod] of tags) urls.push({ loc: joinUrl(site, `/blog/tag/${encodeURIComponent(tag)}/`), lastmod });
-  for (const [year, lastmod] of years) urls.push({ loc: joinUrl(site, `/blog/${year}/`), lastmod });
+  for (const [tag, lastmod] of tags) urls.push({ loc: joinUrl(site, withBase(`/blog/tag/${encodeURIComponent(tag)}/`)), lastmod });
+  for (const [year, lastmod] of years) urls.push({ loc: joinUrl(site, withBase(`/blog/${year}/`)), lastmod });
 
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +

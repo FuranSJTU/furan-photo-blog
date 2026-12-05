@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import '@/styles/tokens.css';
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
@@ -35,7 +36,7 @@ const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
 const canonical =
   canonicalProp ??
   new URL(Astro.url.pathname + Astro.url.search, Astro.site).href;
-const shareImage = ogImage ? new URL(ogImagePath, Astro.site).href : undefined;
+const shareImage = ogImage ? new URL(withBase(ogImagePath), Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -46,10 +47,10 @@ const shareImage = ogImage ? new URL(ogImagePath, Astro.site).href : undefined;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL('/rss.xml', Astro.site).href} />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL(withBase('/rss.xml'), Astro.site).href} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <meta name="generator" content={Astro.generator} />
     <!-- Open Graph / Twitter Card -->
     <meta property="og:type" content={ogType} />

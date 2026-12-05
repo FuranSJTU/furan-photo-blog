@@ -39,6 +39,7 @@ const outDir = process.env.ASTRO_OUT_DIR?.trim() || readDotEnvKey('ASTRO_OUT_DIR
 
 export default defineConfig({
   site,
+  base: process.env.SITE_BASE_PATH || '/',
   outDir,
   trailingSlash: 'ignore',
 });

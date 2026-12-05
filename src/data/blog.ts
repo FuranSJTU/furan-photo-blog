@@ -1,3 +1,4 @@
+import { withBase } from '@/data/urls';
 import { getCollection } from 'astro:content';
 import photosData from '@/data/photos.json';
 import type { PhotoEntry } from '@/data/types';
@@ -11,8 +12,8 @@ export async function getPublishedPosts() {
 }
 
 export const blogDate = (date: string) => dateFormatter.format(new Date(`${date}T00:00:00Z`));
-export const blogHref = (id: string) => `/blog/${encodeURIComponent(id)}/`;
-export const tagHref = (tag: string) => `/blog/tag/${encodeURIComponent(tag)}/`;
+export const blogHref = (id: string) => withBase(`/blog/${encodeURIComponent(id)}/`);
+export const tagHref = (tag: string) => withBase(`/blog/tag/${encodeURIComponent(tag)}/`);
 
 export function blogCover(id?: string): PhotoEntry | undefined {
   return photosData.photos.find((photo) => photo.id === id) as PhotoEntry | undefined;

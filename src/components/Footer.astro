@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import { site } from '@/data/site';
 const year = new Date().getFullYear();
 ---
@@ -6,12 +7,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container site-footer__inner">
     <div class="site-footer__brandline">
-      <a class="site-footer__brand" href="/">{site.name}</a>
+      <a class="site-footer__brand" href={withBase('/')}>{site.name}</a>
       <p class="site-footer__note">{site.description}</p>
     </div>
     <div class="site-footer__links">
       <a class="site-footer__link motion-link" href={`mailto:${site.email}`}>{site.email}</a>
-      <a class="site-footer__link motion-link" href="/rss.xml">RSS 订阅</a>
+      <a class="site-footer__link motion-link" href={withBase('/rss.xml')}>RSS 订阅</a>
       <small class="site-footer__copy">© {year}</small>
     </div>
   </div>

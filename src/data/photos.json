@@ -3,12 +3,13 @@
     {
       "slug": "photography",
       "label": "身边景色",
-      "description": "何处无竹柏，但少闲人耳。慢下来，美景自现。"
+      "description": "何处无竹柏，但少闲人耳。\n慢下来，美景自现。"
     },
     {
       "slug": "travel",
       "label": "徒步",
-      "description": "山川之美，古来共谈。高峰入云，清流见底。——陶弘景《答谢中书书》"
+      "description": "山川之美，古来共谈。\n高峰入云，清流见底。\n——陶弘景《答谢中书书》",
+      "coverPhoto": "travel/8f870b86-ce99-4be7-b1f0-6a1123f76969"
     },
     {
       "slug": "crafts",

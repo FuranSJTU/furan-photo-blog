@@ -6,6 +6,7 @@
  * - 整卡为可聚焦的灯箱入口（Enter/Space 打开），hash 深链由 Lightbox 处理
  * - 说明文字叠在照片底部，鼠标悬停或键盘聚焦时浮现；触屏设备常显
  */
+import { withBase } from '@/data/urls';
 import type { PhotoEntry } from '@/data/types';
 import { photoSrcset } from '@/data/photo-srcset';
 
@@ -40,7 +41,7 @@ const displayDate = photo.takenAt.replaceAll('-', '.');
           sizes={sizes}
         />
         <img
-          src={photo.src[400].webp}
+          src={withBase(photo.src[400].webp)}
           srcset={photoSrcset(photo, 'webp')}
           sizes={sizes}
           width={photo.width}

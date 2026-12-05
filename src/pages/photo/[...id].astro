@@ -9,6 +9,7 @@
  *   - ImageGallery 结构化数据（T5.4 可选）
  * 浏览器访问会跳转回首页并自动打开灯箱（由 M3 的 hash 深链逻辑完成）。
  */
+import { withBase } from '@/data/urls';
 import Base from '@/layouts/Base.astro';
 import photosData from '@/data/photos.json';
 import { getPublishedPosts, postsForPhoto, blogHref } from '@/data/blog';
@@ -36,9 +37,9 @@ const photoTitle = photo && (namesakes.length > 1 || sharesPageTitle)
 const sources = photo ? postsForPhoto(photo.id, await getPublishedPosts()) : [];
 
 // 重定向脚本：跳到首页对应照片 hash，自动打开灯箱
-const redirectTarget = `/#${id}`;
+const redirectTarget = withBase(`/#${id}`);
 
-const ogUrl = new URL(`/#${id}`, Astro.site).href;
+const ogUrl = new URL(redirectTarget, Astro.site).href;
 
 // ImageGallery 结构化数据（T5.4）
 const ld = photo
@@ -48,7 +49,7 @@ const ld = photo
       name: `${photoTitle} · ${site.name}`,
       url: ogUrl,
       image: photo.src[1600]?.webp
-        ? new URL(photo.src[1600].webp, Astro.site).href
+        ? new URL(withBase(photo.src[1600].webp), Astro.site).href
         : undefined,
       description: photo.description || photo.alt,
       dateCreated: photo.takenAt,
@@ -85,7 +86,7 @@ const ld = photo
         <noscript>
           <p class="photo-link__noscript">
             请启用 JavaScript，或
-            <a href="/">直接浏览照片墙</a>。
+            <a href={withBase('/')}>直接浏览照片墙</a>。
           </p>
         </noscript>
       </>
@@ -98,9 +99,9 @@ const ld = photo
     <script type="application/ld+json" set:html={JSON.stringify(ld)}></script>
   )}
 
-  <script define:vars={{ id }}>
+  <script define:vars={{ redirectTarget: photo ? redirectTarget : null }}>
     // 服务端已生成该页；浏览器加载后跳转到首页对应照片（自动打开灯箱）
-    if (id) location.replace(`/#${id}`);
+    if (redirectTarget) location.replace(redirectTarget);
   </script>
 </Base>
 

@@ -4,6 +4,7 @@
  * 纯链接实现：默认「全部」指向首页照片墙，各分类指向独立静态页。
  * 关闭 JavaScript 时仍可正常跳转；当前项通过 aria-current 标记。
  */
+import { withBase } from '@/data/urls';
 import photosData from '@/data/photos.json';
 
 const { current = '/' } = Astro.props as { current?: string };
@@ -19,7 +20,7 @@ for (const p of photosData.photos) counts[p.category] = (counts[p.category] || 0
 <nav class="cat-tabs" aria-label="照片分类">
   <a
     class:list={['cat-tabs__item', { 'cat-tabs__item--active': currentNorm === '/' }]}
-    href="/"
+    href={withBase('/')}
     aria-current={currentNorm === '/' ? 'page' : undefined}
   >
     {currentNorm === '/' && <span class="cat-tabs__indicator" aria-hidden="true" />}
@@ -31,7 +32,7 @@ for (const p of photosData.photos) counts[p.category] = (counts[p.category] || 0
     return (
       <a
         class:list={['cat-tabs__item', { 'cat-tabs__item--active': active }]}
-        href={href}
+        href={withBase(href)}
         aria-current={active ? 'page' : undefined}
       >
         {active && <span class="cat-tabs__indicator" aria-hidden="true" />}

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import Base from '@/layouts/Base.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import { archiveYears, getPublishedPosts, tagHref } from '@/data/blog';
@@ -12,7 +13,7 @@ const tags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]);
 const years = archiveYears(posts);
 ---
 
-<Base title="博客" description={description} current="/blog/" canonical={new URL('/blog/', Astro.site).href}>
+<Base title="博客" description={description} current="/blog/" canonical={new URL(withBase('/blog/'), Astro.site).href}>
   <div class="container blog-index">
     <header class="page-head blog-index__intro">
       <h1 class="page-title">博客</h1>
@@ -44,7 +45,7 @@ const years = archiveYears(posts);
               <>
                 <h2>归档</h2>
                 <ul class="blog-index__years" role="list">
-                  {years.map(([year, list]) => <li><a href={`/blog/${year}/`}>{year}</a><small>{list.length}</small></li>)}
+                  {years.map(([year, list]) => <li><a href={withBase(`/blog/${year}/`)}>{year}</a><small>{list.length}</small></li>)}
                 </ul>
               </>
             )}

@@ -1,3 +1,4 @@
+import { withBase } from '@/data/urls';
 import type { APIRoute } from 'astro';
 import photosData from '@/data/photos.json';
 import { site as siteInfo } from '@/data/site';
@@ -8,12 +9,12 @@ const entities: Record<string, string> = {
 const xml = (text: string) => text.replace(/[&<>"']/g, (character) => entities[character]);
 
 export const GET: APIRoute = ({ site }) => {
-  const home = new URL('/', site).href;
-  const self = new URL('/rss.xml', home).href;
+  const home = new URL(withBase('/'), site).href;
+  const self = new URL(withBase('/rss.xml'), home).href;
   const photos = [...photosData.photos].sort((a, b) => b.takenAt.localeCompare(a.takenAt));
   const items = photos.map((photo) => {
     const id = photo.id.split('/').map(encodeURIComponent).join('/');
-    const link = xml(new URL(`/photo/${id}/`, home).href);
+    const link = xml(new URL(withBase(`/photo/${id}/`), home).href);
     // RSS readers may interpret item descriptions as HTML.
     const description = xml(xml(photo.description.trim() || photo.alt));
     return `    <item>

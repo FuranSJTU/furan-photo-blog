@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import { site } from '@/data/site';
 
 // 通过 prop 高亮当前导航项
@@ -7,12 +8,12 @@ const { current = '/' } = Astro.props;
 
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
-    <a class="site-header__brand" href="/">{site.name}</a>
+    <a class="site-header__brand" href={withBase('/')}>{site.name}</a>
     <nav class="site-header__nav" aria-label="主导航">
       {
         site.nav.map((item) => (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             aria-current={item.href === current ? 'page' : undefined}
             class:list={[
               'site-header__link',

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@/data/urls';
 import type { CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import BlogCover from '@/components/BlogCover.astro';
@@ -41,7 +42,7 @@ const bodyHtml = renderMarkdown(post.body ?? '');
   <div class="reading-progress" aria-hidden="true"><span></span></div>
   <article class="container blog-post">
     <header class="blog-post__intro">
-      <a class="blog-post__back motion-link" href="/blog/">← 博客</a>
+      <a class="blog-post__back motion-link" href={withBase('/blog/')}>← 博客</a>
       <h1>{title}</h1>
       <p>{description}</p>
       <p class="blog-post__meta">
@@ -57,7 +58,7 @@ const bodyHtml = renderMarkdown(post.body ?? '');
     {cover && (
       <figure class="blog-post__cover">
         <BlogCover photo={cover} eager sizes="(min-width: 768px) 672px, 100vw" />
-        <figcaption><a href={`/photo/${cover.id}/`}>{cover.title}</a></figcaption>
+        <figcaption><a href={withBase(`/photo/${cover.id}/`)}>{cover.title}</a></figcaption>
       </figure>
     )}
     {toc.length >= 2 && (
@@ -76,7 +77,7 @@ const bodyHtml = renderMarkdown(post.body ?? '');
         <p id="ref-title">本文照片</p>
         <ul role="list">
           {referenced.map((photo) => (
-            <li><a href={`/photo/${photo.id}/`} title={photo.title}><img src={photo.src[400].webp} alt={photo.alt} loading="lazy" width={photo.width} height={photo.height} /></a></li>
+            <li><a href={withBase(`/photo/${photo.id}/`)} title={photo.title}><img src={withBase(photo.src[400].webp)} alt={photo.alt} loading="lazy" width={photo.width} height={photo.height} /></a></li>
           ))}
         </ul>
       </aside>

@@ -1,6 +1,7 @@
 // 轻量 Markdown 渲染（供博客正文使用；不引入依赖）
 // 支持：# 标题、**粗体**、*斜体*、`行内代码`、[链接](url)、> 引用、- 列表、--- 分隔线、![图](url)、
 // 以及项目自定义占位符 [[photo:<id>]] / [[group:<slug>/<gid>]]（引用相册照片，保持稳定 ID）。
+import { withBase } from '@/data/urls';
 import photosData from '@/data/photos.json';
 import sectionsData from '@/data/album-sections.json';
 import { photoSrcset } from '@/data/photo-srcset';
@@ -10,8 +11,8 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 function inline(text: string): string {
   return esc(text)
-    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" loading="lazy">')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_match, alt, url) => `<img src="${withBase(url)}" alt="${alt}" loading="lazy">`)
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, label, url) => `<a href="${withBase(url)}">${label}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -22,7 +23,7 @@ const slugOf = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, 
 function photoFigure(photo: PhotoEntry, caption?: string): string {
   const fallback = photo.src[800] ?? photo.src[400];
   const sizes = '(min-width: 768px) 672px, 100vw';
-  return `<figure class="post-photo"><picture><source type="image/avif" srcset="${photoSrcset(photo, 'avif')}" sizes="${sizes}"><img src="${fallback.webp}" srcset="${photoSrcset(photo, 'webp')}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"></picture><figcaption><a href="/photo/${photo.id}/">${esc(caption ?? photo.title)}</a>${photo.description ? `<span>${esc(photo.description)}</span>` : ''}</figcaption></figure>`;
+  return `<figure class="post-photo"><picture><source type="image/avif" srcset="${photoSrcset(photo, 'avif')}" sizes="${sizes}"><img src="${withBase(fallback.webp)}" srcset="${photoSrcset(photo, 'webp')}" sizes="${sizes}" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"></picture><figcaption><a href="${withBase(`/photo/${photo.id}/`)}">${esc(caption ?? photo.title)}</a>${photo.description ? `<span>${esc(photo.description)}</span>` : ''}</figcaption></figure>`;
 }
 
 function expandEmbeds(text: string): string {

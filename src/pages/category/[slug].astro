@@ -4,6 +4,7 @@
  * 每个分类生成独立 URL（/category/<slug>），对搜索引擎与分享友好，
  * 直接访问、刷新、前进后退均正常，关闭 JS 也能正常跳转与浏览。
  */
+import { withBase } from '@/data/urls';
 import Base from '@/layouts/Base.astro';
 import PhotoGrid from '@/components/PhotoGrid.astro';
 import CategoryTabs from '@/components/CategoryTabs.astro';
@@ -69,7 +70,7 @@ const reflections = Object.fromEntries((sections ?? []).flatMap(({ photos, refle
               <p class="empty-state__hint">
                 把照片放入 <code>originals/{slug}/</code> 并运行 <code>npm run photos</code>，刷新即可看到。
               </p>
-              <a class="empty-state__link" href="/">返回首页 →</a>
+              <a class="empty-state__link" href={withBase('/')}>返回首页 →</a>
             </div>
           )}
         </div>
