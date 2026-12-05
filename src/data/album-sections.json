@@ -79,5 +79,19 @@
         "travel/ddef697d-cf55-4b8d-a7d8-4e979739349e"
       ]
     }
+  ],
+  "photography": [
+    {
+      "id": "c151b9ea-166c-4719-9353-0be5f59aeda1",
+      "title": "闵行紫竹",
+      "description": "",
+      "reflection": "",
+      "photoIds": [
+        "photography/1bf066a5-394e-4f3b-b629-a181f41a3b2e",
+        "photography/1d0609ce-6047-4458-b689-784da82085b1",
+        "photography/3cff9efc-c86e-4cd3-993b-a2f42c5852ee",
+        "photography/b7a5f896-d3d9-4037-8964-4de71a78b9e3"
+      ]
+    }
   ]
 }
