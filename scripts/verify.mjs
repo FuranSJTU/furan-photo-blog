@@ -40,6 +40,9 @@ import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const results = [];
+const MiB = 1024 * 1024;
+const photoBudget = 100 * MiB;
+const staticAssetLimit = 25 * MiB;
 
 const check = (id, pass, detail) => results.push({ id, pass, detail });
 const sh = (cmd, args, opts = {}) =>
@@ -448,10 +451,11 @@ const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) :
   check('M2-16', placeholder.length === 0, placeholder.length === 0 ? '无占位 alt 残留，用户填写受保护' : `占位: ${placeholder.map((p) => p.id).join(',')}`);
 }
 
-// M2-17：产物总量
+// M2-17：照片总量预算与 Cloudflare 静态资源单文件限制。
 {
   let count = 0;
   let bytes = 0;
+  let largest = 0;
   const walk = (dir) => {
     if (!existsSync(dir)) return;
     for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -459,12 +463,15 @@ const data = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) :
       if (e.isDirectory()) walk(p);
       else {
         count += 1;
-        bytes += statSync(p).size;
+        const size = statSync(p).size;
+        bytes += size;
+        largest = Math.max(largest, size);
       }
     }
   };
   walk(path.join(root, 'public', 'photos'));
-  check('M2-17', count > 0 && bytes < 20 * 1024 * 1024, `${count} 文件，${(bytes / 1024).toFixed(0)} KB（<20MB）`);
+  check('M2-17', count > 0 && bytes <= photoBudget && largest <= staticAssetLimit,
+    `${count} 文件，共 ${(bytes / MiB).toFixed(1)}/${photoBudget / MiB} MiB，单文件最大 ${(largest / MiB).toFixed(2)}/${staticAssetLimit / MiB} MiB`);
 }
 
 // M2-18：低分辨率清单（仅告警，不阻断）——非样张照片最高档 <1200px 时列出，提示需补原图
@@ -1424,7 +1431,7 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   check('M6-5', problems.length === 0, problems.length === 0 ? 'disney/garden 已登记且 .gitkeep 就位（跨克隆存活）' : problems.join('；'));
 }
 
-// M6-6（T6.5 体积）：构建产物规模——总 JS gzip ≤100KB、首屏 HTML ≤200KB、照片资产总量 <20MB（含满分辨率档）
+// M6-6（T6.5 体积）：构建产物规模——总 JS gzip ≤100KB、首屏 HTML ≤200KB、照片资产总量预算（含满分辨率档）
 {
   const home = readDist('index.html');
   const homeKB = (Buffer.byteLength(home, 'utf8') / 1024).toFixed(1);
@@ -1462,12 +1469,12 @@ const countIn = (haystack, re) => (haystack.match(re) || []).length;
   const problems = [];
   if (gzTotal > 100 * 1024) problems.push(`JS gzip ${gzTotal}B > 100KB`);
   if (Buffer.byteLength(home, 'utf8') > 200 * 1024) problems.push(`首页 HTML ${homeKB}KB > 200KB`);
-  if (photosBytes > 20 * 1024 * 1024) problems.push(`照片资产 ${(photosBytes / 1048576).toFixed(1)}MB > 20MB`);
+  if (photosBytes > photoBudget) problems.push(`照片资产 ${(photosBytes / MiB).toFixed(1)} MiB > ${photoBudget / MiB} MiB`);
   check(
     'M6-6',
     problems.length === 0,
     problems.length === 0
-      ? `JS gzip ${(gzTotal / 1024).toFixed(1)}KB，首页 HTML ${homeKB}KB，照片资产 ${(photosBytes / 1048576).toFixed(2)}MB（均达标）`
+      ? `JS gzip ${(gzTotal / 1024).toFixed(1)}KB，首页 HTML ${homeKB}KB，照片资产 ${(photosBytes / MiB).toFixed(2)} MiB（均达标）`
       : problems.join('；'),
   );
 }

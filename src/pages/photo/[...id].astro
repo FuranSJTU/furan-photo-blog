@@ -26,6 +26,13 @@ const catLabel =
   photosData.categories.find((c) => c.slug === photo?.category)?.label ??
   photo?.category ??
   '';
+const title = photo?.title ?? '照片';
+const namesakes = photosData.photos.filter((item) => item.title === title);
+const sharesPageTitle = title === site.name || title === '关于我'
+  || photosData.categories.some((category) => category.label === title);
+const photoTitle = photo && (namesakes.length > 1 || sharesPageTitle)
+  ? `${title}（照片${namesakes.length > 1 ? ` ${namesakes.indexOf(photo) + 1}` : ''}）`
+  : title;
 const sources = photo ? postsForPhoto(photo.id, await getPublishedPosts()) : [];
 
 // 重定向脚本：跳到首页对应照片 hash，自动打开灯箱
@@ -38,7 +45,7 @@ const ld = photo
   ? {
       '@context': 'https://schema.org',
       '@type': 'ImageGallery',
-      name: `${photo.title} · ${site.name}`,
+      name: `${photoTitle} · ${site.name}`,
       url: ogUrl,
       image: photo.src[1600]?.webp
         ? new URL(photo.src[1600].webp, Astro.site).href
@@ -51,7 +58,7 @@ const ld = photo
 ---
 
 <Base
-  title={photo ? photo.title : '照片'}
+  title={photoTitle}
   description={photo ? `${photo.title}（${catLabel}）· ${site.description}` : site.description}
   current="/"
   noindex={false}
